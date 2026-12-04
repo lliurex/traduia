@@ -1,3 +1,9 @@
+traduia (0.9.9.7.4) jammy; urgency=medium
+
+  * Update minor translation for teacher word.
+
+ -- M.Angel Juan <m.angel.juan@gmail.com>  Fri, 04 Dec 2026 13:26:03 +0100
+
 traduia (0.9.9.7.3) jammy; urgency=medium
 
   * Fix questions flow when cancel is selected aborting further processing.
