@@ -212,8 +212,9 @@ case "$MODE" in
         ;;
 esac
 
-# Construir argumentos apt: pkg=version desde el Packages local, o rutas
-# directas a .deb si no hay índice.
+# Construir argumentos apt: nombres de paquete desde el Packages local, o
+# rutas directas a .deb si no hay índice. Apt elige la versión mayor entre
+# todas las fuentes configuradas para los paquetes distribuidos.
 APT_PKGS=()
 if [ -r "$PACKAGES_FILE" ]; then
     mapfile -t APT_PKGS < <(python3 - "$PACKAGES_FILE" "${SELECTED[@]}" <<'PY'
@@ -252,7 +253,7 @@ with open(packages_file, encoding="utf-8", errors="replace") as fh:
 
 for pkg in wanted:
     if pkg in best:
-        print(f"{pkg}={best[pkg][1]}")
+        print(pkg)
     else:
         print(f"[WARN] Paquete no encontrado en Packages: {pkg}", file=sys.stderr)
 PY
@@ -293,8 +294,34 @@ cp -a /etc/apt/sources.list "$TMP_APT/etc/apt/sources.list" 2>/dev/null || :
 if [ -d /etc/apt/sources.list.d ]; then
     cp -a /etc/apt/sources.list.d/. "$TMP_APT/etc/apt/sources.list.d/" 2>/dev/null || :
 fi
+if [ -f /etc/apt/preferences ]; then
+    cp -a /etc/apt/preferences "$TMP_APT/etc/apt/preferences" 2>/dev/null || :
+fi
+if [ -d /etc/apt/preferences.d ]; then
+    cp -a /etc/apt/preferences.d/. "$TMP_APT/etc/apt/preferences.d/" 2>/dev/null || :
+fi
 printf 'deb [trusted=yes] file:%s ./\n' "$DEBS_DIR" \
     > "$TMP_APT/etc/apt/sources.list.d/99-traduia-offline.list"
+
+# Pins a 500 para los paquetes distribuidos: neutralizan el pin genérico
+# de LliureX (666) y permiten que gane la versión mayor entre USB/LAN y
+# los repositorios del sistema. Las dependencias no se incluyen.
+pin_pkgs=("${LIST_PKGS[@]}")
+if [ "${#pin_pkgs[@]}" -eq 0 ]; then
+    pin_pkgs=("${SELECTED[@]}")
+fi
+: > "$TMP_APT/etc/apt/preferences.d/99-traduia-highest"
+for pkg in "${pin_pkgs[@]}"; do
+    [ -n "$pkg" ] || continue
+    printf 'Package: %s\nPin: version *\nPin-Priority: 500\n\n' "$pkg" \
+        >> "$TMP_APT/etc/apt/preferences.d/99-traduia-highest"
+done
+if [ ! -s "$TMP_APT/etc/apt/preferences.d/99-traduia-highest" ]; then
+    printf 'Package: traduia\nPin: version *\nPin-Priority: 500\n\n' \
+        > "$TMP_APT/etc/apt/preferences.d/99-traduia-highest"
+    printf 'Package: zero-lliurex-traduia\nPin: version *\nPin-Priority: 500\n\n' \
+        >> "$TMP_APT/etc/apt/preferences.d/99-traduia-highest"
+fi
 
 APT_OPTS=(
     -o "Dir::Etc=$TMP_APT/etc/apt"
@@ -304,8 +331,8 @@ APT_OPTS=(
     -o "Dir::Etc::trustedparts=/etc/apt/trusted.gpg.d"
     -o "Dir::Etc::main=/etc/apt/apt.conf"
     -o "Dir::Etc::parts=/etc/apt/apt.conf.d"
-    -o "Dir::Etc::preferences=/etc/apt/preferences"
-    -o "Dir::Etc::preferencesparts=/etc/apt/preferences.d"
+    -o "Dir::Etc::preferences=$TMP_APT/etc/apt/preferences"
+    -o "Dir::Etc::preferencesparts=$TMP_APT/etc/apt/preferences.d"
     -o "Dir::State::lists=$TMP_APT/lists"
     -o "Dir::Cache=$TMP_APT/cache"
     -o "Dir::Log=$TMP_APT/log"

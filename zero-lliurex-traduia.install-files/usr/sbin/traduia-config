@@ -646,6 +646,46 @@ ask_piper() {
     chown root:root "$TRADUIA_PIPER_FILE" 2>/dev/null || true
 }
 
+# Genera pins a 500 para los paquetes distribuidos en el repositorio
+# offline. Así el pin genérico de LliureX (666) no impide que gane una
+# versión superior servida por USB/LAN. Las dependencias no se incluyen:
+# solo los paquetes que forman parte del repositorio.
+function write_distributed_pins() {
+    local tmp="$1" src="$2"
+    local pin_file="$tmp/etc/apt/preferences.d/99-traduia-highest"
+    local list tmp_list="" pkg
+    local fallback=(traduia zero-lliurex-traduia zero-lliurex-piper-tts-server
+                    piper-tts-server piper-tts
+                    piper-tts-voices-ar piper-tts-voices-ca piper-tts-voices-de
+                    piper-tts-voices-en piper-tts-voices-es piper-tts-voices-fr
+                    piper-tts-voices-it piper-tts-voices-ru)
+    : > "$pin_file" || return 1
+    list="$src/debs-$CODENAME.txt"
+    if [[ "$src" == http://* || "$src" == https://* ]]; then
+        tmp_list="$(mktemp)"
+        if ! curl -fsSL --connect-timeout 5 --max-time 10 -o "$tmp_list" "$list" 2>/dev/null; then
+            safe_rm_f "$TMP_BASE" "$tmp_list" || true
+            tmp_list=""
+        fi
+        list="$tmp_list"
+    fi
+    if [ -n "$list" ] && [ -r "$list" ]; then
+        while IFS= read -r pkg; do
+            pkg="${pkg%%#*}"
+            pkg="${pkg//[[:space:]]/}"
+            [ -n "$pkg" ] || continue
+            printf 'Package: %s\nPin: version *\nPin-Priority: 500\n\n' "$pkg" >> "$pin_file"
+        done < "$list"
+    fi
+    if [ ! -s "$pin_file" ]; then
+        for pkg in "${fallback[@]}"; do
+            printf 'Package: %s\nPin: version *\nPin-Priority: 500\n\n' "$pkg" >> "$pin_file"
+        done
+    fi
+    [ -n "$tmp_list" ] && safe_rm_f "$TMP_BASE" "$tmp_list" || true
+    return 0
+}
+
 prepare_apt_env() {
     local src tmp offline_list
     src="$(cat "$TRADUIA_SOURCE_FILE" 2>/dev/null || echo internet)"
@@ -663,6 +703,12 @@ prepare_apt_env() {
     if [ -d /etc/apt/sources.list.d ]; then
         cp -a /etc/apt/sources.list.d/. "$tmp/etc/apt/sources.list.d/" 2>/dev/null || :
     fi
+    if [ -f /etc/apt/preferences ]; then
+        cp -a /etc/apt/preferences "$tmp/etc/apt/preferences" 2>/dev/null || :
+    fi
+    if [ -d /etc/apt/preferences.d ]; then
+        cp -a /etc/apt/preferences.d/. "$tmp/etc/apt/preferences.d/" 2>/dev/null || :
+    fi
     # Reutiliza las listas del sistema si el refresco completo tarda o falla.
     find /var/lib/apt/lists -maxdepth 1 -type f -name '*_*' \
         -exec cp -a {} "$tmp/lists/" \; 2>/dev/null || :
@@ -670,6 +716,11 @@ prepare_apt_env() {
         printf 'deb [trusted=yes] %s/debs/%s ./\n' "${src%/}" "$CODENAME" > "$tmp/etc/apt/sources.list.d/99-traduia-offline.list"
     else
         printf 'deb [trusted=yes] file:%s/debs/%s ./\n' "${src%/}" "$CODENAME" > "$tmp/etc/apt/sources.list.d/99-traduia-offline.list"
+    fi
+    if ! write_distributed_pins "$tmp" "$src"; then
+        echo "[ERROR] Could not prepare package pinning." >&2
+        safe_rm_rf "$TMP_BASE" "$tmp" || true
+        return 1
     fi
     echo "$tmp" > "$TRADUIA_APT_ENV"
     chown root:root "$TRADUIA_APT_ENV" 2>/dev/null || true
@@ -714,8 +765,8 @@ run_apt() {
                 -o "Dir::Etc::trustedparts=/etc/apt/trusted.gpg.d" \
                 -o "Dir::Etc::main=/etc/apt/apt.conf" \
                 -o "Dir::Etc::parts=/etc/apt/apt.conf.d" \
-                -o "Dir::Etc::preferences=/etc/apt/preferences" \
-                -o "Dir::Etc::preferencesparts=/etc/apt/preferences.d" \
+                -o "Dir::Etc::preferences=$d/etc/apt/preferences" \
+                -o "Dir::Etc::preferencesparts=$d/etc/apt/preferences.d" \
                 -o "Dir::State::lists=$d/lists" \
                 -o "Dir::Cache=$d/cache" \
                 -o "Dir::Log=$d/log" \
@@ -729,6 +780,37 @@ run_apt() {
         fi
     fi
     apt-get "$@"
+}
+
+function ensure_apt_env_with_pins() {
+    local d
+    d="$(cat "$TRADUIA_APT_ENV" 2>/dev/null || true)"
+    if [ -n "$d" ] && [ -d "$d" ] && [ -f "$d/etc/apt/preferences.d/99-traduia-highest" ]; then
+        return 0
+    fi
+    prepare_apt_env
+}
+
+function self_update_zero_package() {
+    local src before after
+    src="$(cat "$TRADUIA_SOURCE_FILE" 2>/dev/null || echo internet)"
+    if [ "$src" = "internet" ] || [ -z "$src" ]; then
+        return 1
+    fi
+    if [ "${TRADUIA_SELF_UPDATE_DONE:-0}" = "1" ]; then
+        return 1
+    fi
+    before="$(dpkg-query -W -f='${Version}' zero-lliurex-traduia 2>/dev/null || true)"
+    if ! run_apt install -y --no-install-recommends --allow-downgrades zero-lliurex-traduia; then
+        echo "[WARN] Could not update zero-lliurex-traduia; continuing with the current version." >&2
+        return 2
+    fi
+    after="$(dpkg-query -W -f='${Version}' zero-lliurex-traduia 2>/dev/null || true)"
+    if [ -n "$after" ] && [ "$after" != "$before" ]; then
+        export TRADUIA_SELF_UPDATE_DONE=1
+        return 0
+    fi
+    return 1
 }
 
 install_traduia_from_source() {
@@ -922,12 +1004,24 @@ do_postinstall() {
 do_install() {
     require_root
     do_preinstall || exit 1
+    if self_update_zero_package; then
+        /usr/sbin/traduia-config install-package "$@" || exit 1
+        exec /usr/sbin/traduia-config postinstall
+    fi
     install_traduia_from_source || { cleanup_apt_env || true; exit 1; }
     do_postinstall
 }
 
 do_install_package() {
     require_root
+    local src
+    src="$(cat "$TRADUIA_SOURCE_FILE" 2>/dev/null || echo internet)"
+    if [ "$src" != "internet" ] && [ -n "$src" ]; then
+        ensure_apt_env_with_pins || exit 1
+        if self_update_zero_package; then
+            exec /usr/sbin/traduia-config install-package "$@"
+        fi
+    fi
     install_traduia_from_source
 }
 
