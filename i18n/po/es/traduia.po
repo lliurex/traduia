@@ -170,7 +170,7 @@ msgstr "Ver traducido"
 
 #: traduia_server.py:976
 msgid "Here you will see the teacher's speech in your chosen language…"
-msgstr "Aquí verás el discurso del profesor en el idioma elegido…"
+msgstr "Aquí verás el discurso del docente en el idioma elegido…"
 
 #: traduia_server.py:978 traduia_server.py:981
 msgid "disconnected"
