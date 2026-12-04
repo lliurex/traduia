@@ -1,3 +1,10 @@
+traduia (0.9.9.7.5) jammy; urgency=medium
+
+  * Install highest available distributed package versions over apt pinning.
+  * Self-update zero-lliurex-traduia from USB/LAN.
+
+ -- M.Angel Juan <m.angel.juan@gmail.com>  Fri, 04 Dec 2026 13:35:03 +0100
+
 traduia (0.9.9.7.4) jammy; urgency=medium
 
   * Update minor translation for teacher word.
