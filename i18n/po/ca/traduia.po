@@ -1870,6 +1870,14 @@ msgstr "  help              esta ajuda"
 msgid "LliureX metas check disabled (--disable-meta-checks)"
 msgstr "Comprovació de metes LliureX desactivada (--disable-meta-checks)"
 
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:1109
+msgid "Saved installation source removed."
+msgstr "Origen d'instal·lació desat eliminat."
+
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:1282
+msgid "  reset-source      remove the saved installation source"
+msgstr "  reset-source      elimina l'origen d'instal·lació desat"
+
 #~ msgid "Piper is already installed; keeping the current voices."
 #~ msgstr "Piper ja està instal·lat; es conserven les veus actuals."
 

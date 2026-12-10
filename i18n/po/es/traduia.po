@@ -1877,6 +1877,14 @@ msgstr "  help              esta ayuda"
 msgid "LliureX metas check disabled (--disable-meta-checks)"
 msgstr "Comprobación de metas LliureX desactivada (--disable-meta-checks)"
 
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:1109
+msgid "Saved installation source removed."
+msgstr "Origen de instalación guardado eliminado."
+
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:1282
+msgid "  reset-source      remove the saved installation source"
+msgstr "  reset-source      elimina el origen de instalación guardado"
+
 #~ msgid "Piper is already installed; keeping the current voices."
 #~ msgstr "Piper ya está instalado; se conservan las voces actuales."
 
