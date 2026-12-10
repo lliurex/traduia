@@ -31,6 +31,7 @@ case "$ACTION" in
     preInstall)
         if has_pkg traduia; then
             if [ -x "$TRADUIA_CONFIG" ]; then
+                "$TRADUIA_CONFIG" reset-source >/dev/null 2>&1 || true
                 "$TRADUIA_CONFIG" preinstall
                 exit $?
             fi

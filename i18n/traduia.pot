@@ -1753,3 +1753,11 @@ msgstr ""
 #: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:1186
 msgid "LliureX metas check disabled (--disable-meta-checks)"
 msgstr ""
+
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:1109
+msgid "Saved installation source removed."
+msgstr ""
+
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:1282
+msgid "  reset-source      remove the saved installation source"
+msgstr ""
