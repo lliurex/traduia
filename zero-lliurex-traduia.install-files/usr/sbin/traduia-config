@@ -22,6 +22,7 @@
 #                                           marcadores)
 #   traduia-config status                 → estado de las entradas web
 #   traduia-config validate <dir|url>     → validación rápida de repositorio
+#   traduia-config reset-source           → elimina el origen de instalación guardado
 #
 # Opción global (antes o después del comando):
 #   --disable-meta-checks                 → omite la comprobación de metas
@@ -285,7 +286,7 @@ function find_repo_traduia_deb() {
     if [ -z "$codename" ]; then
         return 1
     fi
-    if [[ "$src" == http://* || "$src" == https://* ]]; then
+    if is_http_url "$src"; then
         manifest_tmp="$(mktemp)"
         if ! curl -fsSL --connect-timeout 5 --max-time 15 -o "$manifest_tmp" "$src/manifest.json" 2>/dev/null; then
             safe_rm_f "$TMP_BASE" "$manifest_tmp" || true
@@ -331,7 +332,7 @@ function find_repo_traduia_deb() {
     if [ -n "$best" ]; then
         REPO_DEB_PATH="$best"
         REPO_DEB_VER="$bestver"
-        if [[ "$src" == http://* || "$src" == https://* ]]; then
+        if is_http_url "$src"; then
             REPO_DEB_TMP="1"
         fi
         return 0
@@ -521,6 +522,13 @@ ask_optimization() {
 # Origen único de instalación y Piper
 # =========================================================
 
+is_http_url() {
+    case "$1" in
+        http://*|https://*) return 0 ;;
+        *) return 1 ;;
+    esac
+}
+
 valid_install_repo_dir() {
     local repo="${1%/}"
     [ -n "$repo" ] && [ -d "$repo" ] || return 1
@@ -555,6 +563,7 @@ find_install_repo_root() {
 valid_install_repo_url() {
     local url="${1%/}"
     [ -n "$url" ] || return 1
+    is_http_url "$url" || return 1
     curl -fsSL --connect-timeout 5 --max-time 10 -o /dev/null "$url/debs/$CODENAME/Packages" 2>/dev/null || return 1
     if [ "$mode" == "Server" ]; then
         valid_repo_url "$url" || return 1
@@ -562,8 +571,38 @@ valid_install_repo_url() {
     return 0
 }
 
+normalize_install_repo_url() {
+    local raw="${1%/}" url
+    [ -n "$raw" ] || return 1
+    case "$raw" in
+        *://*)
+            is_http_url "$raw" || return 1
+            valid_install_repo_url "$raw" || return 1
+            printf '%s\n' "$raw"
+            return 0
+            ;;
+    esac
+    for url in "https://$raw" "http://$raw"; do
+        if valid_install_repo_url "$url"; then
+            printf '%s\n' "$url"
+            return 0
+        fi
+    done
+    return 1
+}
+
+install_source_structurally_valid() {
+    local src="$1"
+    [ "$src" = "internet" ] && return 0
+    if [ -d "$src" ]; then
+        valid_install_repo_dir "$src"
+        return $?
+    fi
+    is_http_url "$src"
+}
+
 ask_install_source() {
-    local repo_title repo_filter selected_path repo_path
+    local repo_title repo_filter selected_path repo_path raw_url repo_url
     SOURCE_TITLE=$(_ "Installation source")
     SOURCE_LABEL=$(_ "Where are the packages and models taken from?")
     SOURCE_INT=$(_ "Internet")
@@ -604,16 +643,15 @@ ask_install_source() {
         elif [ "$selected" == "$SOURCE_LAN" ]; then
             while [ -z "$INSTALL_SOURCE" ]; do
                 echo "[INFO] $(_ "Asking offline repository URL (LAN)")"
-                repo_url=$(kdialog --inputbox "$(_ "Offline repository URL (LAN):")")
+                raw_url=$(kdialog --inputbox "$(_ "Offline repository URL (LAN):")")
                 if [ $? -ne 0 ]; then
                     abort_install
                 fi
-                repo_url="${repo_url%/}"
-                if valid_install_repo_url "$repo_url"; then
+                if repo_url="$(normalize_install_repo_url "$raw_url")"; then
                     INSTALL_SOURCE="$repo_url"
                 else
-                    kdialog --error "$(_ "The repository is not valid:") $repo_url"
-                    echo "[WARN] $(_ "The repository is not valid:") $repo_url" >&2
+                    kdialog --error "$(_ "The repository is not valid:") $raw_url"
+                    echo "[WARN] $(_ "The repository is not valid:") $raw_url" >&2
                 fi
             done
         fi
@@ -661,7 +699,7 @@ function write_distributed_pins() {
                     piper-tts-voices-it piper-tts-voices-ru)
     : > "$pin_file" || return 1
     list="$src/debs-$CODENAME.txt"
-    if [[ "$src" == http://* || "$src" == https://* ]]; then
+    if is_http_url "$src"; then
         tmp_list="$(mktemp)"
         if ! curl -fsSL --connect-timeout 5 --max-time 10 -o "$tmp_list" "$list" 2>/dev/null; then
             safe_rm_f "$TMP_BASE" "$tmp_list" || true
@@ -712,7 +750,7 @@ prepare_apt_env() {
     # Reutiliza las listas del sistema si el refresco completo tarda o falla.
     find /var/lib/apt/lists -maxdepth 1 -type f -name '*_*' \
         -exec cp -a {} "$tmp/lists/" \; 2>/dev/null || :
-    if [[ "$src" == http://* || "$src" == https://* ]]; then
+    if is_http_url "$src"; then
         printf 'deb [trusted=yes] %s/debs/%s ./\n' "${src%/}" "$CODENAME" > "$tmp/etc/apt/sources.list.d/99-traduia-offline.list"
     else
         printf 'deb [trusted=yes] file:%s/debs/%s ./\n' "${src%/}" "$CODENAME" > "$tmp/etc/apt/sources.list.d/99-traduia-offline.list"
@@ -838,7 +876,7 @@ install_piper_all_voices() {
     fi
     list="$src/debs-$CODENAME.txt"
     tmp_list=""
-    if [[ "$src" == http://* || "$src" == https://* ]]; then
+    if is_http_url "$src"; then
         tmp_list="$(mktemp)"
         if ! curl -fsSL --connect-timeout 5 --max-time 10 -o "$tmp_list" "$list" 2>/dev/null; then
             echo "[WARN] $(_ "Could not download the package list from:") $list" >&2
@@ -871,6 +909,7 @@ install_piper_all_voices() {
 
 do_preinstall() {
     require_root
+    local normalized_source saved_source
     case "${CLI_MODE:-}" in
         ""|Client|Server) ;;
         *) echo "[ERROR] $(_ "Invalid mode:") $CLI_MODE" >&2; return 1 ;;
@@ -880,17 +919,42 @@ do_preinstall() {
         *) echo "[ERROR] $(_ "Invalid Piper value:") $CLI_PIPER" >&2; return 1 ;;
     esac
     [ -n "${CLI_MODE:-}" ] && echo "$CLI_MODE" > "$TRADUIA_MODE_FILE"
-    [ -n "${CLI_SOURCE:-}" ] && echo "$CLI_SOURCE" > "$TRADUIA_SOURCE_FILE"
     [ -n "${CLI_PIPER:-}" ] && echo "$CLI_PIPER" > "$TRADUIA_PIPER_FILE"
 
     ask_mode
+
+    # Normaliza el origen indicado por CLI. No se guarda nada sin validar.
+    if [ -n "${CLI_SOURCE:-}" ]; then
+        if [ "$CLI_SOURCE" = "internet" ]; then
+            echo "internet" > "$TRADUIA_SOURCE_FILE"
+        elif [ -d "$CLI_SOURCE" ]; then
+            if ! valid_install_repo_dir "$CLI_SOURCE"; then
+                echo "[ERROR] $(_ "The repository is not valid:") $CLI_SOURCE" >&2
+                return 1
+            fi
+            echo "$CLI_SOURCE" > "$TRADUIA_SOURCE_FILE"
+        else
+            if ! normalized_source="$(normalize_install_repo_url "$CLI_SOURCE")"; then
+                echo "[ERROR] $(_ "The repository is not valid:") $CLI_SOURCE" >&2
+                return 1
+            fi
+            echo "$normalized_source" > "$TRADUIA_SOURCE_FILE"
+        fi
+    fi
+
+    # Un marcador de una ejecución anterior puede ser inválido (por ejemplo,
+    # una URL sin esquema). Se descarta y se vuelve a preguntar el origen.
+    if [ -f "$TRADUIA_SOURCE_FILE" ]; then
+        saved_source="$(cat "$TRADUIA_SOURCE_FILE" 2>/dev/null || true)"
+        if [ -z "$saved_source" ] || ! install_source_structurally_valid "$saved_source"; then
+            echo "[WARN] Removing invalid saved installation source: $saved_source" >&2
+            cleanup_apt_env || true
+            safe_rm_f "$TMP_BASE" "$TRADUIA_SOURCE_FILE" || true
+        fi
+    fi
+
     if [ ! -f "$TRADUIA_SOURCE_FILE" ]; then
         ask_install_source
-    elif [ -n "${CLI_SOURCE:-}" ] && [ "$CLI_SOURCE" != "internet" ]; then
-        if ! valid_install_repo_dir "$CLI_SOURCE" && ! valid_install_repo_url "$CLI_SOURCE"; then
-            echo "[ERROR] $(_ "The repository is not valid:") $CLI_SOURCE" >&2
-            return 1
-        fi
     fi
     if [ ! -f "$TRADUIA_PIPER_FILE" ]; then
         ask_piper
@@ -1036,6 +1100,13 @@ do_configure() {
     fi
     prepare_apt_env || true
     do_postinstall
+}
+
+do_reset_source() {
+    require_root
+    cleanup_apt_env || true
+    safe_rm_f "$TMP_BASE" "$TRADUIA_SOURCE_FILE" || true
+    echo "$(_ "Saved installation source removed.")"
 }
 
 do_remove() {
@@ -1208,6 +1279,7 @@ show_help() {
     echo "$(_ "  remove            ask about models/Piper + apt-get remove + cleanup")"
     echo "$(_ "  preinstall        Q&A (mode/source/Piper/optimization) + markers")"
     echo "$(_ "  postinstall       Piper/models + web entries (zero-center)")"
+    echo "$(_ "  reset-source      remove the saved installation source")"
     echo "$(_ "  status            web entries status")"
     echo "$(_ "  validate <dir|url>  quick models repository validation")"
     echo "$(_ "  --mode <Client|Server>  installation mode")"
@@ -1311,6 +1383,7 @@ case "${ARGS[0]:-}" in
     remove)        do_remove ;;
     preinstall)    do_preinstall ;;
     postinstall)   do_postinstall ;;
+    reset-source)  do_reset_source ;;
     status)        do_status ;;
     validate)      do_validate "${ARGS[1]:-}" ;;
     help|-h|--help) show_help ;;
