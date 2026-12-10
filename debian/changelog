@@ -1,3 +1,9 @@
+traduia (0.9.9.7.6) noble; urgency=medium
+
+  * Remove and validate LAN sources between installations.
+
+ -- M.Angel Juan <m.angel.juan@gmail.com>  Thu, 10 Dec 2026 09:10:03 +0100
+
 traduia (0.9.9.7.5) noble; urgency=medium
 
   * Install highest available distributed package versions over apt pinning.
