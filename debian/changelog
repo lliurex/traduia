@@ -1,3 +1,9 @@
+traduia (0.9.9.7.6) jammy; urgency=medium
+
+  * Remove and validate LAN sources between installations.
+
+ -- M.Angel Juan <m.angel.juan@gmail.com>  Thu, 10 Dec 2026 09:07:03 +0100
+
 traduia (0.9.9.7.5) jammy; urgency=medium
 
   * Install highest available distributed package versions over apt pinning.
