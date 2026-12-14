@@ -10,7 +10,8 @@
 # Uso:
 #   sudo ./install-offline.sh [--client|--server|--all]
 #                             [--with-piper|--without-piper]
-#                             [--run-config|--no-run-config] [--yes]
+#                             [--run-config|--configure|--no-run-config]
+#                             [--yes] [--help]
 #
 # Modos:
 #   --client   TraduIA cliente
@@ -304,8 +305,8 @@ printf 'deb [trusted=yes] file:%s ./\n' "$DEBS_DIR" \
     > "$TMP_APT/etc/apt/sources.list.d/99-traduia-offline.list"
 
 # Pins a 500 para los paquetes distribuidos: neutralizan el pin genérico
-# de LliureX (666) y permiten que gane la versión mayor entre USB/LAN y
-# los repositorios del sistema. Las dependencias no se incluyen.
+# de LliureX (666) y permiten que gane la versión mayor entre el repositorio
+# offline y los repositorios del sistema. Las dependencias no se incluyen.
 pin_pkgs=("${LIST_PKGS[@]}")
 if [ "${#pin_pkgs[@]}" -eq 0 ]; then
     pin_pkgs=("${SELECTED[@]}")
