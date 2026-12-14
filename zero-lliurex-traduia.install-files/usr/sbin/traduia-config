@@ -128,6 +128,41 @@ function abort_install() {
     exit 1
 }
 
+# ask_combobox <title> <text> <default> <option>...
+# Cancel aborts the operation. An empty answer uses the default when set;
+# otherwise the dialog is reopened until a valid option is selected.
+function ask_combobox() {
+    local title="$1" text="$2" default="$3"
+    shift 3
+    local options=("$@")
+    local choice ret opt valid
+    while :; do
+        if [ -n "$default" ]; then
+            choice=$(kdialog --title "$title" --combobox "$text" "${options[@]}" --default "$default")
+        else
+            choice=$(kdialog --title "$title" --combobox "$text" "${options[@]}")
+        fi
+        ret=$?
+        if [ $ret -ne 0 ]; then
+            abort_install
+        fi
+        if [ -z "$choice" ] && [ -n "$default" ]; then
+            choice="$default"
+        fi
+        valid=false
+        for opt in "${options[@]}"; do
+            if [ "$choice" == "$opt" ]; then
+                valid=true
+                break
+            fi
+        done
+        if [ "$valid" = "true" ]; then
+            printf '%s\n' "$choice"
+            return 0
+        fi
+    done
+}
+
 # Las operaciones que modifican el sistema requieren root.
 function require_root() {
     if [ "$(id -u)" -ne 0 ]; then
@@ -149,6 +184,9 @@ TRADUIA_OPTIMIZE_FILE="${TMP_BASE}/.traduia_optimize_model"
 TRADUIA_PIPER_FILE="${TMP_BASE}/.traduia_install_piper"
 TRADUIA_APT_ENV="${TMP_BASE}/.traduia_apt_env"
 CODENAME="$(. /etc/os-release 2>/dev/null; echo "${VERSION_CODENAME:-}")"
+
+# Repositorio GVA por defecto para instalaciones desde LAN.
+GVA_SOURCE_URL="http://lliurex.net/recursos/ai/traduia"
 
 # Marcador persistente del modo de instalación (Server/Client)
 TRADUIA_MODE_FLAG="/opt/ai/traduia/.mode"
@@ -474,28 +512,21 @@ ask_mode() {
         chown root:root "$TRADUIA_MODE_FILE"
         return
     fi
-    mode=""
-    while [ ! -n "$mode" ]; do
-        # Definimos las etiquetas traducidas para el UI
-        CLIENT_LABEL=$(_ "Client")
-        SERVER_LABEL=$(_ "Server")
+    # Definimos las etiquetas traducidas para el UI
+    CLIENT_LABEL=$(_ "Client")
+    SERVER_LABEL=$(_ "Server")
 
-        # kdialog muestra las etiquetas traducidas
-        echo "[INFO] $(_ "Asking install mode")"
-        selected=$(kdialog --title "$(_ "Mode selector")" --combobox "$(_ "Install mode:")" "$CLIENT_LABEL" "$SERVER_LABEL")
-        ret=$?
-        if [ $ret -ne 0 ]; then
-            abort_install
-        fi
+    # Sin default: se reabre hasta que se seleccione Client o Server.
+    echo "[INFO] $(_ "Asking install mode")"
+    selected="$(ask_combobox "$(_ "Mode selector")" "$(_ "Install mode:")" "" "$CLIENT_LABEL" "$SERVER_LABEL")"
 
-        # Mapeamos la selección a un valor interno neutro (en inglés)
-        if [ "$selected" == "$SERVER_LABEL" ]; then
-            mode="Server"
-        else
-            mode="Client"
-        fi
-        echo "[INFO] $(_ "Install mode selected:") $mode"
-    done
+    # Mapeamos la selección a un valor interno neutro (en inglés)
+    if [ "$selected" == "$SERVER_LABEL" ]; then
+        mode="Server"
+    else
+        mode="Client"
+    fi
+    echo "[INFO] $(_ "Install mode selected:") $mode"
     # Guardamos el valor interno, no el traducido
     echo "$mode" > "$TRADUIA_MODE_FILE"
 }
@@ -507,13 +538,9 @@ ask_optimization() {
     OPT_YES=$(_ "Optimized (experimental)")
 
     echo "[INFO] $(_ "Asking optimization mode")"
-    selected=$(kdialog --title "$OPT_TITLE" --combobox "$OPT_LABEL" "$OPT_NO" "$OPT_YES")
-    ret=$?
-    if [ $ret -ne 0 ]; then
-        abort_install
-    fi
+    selected="$(ask_combobox "$OPT_TITLE" "$OPT_LABEL" "$OPT_NO" "$OPT_NO" "$OPT_YES")"
     echo "[INFO] $(_ "Optimization mode selected:") $selected"
-    if [ -n "$selected" ] && [ "$selected" == "$OPT_YES" ]; then
+    if [ "$selected" == "$OPT_YES" ]; then
         echo "optimized" > "$TRADUIA_OPTIMIZE_FILE"
     fi
 }
@@ -605,20 +632,23 @@ ask_install_source() {
     local repo_title repo_filter selected_path repo_path raw_url repo_url
     SOURCE_TITLE=$(_ "Installation source")
     SOURCE_LABEL=$(_ "Where are the packages and models taken from?")
-    SOURCE_INT=$(_ "Internet")
-    SOURCE_USB=$(_ "USB")
-    SOURCE_LAN=$(_ "LAN")
+    SOURCE_GVA="GVA"
+    SOURCE_USB=$(_ "USB (Advanced)")
+    SOURCE_LAN=$(_ "LAN (Advanced)")
+    SOURCE_UPSTREAM=$(_ "Upstream repositories (Advanced)")
     INSTALL_SOURCE=""
 
     while [ -z "$INSTALL_SOURCE" ]; do
-        echo "[INFO] $(_ "Asking installation source (Internet/USB/LAN)")"
-        selected=$(kdialog --title "$SOURCE_TITLE" --combobox "$SOURCE_LABEL" "$SOURCE_INT" "$SOURCE_USB" "$SOURCE_LAN")
-        ret=$?
-        if [ $ret -ne 0 ]; then
-            abort_install
-        fi
-        if [ "$selected" == "$SOURCE_INT" ]; then
-            INSTALL_SOURCE="internet"
+        echo "[INFO] $(_ "Asking installation source (GVA/USB/LAN/Upstream)")"
+        selected="$(ask_combobox "$SOURCE_TITLE" "$SOURCE_LABEL" "$SOURCE_GVA" "$SOURCE_GVA" "$SOURCE_USB" "$SOURCE_LAN" "$SOURCE_UPSTREAM")"
+
+        if [ "$selected" == "$SOURCE_GVA" ]; then
+            if valid_install_repo_url "$GVA_SOURCE_URL"; then
+                INSTALL_SOURCE="$GVA_SOURCE_URL"
+            else
+                kdialog --error "$(_ "The repository is not valid:") $GVA_SOURCE_URL"
+                echo "[WARN] $(_ "The repository is not valid:") $GVA_SOURCE_URL" >&2
+            fi
         elif [ "$selected" == "$SOURCE_USB" ]; then
             if [ "$mode" == "Server" ]; then
                 repo_title=$(_ "Select manifest.json or the repository folder (USB):")
@@ -643,7 +673,7 @@ ask_install_source() {
         elif [ "$selected" == "$SOURCE_LAN" ]; then
             while [ -z "$INSTALL_SOURCE" ]; do
                 echo "[INFO] $(_ "Asking offline repository URL (LAN)")"
-                raw_url=$(kdialog --inputbox "$(_ "Offline repository URL (LAN):")")
+                raw_url=$(kdialog --inputbox "$(_ "Offline repository URL (LAN):")" "")
                 if [ $? -ne 0 ]; then
                     abort_install
                 fi
@@ -654,6 +684,8 @@ ask_install_source() {
                     echo "[WARN] $(_ "The repository is not valid:") $raw_url" >&2
                 fi
             done
+        elif [ "$selected" == "$SOURCE_UPSTREAM" ]; then
+            INSTALL_SOURCE="internet"
         fi
     done
     echo "$INSTALL_SOURCE" > "$TRADUIA_SOURCE_FILE"
@@ -671,11 +703,7 @@ ask_piper() {
     YES_LABEL=$(_ "Yes")
     NO_LABEL=$(_ "No")
     echo "[INFO] $(_ "Asking whether to install the Piper TTS (TextToSpeech) text-to-speech reader")"
-    selected=$(kdialog --title "$(_ "Piper TTS (TextToSpeech)")" --combobox "$(_ "Piper TTS (TextToSpeech) text-to-speech reader. Do you want to install it?")" "$YES_LABEL" "$NO_LABEL")
-    ret=$?
-    if [ $ret -ne 0 ]; then
-        abort_install
-    fi
+    selected="$(ask_combobox "$(_ "Piper TTS (TextToSpeech)")" "$(_ "Piper TTS (TextToSpeech) text-to-speech reader. Do you want to install it?")" "$YES_LABEL" "$YES_LABEL" "$NO_LABEL")"
     if [ "$selected" == "$YES_LABEL" ]; then
         echo "yes" > "$TRADUIA_PIPER_FILE"
     else
@@ -1116,11 +1144,7 @@ do_remove() {
         KEEP_LABEL=$(_ "Keep")
         DELETE_LABEL=$(_ "Delete")
         echo "[INFO] $(_ "Asking to remove the Piper TTS (TextToSpeech) text-to-speech reader")"
-        selected=$(kdialog --title "$(_ "Remove the Piper TTS (TextToSpeech) text-to-speech reader?")" --combobox "$(_ "Do you want to remove the Piper TTS (TextToSpeech) text-to-speech reader and its voices?")" "$KEEP_LABEL" "$DELETE_LABEL")
-        ret=$?
-        if [ $ret -ne 0 ]; then
-            abort_install
-        fi
+        selected="$(ask_combobox "$(_ "Remove the Piper TTS (TextToSpeech) text-to-speech reader?")" "$(_ "Do you want to remove the Piper TTS (TextToSpeech) text-to-speech reader and its voices?")" "$KEEP_LABEL" "$KEEP_LABEL" "$DELETE_LABEL")"
         if [ "$selected" == "$DELETE_LABEL" ]; then
             REMOVE_PIPER=true
         fi
@@ -1132,11 +1156,7 @@ do_remove() {
         KEEP_LABEL=$(_ "Keep")
         DELETE_LABEL=$(_ "Delete")
         echo "[INFO] $(_ "Asking remove models")"
-        selected=$(kdialog --title "$(_ "Remove models?")" --combobox "$(_ "Do you want to delete the downloaded models?")" "$KEEP_LABEL" "$DELETE_LABEL")
-        ret=$?
-        if [ $ret -ne 0 ]; then
-            abort_install
-        fi
+        selected="$(ask_combobox "$(_ "Remove models?")" "$(_ "Do you want to delete the downloaded models?")" "$KEEP_LABEL" "$KEEP_LABEL" "$DELETE_LABEL")"
         if [ "$selected" == "$DELETE_LABEL" ]; then
             REMOVE_MODELS=true
         fi
@@ -1248,13 +1268,9 @@ interactive_main() {
     REMOVE_LABEL=$(_ "Remove")
     echo "[INFO] $(_ "Asking operation")"
     if $DETECTED; then
-        selected=$(kdialog --title "$(_ "TraduIA configuration")" --combobox "$(_ "What do you want to do?")" "$INSTALL_LABEL" "$REMOVE_LABEL")
+        selected="$(ask_combobox "$(_ "TraduIA configuration")" "$(_ "What do you want to do?")" "" "$INSTALL_LABEL" "$REMOVE_LABEL")"
     else
-        selected=$(kdialog --title "$(_ "TraduIA configuration")" --combobox "$(_ "What do you want to do?")" "$INSTALL_LABEL")
-    fi
-    ret=$?
-    if [ $ret -ne 0 ]; then
-        abort_install
+        selected="$(ask_combobox "$(_ "TraduIA configuration")" "$(_ "What do you want to do?")" "" "$INSTALL_LABEL")"
     fi
     echo "[INFO] $(_ "Operation selected:") $selected"
 

@@ -1834,6 +1834,24 @@ msgstr "Saved installation source removed."
 msgid "  reset-source      remove the saved installation source"
 msgstr "  reset-source      remove the saved installation source"
 
+
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:637
+msgid "USB (Advanced)"
+msgstr "USB (Advanced)"
+
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:638
+msgid "LAN (Advanced)"
+msgstr "LAN (Advanced)"
+
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:639
+msgid "Upstream repositories (Advanced)"
+msgstr "Upstream repositories (Advanced)"
+
+
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:643
+msgid "Asking installation source (GVA/USB/LAN/Upstream)"
+msgstr "Asking installation source (GVA/USB/LAN/Upstream)"
+
 #~ msgid "Piper is already installed; keeping the current voices."
 #~ msgstr "Piper is already installed; keeping the current voices."
 
