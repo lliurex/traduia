@@ -1878,6 +1878,24 @@ msgstr "Origen d'instal·lació desat eliminat."
 msgid "  reset-source      remove the saved installation source"
 msgstr "  reset-source      elimina l'origen d'instal·lació desat"
 
+
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:637
+msgid "USB (Advanced)"
+msgstr "USB (Avançat)"
+
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:638
+msgid "LAN (Advanced)"
+msgstr "LAN (Avançat)"
+
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:639
+msgid "Upstream repositories (Advanced)"
+msgstr "Repositoris upstream (Avançat)"
+
+
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:643
+msgid "Asking installation source (GVA/USB/LAN/Upstream)"
+msgstr "Preguntant l'origen d'instal·lació (GVA/USB/LAN/Upstream)"
+
 #~ msgid "Piper is already installed; keeping the current voices."
 #~ msgstr "Piper ja està instal·lat; es conserven les veus actuals."
 
