@@ -1,3 +1,11 @@
+traduia (0.9.9.7.7) noble; urgency=medium
+
+  * Remove unused .h5 model files from generated repositories.
+  * Add download mirror script.
+  * Add GVA installation source and default installation options.
+
+ -- M.Angel Juan <m.angel.juan@gmail.com>  Mon, 14 Dec 2026 12:48:03 +0100
+
 traduia (0.9.9.7.6) noble; urgency=medium
 
   * Remove and validate LAN sources between installations.
