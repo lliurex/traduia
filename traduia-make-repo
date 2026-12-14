@@ -211,6 +211,7 @@ usage() {
     echo "  $(_ "Data paths such as /srv/export/traduia, /media/<user>/<usb>, /opt/<app> or /tmp/<dir> are fine.")"
     echo ""
     echo "$(_ "The repository includes debs/<distro>/Packages and Packages.gz, install-offline.sh and the package lists.")"
+    echo "  The repository also includes copy-traduia-mirror.sh."
 }
 
 # =========================================================
@@ -260,6 +261,7 @@ ALLOWED_TOP = ("whisper-small/", "ct2/", "marian/", "wheels/", "debs/")
 ROOT_FILES = (
     "verify-models.py",
     "install-offline.sh",
+    "copy-traduia-mirror.sh",
     "debs-jammy.txt",
     "debs-noble.txt",
     "debs-sources.conf",
@@ -378,6 +380,7 @@ ALLOWED_TOP = ("whisper-small/", "ct2/", "marian/", "wheels/", "debs/")
 ROOT_FILES = (
     "verify-models.py",
     "install-offline.sh",
+    "copy-traduia-mirror.sh",
     "debs-jammy.txt",
     "debs-noble.txt",
     "debs-sources.conf",
@@ -1081,6 +1084,21 @@ generate_debs_index() {
 }
 
 # =========================================================
+# write_mirror_script <out_dir>: copia el script de espejo
+# del repositorio junto al resto de helpers.
+# =========================================================
+write_mirror_script() {
+    local out_dir="$1"
+    local src="$DEBS_DATA_DIR/copy-traduia-mirror.sh"
+    if [ -r "$src" ]; then
+        cp -f "$src" "$out_dir/copy-traduia-mirror.sh"
+        chmod +x "$out_dir/copy-traduia-mirror.sh"
+    else
+        echo "[WARN] Mirror script not found: $src" >&2
+    fi
+}
+
+# =========================================================
 # write_offline_installer <out_dir>: copia al repositorio el
 # instalador offline y las listas/fuentes que necesita.
 # =========================================================
@@ -1529,6 +1547,7 @@ if [ "$ACTION" = "wheels" ]; then
     if ! make_wheels "$OUT_DIR"; then
         exit 1
     fi
+    write_mirror_script "$OUT_DIR"
     write_verify_script "$OUT_DIR"
     generate_manifest "$OUT_DIR"
     echo ""
@@ -1549,6 +1568,7 @@ if [ "$ACTION" = "debs" ]; then
             ;;
     esac
     write_offline_installer "$OUT_DIR" || rc=$?
+    write_mirror_script "$OUT_DIR"
     write_verify_script "$OUT_DIR"
     generate_manifest "$OUT_DIR"
     echo ""
@@ -1569,6 +1589,7 @@ if [ "$ACTION" = "fetch" ]; then
     mkdir -p "$OUT_DIR"
     FETCH_INCOMPLETE=false
     fetch_inet_models "$MODE" "$OUT_DIR" || FETCH_INCOMPLETE=true
+    write_mirror_script "$OUT_DIR"
     write_verify_script "$OUT_DIR"
     generate_manifest "$OUT_DIR"
     echo ""
@@ -1595,6 +1616,7 @@ if [ "$ACTION" = "full" ]; then
     make_debs "$OUT_DIR" jammy "$DEBS_DIR_JAMMY" ${EXTRA_REPOS_JAMMY[@]+"${EXTRA_REPOS_JAMMY[@]}"} || rc=$?
     make_debs "$OUT_DIR" noble "$DEBS_DIR_NOBLE" ${EXTRA_REPOS_NOBLE[@]+"${EXTRA_REPOS_NOBLE[@]}"} || rc=$?
     write_offline_installer "$OUT_DIR" || rc=$?
+    write_mirror_script "$OUT_DIR"
     write_verify_script "$OUT_DIR"
     generate_manifest "$OUT_DIR"
     echo ""
@@ -1768,6 +1790,7 @@ if [ "$ACTION" = "export" ]; then
     check_output_set "marian" "pytorch_model.bin"
 
     # --- Verificador de integridad (viaja con el repositorio, junto al manifest) ---
+    write_mirror_script "$OUT_DIR"
     write_verify_script "$OUT_DIR"
 
     # --- Generate manifest.json with full sha256 hashing ---
