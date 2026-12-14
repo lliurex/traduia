@@ -15,8 +15,8 @@ traducciones, soportando múltiples idiomas.
 
 - `traduia` / `traduia_server.py`: servidor de transcripción y traducción,
   con el cliente web incluido.
-- `install-models-traduia`: instalación de modelos desde Internet, USB o
-  LAN.
+- `install-models-traduia`: instalación de modelos desde un repositorio
+  HTTP, un directorio local (USB) o HuggingFace.
 - `traduia-make-repo`: genera repositorios offline (modelos + wheels +
   debs) — acciones `--export`, `--fetch`, `--wheels`, `--debs` y `--full`.
 - `traduia-config` (paquete `zero-lliurex-traduia`): instalación y
@@ -73,14 +73,17 @@ instaladores zero-center, Piper, voces, ONNX y dependencias estáticas) y un
 índice apt local se empaquetan en un repositorio autocontenido (con
 `manifest.json` y verificación sha256). Incluye `install-offline.sh`, que
 instala desde el USB/directorio usando un entorno apt temporal en `/tmp` sin
-modificar los repositorios del sistema. También se puede publicar por HTTP e
-instalar en aulas sin salida a Internet.
+modificar los repositorios del sistema, y `copy-traduia-mirror.sh`, que
+replica el repositorio GVA actualizado
+(`http://lliurex.net/recursos/ai/traduia`) en un USB o directorio local.
+También se puede publicar por HTTP e instalar en aulas sin salida a Internet.
 
 ## Documentación
 
-- `docs/howto-export-models.md` — guía completa (creación del repositorio e
-  instalación, con la referencia de comandos en el apéndice).
-- `docs/readme.md` — guía mínima: repositorio completo en un USB.
+- `docs/howto-export-models.md` — guía completa (creación del repositorio,
+  copia desde GVA, instalación y referencia de comandos).
+- `docs/readme.md` — guía mínima: repositorio en un USB (copia de GVA o
+  generación completa).
 
 ## Requisitos
 

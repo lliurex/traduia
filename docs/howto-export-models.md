@@ -4,7 +4,8 @@ Este documento describe el flujo completo de trabajo con el **repositorio
 offline de TraduIA**: cómo **crear** un repositorio autocontenido (modelos de
 traducción y transcripción, dependencias Python y paquetes del sistema, con
 un `manifest.json` de integridad) y cómo **instalar TraduIA en otras
-máquinas** a partir de él, tanto por **USB** como por **red** (HTTP).
+máquinas** a partir de él, tanto por **USB** como por **red** (HTTP), o
+copiando el repositorio **GVA** con `copy-traduia-mirror.sh`.
 
 - **Máquina origen**: la que genera el repositorio. No necesita tener los
   modelos instalados: la acción `--full` los descarga de HuggingFace (con
@@ -15,8 +16,8 @@ máquinas** a partir de él, tanto por **USB** como por **red** (HTTP).
 Organización del documento:
 
 - **Sección 2 — Crear el repositorio** de la forma más sencilla (un comando).
-- **Sección 3 — Instalar en otra máquina** a partir del repositorio (USB o
-  red), incluida la instalación completa con `traduia-config`.
+- **Sección 3 — Instalar en otra máquina** a partir del repositorio (GVA,
+  USB o red), incluida la instalación completa con `traduia-config`.
 - **Sección 4 — Modos avanzados**: crear u obtener el repositorio por partes
   (modelos desde una máquina que ya los tiene, fetch/wheels/debs
   independientes, publicación HTTP).
@@ -64,8 +65,9 @@ traduia-make-repo --full --output-dir /srv/export/traduia \
   cp312) y `--debs --distro all` (paquetes de `debs-jammy.txt`/`debs-noble.txt`:
   TraduIA, instaladores zero-center, Piper, voces, ONNX y dependencias
   estáticas), más el `manifest.json` global, el verificador
-  `verify-models.py`, el instalador `install-offline.sh`, las listas y el
-  índice apt local (`Packages`/`Packages.gz`).
+  `verify-models.py`, el instalador `install-offline.sh`, el script
+  `copy-traduia-mirror.sh`, las listas y el índice apt local
+  (`Packages`/`Packages.gz`).
 - **Idempotente**: si algún paso falla se continúan los demás y al final se
   avisa (`[WARN]`) con código de salida 1; re-ejecutar el mismo comando
   reintenta solo lo que falta (los modelos ya descargados se omiten, los
@@ -117,6 +119,8 @@ el contenido (`whisper-small/` + los sets presentes + wheels + debs), con
 /srv/export/traduia/
 ├── manifest.json          # manifest GLOBAL (todo el contenido)
 ├── verify-models.py       # verificador de integridad (sección 2.3)
+├── install-offline.sh     # instalador de paquetes offline
+├── copy-traduia-mirror.sh # copia del repositorio GVA
 ├── whisper-small/…        # UNA sola copia, compartida
 ├── ct2/opus-mt-{par}/…    # set optimizado (CTranslate2)
 ├── marian/opus-mt-{par}/… # set original (Marian)
@@ -167,7 +171,9 @@ python3 verify-models.py --mode ct2 <dir>   # solo whisper + un set
   reglas que el instalador: rutas normalizadas, sin `..`, sin absolutas, con
   límites de tamaño y sin duplicados). Las rutas que no están bajo
   `whisper-small/`, `ct2/`, `marian/`, `wheels/`, `debs/` ni son
-  `verify-models.py` se avisan con `[WARN]` y se ignoran.
+  `verify-models.py`, `install-offline.sh`, `copy-traduia-mirror.sh`,
+  `debs-jammy.txt`, `debs-noble.txt` o `debs-sources.conf` se avisan con
+  `[WARN]` y se ignoran.
 - **Symlinks**: los de **directorio** hacia discos de datos se siguen y
   verifican con normalidad (`ct2 -> /mnt/disco/ct2`); los de **fichero** y
   los que apuntan a árboles de sistema (`/etc`, `/usr`, …) se reportan como
@@ -184,10 +190,30 @@ python3 verify-models.py --mode ct2 <dir>   # solo whisper + un set
 
 ### 3.1 Poner el repositorio a disposición
 
-El repositorio generado en la sección 2 (o el que se produzca con los modos
-avanzados de la sección 4) se puede distribuir de dos formas: **USB** o
-**red (HTTP)**. Ambas usan el mismo contenido; solo cambia cómo llega a la
-máquina destino.
+El repositorio se puede obtener de tres formas: el repositorio **GVA** ya
+publicado, un repositorio generado en la sección 2 (o con los modos
+avanzados de la sección 4) copiado a **USB**, o ese mismo repositorio
+publicado por **red (HTTP)**. Todas usan el mismo contenido; solo cambia
+cómo llega a la máquina destino.
+
+**Desde GVA** — el repositorio publicado en
+`http://lliurex.net/recursos/ai/traduia` se mantiene actualizado con la
+última release (jammy y noble) e incluye los modelos, las dependencias
+Python, los paquetes del sistema, el `manifest.json`, el verificador y
+`copy-traduia-mirror.sh`. Para replicarlo en un USB o directorio local:
+
+```bash
+curl -fsSL http://lliurex.net/recursos/ai/traduia/copy-traduia-mirror.sh | bash
+
+# o, con el script ya descargado:
+bash copy-traduia-mirror.sh --output-dir /media/usuario/USB/traduia
+```
+
+El origen por defecto es el GVA y el destino `./traduia-mirror`; se pueden
+indicar otros con `--source` y `--output-dir`. El script omite los ficheros
+que ya existen con el mismo tamaño y sha256, verifica cada descarga y
+reintenta hasta tres veces. El destino debe ser escribible y no puede estar
+dentro de directorios del sistema.
 
 **Por USB** — el contenido se copia al USB (o se genera directamente sobre
 él; la autodetección de filesystems hará la copia):
@@ -216,6 +242,8 @@ Estructura en el USB:
 USB/traduia/
 ├── manifest.json
 ├── verify-models.py
+├── install-offline.sh
+├── copy-traduia-mirror.sh
 ├── whisper-small/…
 ├── ct2/opus-mt-{par}/…    # (si se llevó el set ct2)
 ├── marian/opus-mt-{par}/… # (si se llevó el set marian)
@@ -225,8 +253,7 @@ USB/traduia/
 ```
 
 Espacio aproximado (tamaños reales): el modo **ct2 ≈ 1.3 GB** (whisper
-~0.45 GB + 10 pares ~0.8 GB) y el modo **marian ≈ 3.7 GB** (los pesos
-`tf_model.h5` de TensorFlow no se exportan: no los usa el servicio).
+~0.45 GB + 10 pares ~0.8 GB) y el modo **marian ≈ 3.7 GB**.
 Whisper-small está compartido, no se suma dos veces. Si el USB lleva
 **ambos modos** (aditivo), la instalación usará solo uno. Es recomendable
 usar un USB con espacio suficiente.
@@ -323,31 +350,49 @@ sudo ./install-offline.sh
 El instalador:
 
 - Detecta la distro (`jammy`/`noble`) y el directorio desde el que se ejecuta.
-- Usa un entorno apt temporal en `/tmp` con los repositorios del sistema y,
-  al final, el repositorio local `debs/<distro>/`.
-- Instala las versiones máximas del repositorio local.
+- Usa un entorno apt temporal en `/tmp`: copia las fuentes y preferencias del
+  sistema, añade `debs/<distro>/` y aplica pins a 500 a los paquetes
+  distribuidos. Apt elige la versión mayor entre todas las fuentes.
 - **No modifica** `/etc/apt`, `/var/lib/apt/lists` ni `/var/cache/apt`.
 - Al terminar elimina el entorno temporal.
 
 Modos:
 
 ```bash
-sudo ./install-offline.sh --server   # TraduIA sin Piper
-sudo ./install-offline.sh --client   # TraduIA + Piper + voces
+sudo ./install-offline.sh --server
+sudo ./install-offline.sh --client
 sudo ./install-offline.sh --all
-sudo ./install-offline.sh --piper
+sudo ./install-offline.sh --client --with-piper
+sudo ./install-offline.sh --server --without-piper
 ```
 
-El instalador **solo instala paquetes**. Después hay que configurar TraduIA:
+`--client` y `--server` no implican Piper: se pregunta aparte, o se indica
+con `--with-piper` / `--without-piper`. `--all` instala todos los paquetes
+del repositorio, incluidas todas las voces.
+
+Al terminar, el instalador ofrece ejecutar `traduia-config`:
 
 ```bash
-sudo traduia-config install
+sudo traduia-config
 ```
 
-o abrir zero-center y usar el instalador de TraduIA. La instalación manual
-no actualiza el estado N4D de zero-center: TraduIA queda sin configurar
-hasta que se ejecuta `traduia-config` o el instalador de zero-center. Piper
-usa `Service=False`, por lo que no necesita `set-configured`.
+Si se acepta, en cliente/servidor se pasan automáticamente el modo y el
+origen USB a `traduia-config configure`; si se declina, no se guarda nada y
+la configuración queda pendiente. `--run-config` / `--configure` fuerzan la
+configuración y `--no-run-config` la omite. Con `--yes` no se pregunta nada:
+hay que indicar una de esas opciones; si se omiten, el instalador avisa y no
+ejecuta `traduia-config`. La instalación manual no actualiza el estado N4D
+de zero-center: TraduIA queda sin configurar hasta que se ejecuta
+`traduia-config` o el instalador de zero-center. Piper usa `Service=False`,
+por lo que no necesita `set-configured`.
+
+También se puede ejecutar la configuración de forma explícita:
+
+```bash
+sudo traduia-config configure --mode Server --source /media/usuario/USB/traduia
+sudo traduia-config configure --mode Client --source /media/usuario/USB/traduia
+# añadir --piper o --no-piper si se quiere fijar Piper
+```
 
 Si se prefiere hacerlo a mano, el repositorio también es una fuente apt
 plana:
@@ -361,24 +406,14 @@ sudo apt-get install zero-lliurex-traduia traduia piper-tts-server
 sudo rm /etc/apt/sources.list.d/traduia-offline.list
 ```
 
-Si el repositorio USB/LAN incluye `debs/<distro>/traduia_*.deb` (sección
-4.5, con `<distro>` el codename del equipo), el instalador prefiere ese
-fichero cuando su versión es **superior o igual** a la disponible por apt
-(misma versión con build distinta incluida): instala el fichero con
-`apt-get install -y <deb>`. Solo se usa `apt-get install -y traduia` si el
-deb de la distribución del equipo no existe en el repositorio o su versión
-es menor.
-
-> **Política de versiones (resumen)**: el deb del repositorio solo se usa si
-> su versión es **superior o igual** a la del candidato de apt; si apt ofrece
-> una versión más nueva (p. ej. repositorio 1.0 e Internet 1.3), se instala
-> la de apt y el deb del repositorio se ignora. Los modelos y los wheels sí
-> se toman siempre del origen USB/LAN elegido. El paquete
-> `zero-lliurex-traduia` no tiene esta lógica: queda en la versión del
-> fichero si se instaló explícitamente (sección 3.2) o pasa a la más nueva
-> si se instaló por nombre con apt/zero-center, por lo que puede darse una
-> **mezcla de versiones** (p. ej. `traduia` 1.3 + `zero-lliurex-traduia`
-> 1.0).
+> **Versiones**: el repositorio offline y las fuentes del sistema se
+> combinan con pins a 500 para los paquetes distribuidos; apt instala la
+> versión mayor disponible. En `traduia-config install`/`install-package`,
+> `zero-lliurex-traduia` se autoactualiza cuando el origen no es Upstream
+> (incluye GVA, USB y LAN). `traduia` se instala con
+> `apt-get install --reinstall --allow-downgrades` desde el entorno
+> preparado, para que se aplique la versión elegida por apt aunque ya
+> estuviera instalado.
 
 ### 3.3 Instalación completa con `traduia-config` (recomendada)
 
@@ -393,24 +428,23 @@ sudo traduia-config install
 El comando `install` reproduce el flujo de zero-center:
 
 1. **Q&A interactivo** (diálogos kdialog): modo de instalación (Cliente o
-   Servidor), origen de los modelos (Internet, USB o LAN) y optimización
-   (Marian por defecto u Optimized/CT2, experimental). Con origen USB/LAN,
-   si el repositorio solo trae un set (`ct2` o `marian`), la optimización no
-   se pregunta: se elige el set presente.
-2. **Instalación del paquete** `traduia`: si el origen es USB/LAN y el
-   repositorio incluye un deb de `traduia` en `debs/<distro>/` con versión
-   **superior o igual** a la disponible por apt (`apt-cache policy`), se
-   instala ese fichero con apt (`apt-get install -y <deb>`); en caso
-   contrario se usa `apt-get install -y traduia` (si el deb del repositorio
-   no existe para la distro del equipo o su versión es menor que la de apt,
-   se instala la versión de apt/Internet). En el flujo de zero-center
-   el apt del paquete lo realiza el propio zero-center entre `preInstall` y
-   `postInstall`; `traduia-config postinstall` aplica entonces el mismo
-   criterio como *override*: si el origen es USB/LAN y el repositorio trae
-   un deb de `traduia` con versión **superior o igual** a la instalada, se
-   reinstala con ese fichero tras la instalación de zero-center.
-3. **Descarga de modelos** desde el origen elegido: con USB/LAN se usa
-   `install-models-traduia --from <dir|url>`; con Internet, sin `--from`. Si
+   Servidor), origen de paquetes y modelos (**GVA** por defecto, **USB
+   (Advanced)**, **LAN (Advanced)** o **Upstream repositories (Advanced)**),
+   Piper y optimización (Marian por defecto u Optimized/CT2, experimental).
+   La optimización se pregunta en modo Servidor siempre que no exista el
+   marcador, aunque el repositorio solo traiga un set; hay que elegir el set
+   disponible.
+2. **Instalación del paquete** `traduia`: `preInstall` prepara el entorno apt
+   temporal con las fuentes del sistema, el repositorio elegido y pins a 500
+   para los paquetes distribuidos; apt elige la versión mayor. En la ruta de
+   terminal, `traduia-config install`/`install-package` autoactualiza
+   `zero-lliurex-traduia` cuando el origen no es Upstream (incluye GVA, USB
+   y LAN) y después instala `traduia` con `apt-get install --reinstall
+   --allow-downgrades`. En el flujo de zero-center, el apt del paquete lo
+   realiza el propio zero-center entre `preInstall` y `postInstall`;
+   `postInstall` ya no reinstala `traduia`.
+3. **Descarga de modelos** desde el origen elegido: con GVA/USB/LAN se usa
+   `install-models-traduia --from <dir|url>`; con Upstream, sin `--from`. Si
    el repositorio lleva wheels (sección 4.4), las dependencias Python se
    instalan offline (sección 3.6). Esta descarga solo se realiza en modo
    Servidor.
@@ -421,12 +455,13 @@ El comando `install` reproduce el flujo de zero-center:
    entrada Ainur (`lliurex-www`) solo se crea en modo Servidor y con el
    paquete `lliurex-www` instalado; en un cliente nunca se crea.
 
-El origen USB/LAN se valida como repositorio: debe contener un
-`manifest.json` con `files[]` y al menos un set (`ct2/` o `marian/`). En
-modo **Cliente** no se descargan modelos: solo se instala el paquete y se
-configura la entrada de Firefox cuando procede.
+Cuando el origen no es Upstream, se valida como repositorio. En modo
+**Servidor** debe contener un `manifest.json` con `files[]` y al menos un
+set (`ct2/` o `marian/`). En modo **Cliente** basta con el índice
+`debs/<codename>/Packages`, porque no se descargan modelos: solo se instala
+el paquete y se configura la entrada de Firefox cuando procede.
 
-> **Manifest no confiable**: el `manifest.json` del USB/LAN se trata como
+> **Manifest no confiable**: el `manifest.json` de GVA/USB/LAN se trata como
 > entrada no confiable. Se exige que `files[]` sea una lista acotada de
 > objetos con `path` **relativo y normalizado**: las rutas absolutas, con
 > `..`, con `./`, con `//`, con barra final, con `\\`, con NUL o de más de
@@ -435,9 +470,11 @@ configura la entrada de Firefox cuando procede.
 > `manifest.json` de más de 64 MiB o con más de 100 000 entradas.
 >
 > **Rutas desconocidas**: las que no están bajo `whisper-small/`, `ct2/`,
-> `marian/`, `wheels/`, `debs/` ni son `verify-models.py` (por ejemplo un
-> `README.md` o un `.DS_Store` de un USB usado en macOS) **no abortan**: se
-> avisa con `[WARN]` y se ignoran (no se instalan).
+> `marian/`, `wheels/`, `debs/` ni son `verify-models.py`,
+> `install-offline.sh`, `copy-traduia-mirror.sh`, `debs-jammy.txt`,
+> `debs-noble.txt` o `debs-sources.conf` (por ejemplo un `README.md` o un
+> `.DS_Store` de un USB usado en macOS) **no abortan**: se avisa con
+> `[WARN]` y se ignoran (no se instalan).
 >
 > **Symlinks**: se permiten los symlinks de **directorio** que apuntan a
 > discos de datos (`/opt/ai/traduia/models/ct2 -> /mnt/disco/ct2`,
@@ -489,25 +526,28 @@ zero-center el equivalente es la variable `TRADUIA_SKIP_METAS_CHECK=1` en el
 entorno del proceso `postinstall`.
 
 > **Permisos**: `help`, `status` y `validate <directorio>` funcionan sin root
-> (solo lectura y sin descargas). El resto (`install`, `remove`,
-> `preinstall`, `postinstall` y `validate <url>`) requiere root: la
-> ejecución se realiza con `sudo`, `pkexec` o desde una terminal de root; en
-> otro caso se muestra el aviso `This command must be run as root` y se
-> termina. Otros subcomandos: `remove` (pregunta si se eliminan los modelos y
-> limpia paquete y entradas), `status` (estado de las entradas web),
-> `validate <dir|url>` (validación rápida de la estructura del manifest; no
-> verifica los ficheros, ver sección 3.1) y `preinstall`/`postinstall`
-> (flujo interno que usa zero-center). Al completar la instalación, el
-> paquete se registra como configurado en zero-center (`set-configured`); al
-> eliminarse, se registra como no configurado (`set-non-configured`). El
-> retorno de estas notificaciones no es crítico para la operación.
+> (solo lectura y sin descargas). El resto (`install`, `install-package`,
+> `configure`, `remove`, `preinstall`, `postinstall`, `reset-source` y
+> `validate <url>`) requiere root: la ejecución se realiza con `sudo`,
+> `pkexec` o desde una terminal de root; en otro caso se muestra el aviso
+> `This command must be run as root` y se termina. Otros subcomandos:
+> `install-package` (instala `traduia` con el entorno apt preparado),
+> `configure` (escribe modo/origen/Piper y ejecuta `postinstall`),
+> `reset-source` (elimina el origen guardado), `remove` (pregunta si se
+> eliminan los modelos y limpia paquete y entradas), `status` (estado de las
+> entradas web), `validate <dir|url>` (validación rápida de la estructura
+> del manifest; no verifica los ficheros, ver sección 3.1) y
+> `preinstall`/`postinstall` (flujo interno que usa zero-center). Al
+> completar la instalación, el paquete se registra como configurado en
+> zero-center (`set-configured`); al eliminarse, se registra como no
+> configurado (`set-non-configured`). El retorno de estas notificaciones no
+> es crítico para la operación.
 
 > **Offline total (USB)**: `traduia-config` proviene del paquete
 > `zero-lliurex-traduia` y el paquete `traduia` debe estar instalado: se
-> instalan antes desde `debs/<distro>/` del repositorio (ver sección 3.2),
-> porque el `apt-get install -y traduia` interno fallaría sin red. Con
-> origen **LAN** se asume red parcial: `traduia` se instala con apt de forma
-> normal y este paso no es necesario.
+> instalan antes desde `debs/<distro>/` del repositorio (ver sección 3.2).
+> Con origen **GVA** o **LAN** se asume red: `traduia` se instala con apt
+> de forma normal y este paso no es necesario.
 
 ### 3.4 Instalación por pasos y clientes del repositorio HTTP
 
@@ -563,6 +603,9 @@ estos mecanismos (**prioridad de mayor a menor**):
    (puede sembrarse con puppet/ansible o por otro paquete).
 4. **Sin ninguna configuración** → HuggingFace.
 
+El repositorio GVA es un repositorio HTTP más: se puede usar directamente
+con `--url http://lliurex.net/recursos/ai/traduia` o con `--from`.
+
 El instalador descarga del manifest global solo `whisper-small/` + el set de
 su modo (`ct2` si `optimized`, si no `marian`), con verificación de tamaño y
 sha256 por fichero y validación de completitud **antes** de descargar.
@@ -598,8 +641,9 @@ normal. El instalador:
   (copiado desde USB o de una instalación anterior) → **skip**; si no, se
   **descarga/completa** lo que falte (desde el repo HTTP si está configurado,
   o desde HuggingFace).
-- En el zero-center **siempre se pregunta** el modo: `Marian` (por defecto) u
-  `Optimized`/CT2 (experimental); con esa respuesta se ejecuta
+- En `traduia-config` (terminal o zero-center), en modo **Servidor** se
+  pregunta la optimización (`Marian` por defecto u `Optimized`/CT2
+  experimental) si no existe el marcador; con esa respuesta se ejecuta
   `install-models-traduia [install|optimized]`.
 
 ### 3.6 Instalación de las dependencias Python (con/sin wheels)
@@ -762,9 +806,11 @@ traduia-make-repo --export --models-dir /opt/ai/traduia/models --mode all --outp
   local) o `vocab.json` (repos pre-convertidos como
   `mijuanlo/opus-mt-*-ct2-int8`).
 - **Exclusiones**: los artefactos de HuggingFace (`whisper-small/.cache/…`,
-  ficheros no legibles o basura de descarga) y los pesos `tf_model.h5`
-  (TensorFlow, no utilizados por el servicio) **no se copian** al
-  repositorio ni se listan en el manifest.
+  ficheros no legibles o basura de descarga) no se copian al repositorio ni
+  se listan en el manifest. Los pesos `tf_model.h5` (TensorFlow, no
+  utilizados por el servicio) tampoco se copian ni se listan; si ya existían
+  en el directorio de salida, se eliminan. `KEEP_H5=true` es una constante
+  interna de `traduia-make-repo` para conservarlos, no una opción CLI.
 - **Aditivo**: se ejecuta una vez por cada set que se quiera llevar,
   apuntando siempre al **mismo** directorio de salida. `whisper-small` solo
   se copia en la primera ejecución — **nunca se duplica**. El `mode` del
@@ -849,7 +895,7 @@ traduia-make-repo --wheels --output-dir /srv/export/traduia
 - Los wheels quedan en `wheels/` y se incorporan al `manifest.json`
   (verificables con la sección 2.3, igual que los modelos); la acción
   también escribe/actualiza el verificador `verify-models.py`.
-- Al instalar desde USB/LAN, `install-models-traduia` los detecta, los
+- Al instalar desde GVA/USB/LAN, `install-models-traduia` los detecta, los
   **valida antes de instalar** (sección 3.6) y los usa con
   `pip install --no-index --find-links` (más `pip check`). Sin wheels, avisa
   con `[WARN]` y las dependencias se toman de internet (comportamiento
@@ -902,11 +948,13 @@ traduia-make-repo --debs --output-dir /srv/export/traduia --distro jammy \
   ```text
   deb [trusted=yes] file:/ruta/traduia/debs/<distro> ./
   ```
-- **Instalador**: se copia `install-offline.sh` al repositorio. Solo instala
-  paquetes con un entorno apt temporal; no modifica los repositorios del
-  sistema.
-- Regenera `manifest.json` (debs, `Packages`, listas e instalador indexados
-  con size+sha256) y `verify-models.py`.
+- **Instalador**: se copian `install-offline.sh` y
+  `copy-traduia-mirror.sh` al repositorio. `install-offline.sh` instala
+  paquetes con un entorno apt temporal y ofrece ejecutar `traduia-config`;
+  no modifica los repositorios del sistema. `copy-traduia-mirror.sh` replica
+  el repositorio GVA.
+- Regenera `manifest.json` (debs, `Packages`, listas, instalador y mirror
+  indexados con size+sha256) y `verify-models.py`.
 - Las dependencias del sistema no incluidas en las listas (python3-venv,
   kdialog, jq, lliurex-firefox-settings, …) deben estar disponibles en el
   equipo offline (caché apt, repositorios del aula o medios de instalación).
@@ -918,15 +966,19 @@ traduia-make-repo --debs --output-dir /srv/export/traduia --distro jammy \
 Para distribuir el repositorio por red (sección 3.1) solo se necesita una
 máquina **servidor** que pueda servir ficheros estáticos por HTTP (nginx,
 Apache, lighttpd, o un contenedor/servidor de ficheros cualquiera); no hace
-falta ninguna herramienta de TraduIA en el servidor. Los detalles de la
-configuración web y de los clientes están en la sección 3.1 y 3.4.
+falta ninguna herramienta de TraduIA en el servidor. El repositorio GVA
+(`http://lliurex.net/recursos/ai/traduia`) ya publica este contenido
+actualizado y puede replicarse con `copy-traduia-mirror.sh`. Los detalles de
+la configuración web y de los clientes están en las secciones 3.1 y 3.4.
 
 ---
 
 ## 5. Apéndice — Referencia de comandos (salida de `--help`)
 
-Las salidas siguientes son las literales de cada comando (en locale `C`) en
-el momento de escribir este documento.
+Las salidas siguientes son las literales de cada comando en el momento de
+escribir este documento. Para los comandos traducidos se usa locale `C`;
+`install-offline.sh` y `traduia` tienen textos fijos en castellano y
+catalán, respectivamente.
 
 ### 5.1 `install-models-traduia` (sin parámetros / `--help`)
 
@@ -1003,6 +1055,7 @@ Output directory:
   Data paths such as /srv/export/traduia, /media/<user>/<usb>, /opt/<app> or /tmp/<dir> are fine.
 
 The repository includes debs/<distro>/Packages and Packages.gz, install-offline.sh and the package lists.
+  The repository also includes copy-traduia-mirror.sh.
 ```
 
 ### 5.3 `traduia-config help`
@@ -1012,17 +1065,81 @@ Usage: traduia-config [command] [--disable-meta-checks]
 
   (no parameters)  interactive: detects the traduia package and offers
                     Install or Remove (only Install if not installed)
-  install           preinstall + apt-get install traduia + postinstall
-  remove            ask about models + apt-get remove + cleanup
-  preinstall        Q&A (mode/source/optimization) + markers (zero-center)
-  postinstall       model download + web entries (zero-center)
+  install           preinstall + install traduia + postinstall
+  install-package   install traduia using the prepared source
+  configure         configure mode/source/Piper after packages are installed
+  remove            ask about models/Piper + apt-get remove + cleanup
+  preinstall        Q&A (mode/source/Piper/optimization) + markers
+  postinstall       Piper/models + web entries (zero-center)
+  reset-source      remove the saved installation source
   status            web entries status
   validate <dir|url>  quick models repository validation
+  --mode <Client|Server>  installation mode
+  --source <internet|path|url>  packages and models source
+  --piper / --no-piper   install the Piper TTS (TextToSpeech) text-to-speech reader or not
   --disable-meta-checks  skip the LliureX metas check (web entries)
   help              this help
 ```
 
-### 5.4 `traduia-verify-models` / `verify-models.py`
+### 5.4 `install-offline.sh --help`
+
+```text
+Uso: sudo ./install-offline.sh [opciones]
+
+Instala paquetes desde el repositorio offline de este directorio usando un
+entorno apt temporal en /tmp. No modifica los repositorios del sistema.
+
+Opciones:
+  --client              TraduIA cliente
+  --server              TraduIA servidor
+  --all                 Todo con todas las voces
+  --with-piper          Instalar Piper TTS y todas las voces
+  --without-piper       No instalar Piper TTS
+  --run-config          Ejecutar traduia-config al terminar
+  --no-run-config       No ejecutar traduia-config
+  --configure           Alias de --run-config
+  --yes, -y             No pedir confirmación (requiere modo)
+  --help, -h            Esta ayuda
+
+Sin modo se muestra un menú interactivo.
+```
+
+### 5.5 `copy-traduia-mirror.sh --help`
+
+```text
+Usage: copy-traduia-mirror.sh [options]
+
+Mirror a TraduIA offline repository into a local directory.
+
+Options:
+  --source <url|dir>     Source repository (default: http://lliurex.net/recursos/ai/traduia)
+  --output-dir <dir>     Destination directory (default: $PWD/traduia-mirror)
+  --help, -h             Show this help and exit
+
+The destination must be writable by the current user and must not be inside
+system directories. Existing files with matching size and SHA256 are skipped.
+Each file is verified while downloading and retried up to 3 times.
+
+Examples:
+  curl -fsSL http://lliurex.net/recursos/ai/traduia/copy-traduia-mirror.sh | bash
+  bash copy-traduia-mirror.sh --output-dir /media/user/USB/traduia
+```
+
+### 5.6 `traduia --help`
+
+```text
+Ús: traduia [opcions]
+
+  --console               fa les preguntes per consola (sense kdialog)
+  --local                 usa el traduia_server.py al costat d'este llançador (clon del repositori)
+  --disable-autoshutdown  manté el servidor en execució sense activitat (sense auto-apagat)
+  --input-lang <es|ca>    idioma d'entrada del professor (omet la pregunta)
+  --audio-source <valor>  font d'àudio (omet la pregunta):
+                            mic | speakers | <nom-font-pulse>
+  -h, --help              esta ajuda
+```
+
+### 5.7 `traduia-verify-models` / `verify-models.py`
 
 Estas herramientas **no tienen opción `--help`** (su primer argumento, si no
 es `--mode`, se interpreta como directorio). Su uso es:
