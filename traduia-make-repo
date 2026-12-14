@@ -129,6 +129,9 @@ if [ -z "$TMP_BASE" ] || [ "$TMP_BASE" = "/" ]; then
     TMP_BASE="/tmp"
 fi
 MODELS_DIR="/opt/ai/traduia/models"
+# Conservar los .h5 en el repositorio generado. Son pesos TensorFlow que
+# no usa el runtime; poner a true para preservarlos o copiarlos.
+KEEP_H5=false
 
 # Datos del repositorio offline (listas, fuentes e instalador).
 # En el árbol de fuentes están junto al script; instalados, en
@@ -231,6 +234,9 @@ finalize_out_dir() {
     fi
     safe_find_cache "$OUT_DIR" "$dir" || true
     find -P "$dir" -type f -name .gitattributes -delete 2>/dev/null || true
+    if [ "$KEEP_H5" != "true" ]; then
+        find -P "$dir" -type f -name '*.h5' -delete 2>/dev/null || true
+    fi
     chmod -R a+rX "$dir" 2>/dev/null || true
 }
 
@@ -1431,7 +1437,7 @@ fetch_inet_models() {
     local out_dir="${2%/}"
     local rc=0
     echo "[fetch] $(_ "Downloading models from HuggingFace...")"
-    python3 - "$mode" "$out_dir" <<'PY' || rc=$?
+    TRADUIA_KEEP_H5="$KEEP_H5" python3 - "$mode" "$out_dir" <<'PY' || rc=$?
 import os
 import sys
 from huggingface_hub import snapshot_download, model_info
@@ -1452,6 +1458,13 @@ failed_ct2 = []
 def _has(path, fname):
     f = os.path.join(out, path, fname)
     return os.path.isfile(f) and os.path.getsize(f) > 0
+
+
+keep_h5 = os.environ.get("TRADUIA_KEEP_H5") == "true"
+
+
+def _marian_complete(rel):
+    return _has(rel, "pytorch_model.bin") and (not keep_h5 or _has(rel, "tf_model.h5"))
 
 
 def _download(repo, dest):
@@ -1478,7 +1491,7 @@ want_ct2 = mode in ("ct2", "all")
 for pair in PAIRS:
     if want_marian:
         rel = os.path.join("marian", f"opus-mt-{pair}")
-        if _has(rel, "pytorch_model.bin"):
+        if _marian_complete(rel):
             print(f"[fetch] {rel} already present, skipping.")
         else:
             os.makedirs(os.path.join(out, rel), exist_ok=True)
@@ -1716,7 +1729,7 @@ if [ "$ACTION" = "export" ]; then
         done < <(find "$WHISPER_DIR" -name .cache -prune -o -type f -print0)
     fi
 
-    # Copiar/refrescar los sets solicitados (idempotente; excluye *.h5, no usados)
+    # Copiar/refrescar los sets solicitados (idempotente; excluye *.h5 salvo KEEP_H5=true)
     for set in "${SETS[@]}"; do
         mkdir -p "$OUT_DIR/$set"
         for pair in "${MARIAN_PAIRS[@]}"; do
@@ -1726,7 +1739,9 @@ if [ "$ACTION" = "export" ]; then
             for f in "$src_pair"/*; do
                 [ -e "$f" ] || continue
                 case "$f" in
-                    *.h5) continue ;;
+                    *.h5)
+                        [ "$KEEP_H5" = "true" ] || continue
+                        ;;
                 esac
                 copy_or_link "$f" "$dst_pair/"
             done
