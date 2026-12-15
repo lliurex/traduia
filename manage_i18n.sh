@@ -18,8 +18,9 @@ BASH_SRC="traduia install-models-traduia traduia-make-repo traduia-open-url zero
 LANGS=("es" "ca" "en")
 
 function show_help() {
-    echo "Usage: $0 {update|compile}"
+    echo "Usage: $0 {update|clean|compile}"
     echo "  update:  Extract strings and update POT/PO files"
+    echo "  clean:   Remove obsolete entries from PO files"
     echo "  compile: Generate binary MO files"
 }
 
@@ -54,6 +55,7 @@ function update_translations() {
     # Set project info in POT
     sed -i 's/SOME DESCRIPTIVE TITLE/TraduIA Localization/g' "${POT_FILE}"
     sed -i 's/PACKAGE PACKAGE/traduia/g' "${POT_FILE}"
+    sed -i 's/Project-Id-Version: PACKAGE VERSION/Project-Id-Version: traduia/' "${POT_FILE}"
     sed -i 's/CHARSET/UTF-8/g' "${POT_FILE}"
 
     echo "[INFO] POT file updated successfully."
@@ -69,7 +71,29 @@ function update_translations() {
             msginit --no-translator --locale="${lang}" --input="${POT_FILE}" --output="${PO_FILE}"
         else
             echo "[INFO] Merging changes into PO file for language: ${lang}"
-            msgmerge --update --no-fuzzy-matching "${PO_FILE}" "${POT_FILE}"
+            msgmerge --update --no-fuzzy-matching --backup=none \
+                "${PO_FILE}" "${POT_FILE}"
+        fi
+    done
+}
+
+function clean_translations() {
+    echo "[INFO] Removing obsolete entries from PO files..."
+
+    for lang in "${LANGS[@]}"; do
+        PO_FILE="${PO_DIR}/${lang}/${DOMAIN}.po"
+
+        if [ -f "${PO_FILE}" ]; then
+            local tmp="${PO_FILE}.tmp.$$"
+            echo "[INFO] Cleaning ${lang}..."
+            if ! msgattrib --no-obsolete "${PO_FILE}" > "${tmp}"; then
+                rm -f "${tmp}"
+                echo "[ERROR] Could not clean ${PO_FILE}" >&2
+                return 1
+            fi
+            mv "${tmp}" "${PO_FILE}"
+        else
+            echo "[WARN] PO file not found for ${lang}: ${PO_FILE}"
         fi
     done
 }
@@ -96,6 +120,9 @@ function compile_translations() {
 case "$1" in
     update)
         update_translations
+        ;;
+    clean)
+        clean_translations
         ;;
     compile)
         compile_translations

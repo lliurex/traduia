@@ -1,0 +1,219 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+# Test de cancelación y valores vacíos en los diálogos de traduia-config.
+# Sin root, sin red y sin kdialog real: se extraen las funciones del script
+# y se sustituye kdialog por un fake con respuestas programadas.
+
+TESTS_DIR="$(cd "$(dirname "$0")" && pwd)"
+REPO_DIR="$(dirname "$TESTS_DIR")"
+CONFIG="$REPO_DIR/zero-lliurex-traduia.install-files/usr/sbin/traduia-config"
+
+export LC_ALL=C
+export LANGUAGE=en
+
+TMP="$(mktemp -d)"
+trap 'rm -rf -- "$TMP"' EXIT
+
+FUNCS="$TMP/functions.sh"
+awk '/^ARGS=\(\)$/{exit} {print}' "$CONFIG" > "$FUNCS"
+FUNCS_MODELS="$TMP/functions-models.sh"
+sed 's|/opt/ai/traduia/models|"$TEST_MODELS_DIR"|g' "$FUNCS" > "$FUNCS_MODELS"
+
+fail=0
+note_fail() { echo "FAIL: $*" >&2; fail=1; }
+
+CASE_OUT=""
+CASE_RC=0
+CASE_DIR=""
+CASE_COUNT=0
+
+# run_case <name> <responses> <body>
+# responses: una línea por diálogo, con formato <status>|<output>.
+# Los diálogos --error no consumen respuesta.
+run_case() {
+    local name="$1" responses="$2" body="$3" funcs="${4:-$FUNCS}"
+    local dir="$TMP/$name"
+    mkdir -p "$dir"
+    printf '%s\n' "$responses" > "$dir/responses"
+    : > "$dir/count"
+
+    set +e
+    CASE_OUT="$(
+        TMPDIR="$dir" \
+        FAKE_RESPONSES="$dir/responses" \
+        FAKE_COUNT="$dir/count" \
+        FUNCS="$funcs" BODY="$body" \
+        bash -c '
+            set +e
+            source "$FUNCS"
+            kdialog() {
+                if [ "${1:-}" = "--error" ]; then
+                    return 0
+                fi
+                if [ ! -s "$FAKE_RESPONSES" ]; then
+                    echo "[ERROR] fake kdialog: no responses left: $*" >&2
+                    return 99
+                fi
+                local line status out
+                line="$(head -n1 "$FAKE_RESPONSES")"
+                tail -n +2 "$FAKE_RESPONSES" > "$FAKE_RESPONSES.tmp"
+                mv "$FAKE_RESPONSES.tmp" "$FAKE_RESPONSES"
+                printf "%s\n" "$*" >> "$FAKE_COUNT"
+                IFS="|" read -r status out <<< "$line"
+                if [ "$status" -eq 0 ]; then
+                    printf "%s\n" "$out"
+                fi
+                return "$status"
+            }
+            eval "$BODY"
+        ' 2>&1
+    )"
+    CASE_RC=$?
+    set -e
+    CASE_DIR="$dir"
+    CASE_COUNT="$(wc -l < "$dir/count" | tr -d ' ')"
+}
+
+expect_rc() {
+    local name="$1" expected="$2"
+    if [ "$CASE_RC" -ne "$expected" ]; then
+        note_fail "$name: exit $CASE_RC, esperado $expected"
+        printf '  output: %s\n' "$CASE_OUT" >&2
+    fi
+}
+
+expect_calls() {
+    local name="$1" expected="$2"
+    if [ "$CASE_COUNT" -ne "$expected" ]; then
+        note_fail "$name: $CASE_COUNT diálogos, esperados $expected"
+        printf '  output: %s\n' "$CASE_OUT" >&2
+    fi
+}
+
+expect_contains() {
+    local name="$1" needle="$2"
+    case "$CASE_OUT" in
+        *"$needle"*) ;;
+        *) note_fail "$name: falta '$needle' en la salida"; printf '  output: %s\n' "$CASE_OUT" >&2 ;;
+    esac
+}
+
+expect_not_contains() {
+    local name="$1" needle="$2"
+    case "$CASE_OUT" in
+        *"$needle"*)
+            note_fail "$name: no debería aparecer '$needle' en la salida"
+            printf '  output: %s\n' "$CASE_OUT" >&2
+            ;;
+    esac
+}
+
+expect_not_exists() {
+    local name="$1" path="$2"
+    if [ -e "$path" ]; then
+        note_fail "$name: no debería existir $path"
+    fi
+}
+
+# 1. Cancelar la primera pregunta (modo) debe abortar, no avanzar.
+run_case mode_cancel '1|' 'ask_mode'
+expect_rc mode_cancel 1
+expect_calls mode_cancel 1
+expect_contains mode_cancel "Installation cancelled"
+expect_not_exists mode_cancel "$CASE_DIR/.traduia_install_mode"
+
+# 2. Aceptar vacío en la primera pregunta repite; luego se elige Server.
+run_case mode_empty_then_server $'0|\n0|Server' \
+    'ask_mode; printf "MODE=%s\n" "$mode"'
+expect_rc mode_empty_then_server 0
+expect_calls mode_empty_then_server 2
+expect_contains mode_empty_then_server "MODE=Server"
+if [ "$(cat "$CASE_DIR/.traduia_install_mode")" != "Server" ]; then
+    note_fail "mode_empty_then_server: marcador de modo incorrecto"
+fi
+
+# 3. Cancelar el selector de origen (combobox) aborta y no reabre.
+run_case source_cancel '1|' 'mode=Client; ask_install_source'
+expect_rc source_cancel 1
+expect_calls source_cancel 1
+expect_contains source_cancel "Installation cancelled"
+expect_not_exists source_cancel "$CASE_DIR/.traduia_models_source"
+
+# 4. Cancelar la optimización/modelos aborta con la misma salida.
+run_case optimization_cancel '1|' 'ask_optimization'
+expect_rc optimization_cancel 1
+expect_calls optimization_cancel 1
+expect_contains optimization_cancel "Installation cancelled"
+expect_not_exists optimization_cancel "$CASE_DIR/.traduia_optimize_model"
+
+# 5. Cancelar Piper aborta con la misma salida.
+run_case piper_cancel '1|' 'dpkg-query() { return 1; }; ask_piper'
+expect_rc piper_cancel 1
+expect_calls piper_cancel 1
+expect_contains piper_cancel "Installation cancelled"
+expect_not_exists piper_cancel "$CASE_DIR/.traduia_install_piper"
+
+# 6. LAN: valor inválido repite; cancelar después aborta.
+run_case lan_invalid_then_cancel $'0|LAN (Advanced)\n0|ftp://invalid\n1|' \
+    'mode=Client; ask_install_source'
+expect_rc lan_invalid_then_cancel 1
+expect_calls lan_invalid_then_cancel 3
+expect_contains lan_invalid_then_cancel "The repository is not valid:"
+expect_contains lan_invalid_then_cancel "Installation cancelled"
+expect_not_exists lan_invalid_then_cancel "$CASE_DIR/.traduia_models_source"
+
+# 7. USB: cancelar el selector de fichero aborta con la misma salida.
+run_case usb_picker_cancel $'0|USB (Advanced)\n1|' \
+    'mode=Client; ask_install_source'
+expect_rc usb_picker_cancel 1
+expect_calls usb_picker_cancel 2
+expect_contains usb_picker_cancel "Installation cancelled"
+expect_not_exists usb_picker_cancel "$CASE_DIR/.traduia_models_source"
+
+# 8. Cancelar el diálogo de Piper en la desinstalación aborta.
+run_case remove_piper_dialog_cancel '1|' '
+    require_root() { :; }
+    dpkg-query() { printf "install ok installed\n"; }
+    apt-get() { echo "APT_CALLED" >&2; return 99; }
+    do_remove
+'
+expect_rc remove_piper_dialog_cancel 1
+expect_calls remove_piper_dialog_cancel 1
+expect_contains remove_piper_dialog_cancel "Asking to remove the Piper TTS"
+expect_contains remove_piper_dialog_cancel "Installation cancelled"
+expect_not_contains remove_piper_dialog_cancel "Asking remove models"
+expect_not_contains remove_piper_dialog_cancel "APT_CALLED"
+
+# 9. Cancelar el diálogo de modelos en la desinstalación aborta.
+run_case remove_models_dialog_cancel '1|' '
+    mkdir -p "$TMPDIR/models"
+    touch "$TMPDIR/models/fake-model"
+    export TEST_MODELS_DIR="$TMPDIR/models"
+    require_root() { :; }
+    dpkg-query() { return 1; }
+    apt-get() { echo "APT_CALLED" >&2; return 99; }
+    do_remove
+' "$FUNCS_MODELS"
+expect_rc remove_models_dialog_cancel 1
+expect_calls remove_models_dialog_cancel 1
+expect_contains remove_models_dialog_cancel "Asking remove models"
+expect_contains remove_models_dialog_cancel "Installation cancelled"
+expect_not_contains remove_models_dialog_cancel "Asking to remove the Piper TTS"
+expect_not_contains remove_models_dialog_cancel "APT_CALLED"
+
+# 10. Cancelar el diálogo inicial interactivo aborta.
+run_case interactive_cancel '1|' '
+    require_root() { :; }
+    dpkg() { return 1; }
+    interactive_main
+'
+expect_rc interactive_cancel 1
+expect_calls interactive_cancel 1
+expect_contains interactive_cancel "Installation cancelled"
+
+if [ "$fail" -ne 0 ]; then
+    echo "FAIL: hay errores en los diálogos de traduia-config" >&2
+    exit 1
+fi
+echo "OK: diálogos de traduia-config"

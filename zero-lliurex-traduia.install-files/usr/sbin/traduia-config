@@ -5,33 +5,37 @@
 #   traduia-config                        → interactivo: detecta el paquete y
 #                                           ofrece Install/Remove (solo Install
 #                                           si no está detectado)
-#   traduia-config install                → preinstall + instalación del
-#                                           paquete traduia (deb del repo
-#                                           USB/LAN si su versión es >= a la
-#                                           de apt; si no, apt-get install)
-#                                           + postinstall (reinstalación)
-#   traduia-config remove                 → pregunta de modelos + apt-get remove
-#                                           + limpieza de entradas/modelos
-#   traduia-config preinstall             → Q&A (modo/origen/optimización) +
-#                                           marcadores (sin apt; lo hace el
-#                                           script superior de zero-center)
-#   traduia-config postinstall            → override del paquete con el deb
-#                                           del repo (USB/LAN, versión >= a la
-#                                           instalada) + descarga de modelos +
-#                                           entradas web (sin apt; consume los
-#                                           marcadores)
+#   traduia-config install                → preinstall + instalación de traduia
+#                                           con el entorno apt preparado +
+#                                           postinstall
+#   traduia-config install-package        → instala traduia con el origen ya
+#                                           preparado
+#   traduia-config configure              → configura modo/origen/Piper y
+#                                           ejecuta postinstall
+#   traduia-config remove                 → pregunta de modelos/Piper +
+#                                           apt-get remove + limpieza
+#   traduia-config preinstall             → Q&A (modo/origen/Piper/
+#                                           optimización) + marcadores
+#   traduia-config postinstall            → Piper/modelos + entradas web
+#                                           (zero-center)
+#   traduia-config reset-source           → elimina el origen guardado
 #   traduia-config status                 → estado de las entradas web
 #   traduia-config validate <dir|url>     → validación rápida de repositorio
-#   traduia-config reset-source           → elimina el origen de instalación guardado
+#
+# Opciones de configure:
+#   --mode <Client|Server>                → modo de instalación
+#   --source <internet|path|url>          → origen de paquetes y modelos
+#   --piper / --no-piper                  → instalar Piper o no
 #
 # Opción global (antes o después del comando):
 #   --disable-meta-checks                 → omite la comprobación de metas
 #                                           (equivale a TRADUIA_SKIP_METAS_CHECK=1)
 #
 # Permisos: help, status y validate con ruta local funcionan sin root
-# (solo lectura, sin descargas). El resto (install, remove, preinstall,
-# postinstall y validate con URL) requiere root: se lanza con sudo, pkexec
-# o desde una terminal de root; en otro caso se muestra un aviso y termina.
+# (solo lectura, sin descargas). El resto (install, install-package,
+# configure, remove, preinstall, postinstall, reset-source y validate con
+# URL) requiere root: se lanza con sudo, pkexec o desde una terminal de root;
+# en otro caso se muestra un aviso y termina.
 
 # Configuración de gettext
 export TEXTDOMAIN="zero-lliurex-traduia"
@@ -129,8 +133,9 @@ function abort_install() {
 }
 
 # ask_combobox <title> <text> <default> <option>...
-# Cancel aborts the operation. An empty answer uses the default when set;
-# otherwise the dialog is reopened until a valid option is selected.
+# On cancel returns 1 without output; the caller must abort the operation.
+# An empty answer uses the default when set; otherwise the dialog is
+# reopened until a valid option is selected.
 function ask_combobox() {
     local title="$1" text="$2" default="$3"
     shift 3
@@ -144,7 +149,7 @@ function ask_combobox() {
         fi
         ret=$?
         if [ $ret -ne 0 ]; then
-            abort_install
+            return 1
         fi
         if [ -z "$choice" ] && [ -n "$default" ]; then
             choice="$default"
@@ -185,7 +190,7 @@ TRADUIA_PIPER_FILE="${TMP_BASE}/.traduia_install_piper"
 TRADUIA_APT_ENV="${TMP_BASE}/.traduia_apt_env"
 CODENAME="$(. /etc/os-release 2>/dev/null; echo "${VERSION_CODENAME:-}")"
 
-# Repositorio GVA por defecto para instalaciones desde LAN.
+# Repositorio GVA por defecto para instalaciones desde red.
 GVA_SOURCE_URL="http://lliurex.net/recursos/ai/traduia"
 
 # Marcador persistente del modo de instalación (Server/Client)
@@ -213,7 +218,7 @@ function remove_execcode(){
 }
 
 # =========================================================
-# Origen de modelos (Internet/USB/LAN) — validación rápida
+# Origen de paquetes y modelos (GVA/USB/LAN/Upstream) — validación rápida
 # Un repositorio exportado (traduia-make-repo) contiene
 # manifest.json con files[] (whisper-small/ + ct2/ y/o marian/).
 # =========================================================
@@ -221,7 +226,7 @@ function remove_execcode(){
 # Validación común del manifest: JSON válido, files no vacío y
 # al menos un set (ct2/ o marian/).
 function valid_repo_manifest() {
-    # El manifest es entrada no confiable (USB/LAN). Se exige:
+    # El manifest es entrada no confiable (GVA/USB/LAN). Se exige:
     #  - files[] no vacío, acotado y con entradas objeto de path string normalizado
     #  - rechazo de rutas absolutas, "..", ".", "//", backslash, NUL y barra final
     #  - size numérico >= 0 y sha256 hex64 cuando están presentes
@@ -266,7 +271,7 @@ function valid_repo_dir() {
     [ -d "$1" ] && [ -r "$1" ] && [ -f "$1/manifest.json" ] && valid_repo_manifest "$1/manifest.json"
 }
 
-# URL (LAN): descarga el manifest con timeout corto y lo valida.
+# URL (GVA/LAN): descarga el manifest con timeout corto y lo valida.
 function valid_repo_url() {
     local url="${1%/}"
     local tmp
@@ -277,104 +282,6 @@ function valid_repo_url() {
         return 0
     fi
     safe_rm_f "$TMP_BASE" "$tmp" || true
-    return 1
-}
-
-# =========================================================
-# Deb del paquete traduia en el repositorio (debs/<codename>/)
-# Un repositorio exportado puede incluir <repo>/debs/<codename>/
-# (jammy, noble) con los
-# paquetes del sistema (traduia, zero-lliurex-traduia). Cuando el
-# deb de traduia tiene una versión superior o IGUAL a la disponible
-# por apt, se instala ese fichero en lugar de descargar por internet.
-# =========================================================
-
-REPO_DEB_PATH=""
-REPO_DEB_VER=""
-REPO_DEB_TMP=""
-
-# True si $1 (versión del deb del repo) es >= $2 (referencia). Si la
-# referencia está vacía (sin candidato apt / paquete sin instalar), se
-# considera que el deb del repositorio tiene prioridad.
-function deb_is_newer_or_equal() {
-    local ver="$1" ref="$2"
-    [ -z "$ref" ] && return 0
-    dpkg --compare-versions "$ver" ge "$ref"
-}
-
-# Localiza el deb del paquete traduia en debs/<codename>/ del
-# repositorio (origen USB, directorio local, o LAN, URL http/https).
-# El codename es el de la máquina (VERSION_CODENAME de /etc/os-release;
-# override con TRADUIA_DISTRO_CODENAME): solo se consideran los debs de
-# la distribución del equipo. Deja REPO_DEB_PATH (ruta local del deb;
-# temporal si viene de LAN, con REPO_DEB_TMP=1) y REPO_DEB_VER (su
-# versión). Devuelve 0 si lo encuentra; se elige el de mayor versión
-# si hubiera varios.
-function find_repo_traduia_deb() {
-    local src="${1%/}"
-    local codename="${TRADUIA_DISTRO_CODENAME:-}"
-    if [ -z "$codename" ] && [ -r /etc/os-release ]; then
-        # shellcheck disable=SC1091
-        codename="$(. /etc/os-release && printf '%s' "$VERSION_CODENAME")"
-    fi
-    local manifest_tmp="" rel f ver best="" bestver=""
-    REPO_DEB_PATH=""
-    REPO_DEB_VER=""
-    REPO_DEB_TMP=""
-    if [ -z "$codename" ]; then
-        return 1
-    fi
-    if is_http_url "$src"; then
-        manifest_tmp="$(mktemp)"
-        if ! curl -fsSL --connect-timeout 5 --max-time 15 -o "$manifest_tmp" "$src/manifest.json" 2>/dev/null; then
-            safe_rm_f "$TMP_BASE" "$manifest_tmp" || true
-            return 1
-        fi
-        while IFS= read -r rel; do
-            [ -n "$rel" ] || continue
-            # Manifest no confiable: solo debs/<codename>/<basename>.deb
-            case "$rel" in
-                debs/"$codename"/*.deb) ;;
-                *) continue ;;
-            esac
-            case "${rel#debs/$codename/}" in
-                */*) continue ;;
-            esac
-            f="$(mktemp)"
-            if curl -fsSL --connect-timeout 5 --max-time 30 -o "$f" "$src/$rel" 2>/dev/null \
-                && [ "$(dpkg-deb -f "$f" Package 2>/dev/null)" = "traduia" ]; then
-                ver="$(dpkg-deb -f "$f" Version 2>/dev/null)"
-                if [ -z "$bestver" ] || dpkg --compare-versions "$ver" gt "$bestver"; then
-                    best="$f"
-                    bestver="$ver"
-                else
-                    safe_rm_f "$TMP_BASE" "$f" || true
-                fi
-            else
-                safe_rm_f "$TMP_BASE" "$f" || true
-            fi
-        done < <(jq -r --arg d "debs/$codename/" '.files[] | select(.path | startswith($d)) | .path' "$manifest_tmp" 2>/dev/null | grep '\.deb$')
-        safe_rm_f "$TMP_BASE" "$manifest_tmp" || true
-    else
-        for f in "$src"/debs/"$codename"/*.deb; do
-            [ -f "$f" ] || continue
-            [ "$(dpkg-deb -f "$f" Package 2>/dev/null)" = "traduia" ] || continue
-            ver="$(dpkg-deb -f "$f" Version 2>/dev/null)"
-            [ -n "$ver" ] || continue
-            if [ -z "$bestver" ] || dpkg --compare-versions "$ver" gt "$bestver"; then
-                best="$f"
-                bestver="$ver"
-            fi
-        done
-    fi
-    if [ -n "$best" ]; then
-        REPO_DEB_PATH="$best"
-        REPO_DEB_VER="$bestver"
-        if is_http_url "$src"; then
-            REPO_DEB_TMP="1"
-        fi
-        return 0
-    fi
     return 1
 }
 
@@ -503,7 +410,7 @@ function remove_www_entry() {
 }
 
 # =========================================================
-# Q&A — preinstall (modo → origen → optimización)
+# Q&A — preinstall (modo → origen → Piper → optimización)
 # =========================================================
 
 ask_mode() {
@@ -518,7 +425,9 @@ ask_mode() {
 
     # Sin default: se reabre hasta que se seleccione Client o Server.
     echo "[INFO] $(_ "Asking install mode")"
-    selected="$(ask_combobox "$(_ "Mode selector")" "$(_ "Install mode:")" "" "$CLIENT_LABEL" "$SERVER_LABEL")"
+    if ! selected="$(ask_combobox "$(_ "Mode selector")" "$(_ "Install mode:")" "" "$CLIENT_LABEL" "$SERVER_LABEL")"; then
+        abort_install
+    fi
 
     # Mapeamos la selección a un valor interno neutro (en inglés)
     if [ "$selected" == "$SERVER_LABEL" ]; then
@@ -538,7 +447,9 @@ ask_optimization() {
     OPT_YES=$(_ "Optimized (experimental)")
 
     echo "[INFO] $(_ "Asking optimization mode")"
-    selected="$(ask_combobox "$OPT_TITLE" "$OPT_LABEL" "$OPT_NO" "$OPT_NO" "$OPT_YES")"
+    if ! selected="$(ask_combobox "$OPT_TITLE" "$OPT_LABEL" "$OPT_NO" "$OPT_NO" "$OPT_YES")"; then
+        abort_install
+    fi
     echo "[INFO] $(_ "Optimization mode selected:") $selected"
     if [ "$selected" == "$OPT_YES" ]; then
         echo "optimized" > "$TRADUIA_OPTIMIZE_FILE"
@@ -640,7 +551,9 @@ ask_install_source() {
 
     while [ -z "$INSTALL_SOURCE" ]; do
         echo "[INFO] $(_ "Asking installation source (GVA/USB/LAN/Upstream)")"
-        selected="$(ask_combobox "$SOURCE_TITLE" "$SOURCE_LABEL" "$SOURCE_GVA" "$SOURCE_GVA" "$SOURCE_USB" "$SOURCE_LAN" "$SOURCE_UPSTREAM")"
+        if ! selected="$(ask_combobox "$SOURCE_TITLE" "$SOURCE_LABEL" "$SOURCE_GVA" "$SOURCE_GVA" "$SOURCE_USB" "$SOURCE_LAN" "$SOURCE_UPSTREAM")"; then
+            abort_install
+        fi
 
         if [ "$selected" == "$SOURCE_GVA" ]; then
             if valid_install_repo_url "$GVA_SOURCE_URL"; then
@@ -659,8 +572,7 @@ ask_install_source() {
             fi
             while [ -z "$INSTALL_SOURCE" ]; do
                 echo "[INFO] $(_ "Asking offline repository path (USB)")"
-                selected_path=$(kdialog --title "$repo_title" --getopenfilename / "$repo_filter")
-                if [ $? -ne 0 ]; then
+                if ! selected_path=$(kdialog --title "$repo_title" --getopenfilename / "$repo_filter"); then
                     abort_install
                 fi
                 if repo_path="$(find_install_repo_root "$selected_path")"; then
@@ -673,8 +585,7 @@ ask_install_source() {
         elif [ "$selected" == "$SOURCE_LAN" ]; then
             while [ -z "$INSTALL_SOURCE" ]; do
                 echo "[INFO] $(_ "Asking offline repository URL (LAN)")"
-                raw_url=$(kdialog --inputbox "$(_ "Offline repository URL (LAN):")" "")
-                if [ $? -ne 0 ]; then
+                if ! raw_url=$(kdialog --inputbox "$(_ "Offline repository URL (LAN):")" ""); then
                     abort_install
                 fi
                 if repo_url="$(normalize_install_repo_url "$raw_url")"; then
@@ -703,7 +614,9 @@ ask_piper() {
     YES_LABEL=$(_ "Yes")
     NO_LABEL=$(_ "No")
     echo "[INFO] $(_ "Asking whether to install the Piper TTS (TextToSpeech) text-to-speech reader")"
-    selected="$(ask_combobox "$(_ "Piper TTS (TextToSpeech)")" "$(_ "Piper TTS (TextToSpeech) text-to-speech reader. Do you want to install it?")" "$YES_LABEL" "$YES_LABEL" "$NO_LABEL")"
+    if ! selected="$(ask_combobox "$(_ "Piper TTS (TextToSpeech)")" "$(_ "Piper TTS (TextToSpeech) text-to-speech reader. Do you want to install it?")" "$YES_LABEL" "$YES_LABEL" "$NO_LABEL")"; then
+        abort_install
+    fi
     if [ "$selected" == "$YES_LABEL" ]; then
         echo "yes" > "$TRADUIA_PIPER_FILE"
     else
@@ -714,7 +627,7 @@ ask_piper() {
 
 # Genera pins a 500 para los paquetes distribuidos en el repositorio
 # offline. Así el pin genérico de LliureX (666) no impide que gane una
-# versión superior servida por USB/LAN. Las dependencias no se incluyen:
+# versión superior servida por GVA/USB/LAN. Las dependencias no se incluyen:
 # solo los paquetes que forman parte del repositorio.
 function write_distributed_pins() {
     local tmp="$1" src="$2"
@@ -1015,7 +928,7 @@ do_postinstall() {
             models_failed=true
         else
             echo "$(_ "Downloading models...")"
-            # Origen: sin marcador (instalación previa) => Internet.
+            # Origen: sin marcador (instalación previa) => Upstream (internet).
             if [ -f "$TRADUIA_SOURCE_FILE" ]; then
                 MODELS_SOURCE=$(cat "$TRADUIA_SOURCE_FILE")
                 chown root:root "$TRADUIA_SOURCE_FILE"
@@ -1144,7 +1057,9 @@ do_remove() {
         KEEP_LABEL=$(_ "Keep")
         DELETE_LABEL=$(_ "Delete")
         echo "[INFO] $(_ "Asking to remove the Piper TTS (TextToSpeech) text-to-speech reader")"
-        selected="$(ask_combobox "$(_ "Remove the Piper TTS (TextToSpeech) text-to-speech reader?")" "$(_ "Do you want to remove the Piper TTS (TextToSpeech) text-to-speech reader and its voices?")" "$KEEP_LABEL" "$KEEP_LABEL" "$DELETE_LABEL")"
+        if ! selected="$(ask_combobox "$(_ "Remove the Piper TTS (TextToSpeech) text-to-speech reader?")" "$(_ "Do you want to remove the Piper TTS (TextToSpeech) text-to-speech reader and its voices?")" "$KEEP_LABEL" "$KEEP_LABEL" "$DELETE_LABEL")"; then
+            abort_install
+        fi
         if [ "$selected" == "$DELETE_LABEL" ]; then
             REMOVE_PIPER=true
         fi
@@ -1156,7 +1071,9 @@ do_remove() {
         KEEP_LABEL=$(_ "Keep")
         DELETE_LABEL=$(_ "Delete")
         echo "[INFO] $(_ "Asking remove models")"
-        selected="$(ask_combobox "$(_ "Remove models?")" "$(_ "Do you want to delete the downloaded models?")" "$KEEP_LABEL" "$KEEP_LABEL" "$DELETE_LABEL")"
+        if ! selected="$(ask_combobox "$(_ "Remove models?")" "$(_ "Do you want to delete the downloaded models?")" "$KEEP_LABEL" "$KEEP_LABEL" "$DELETE_LABEL")"; then
+            abort_install
+        fi
         if [ "$selected" == "$DELETE_LABEL" ]; then
             REMOVE_MODELS=true
         fi
@@ -1268,9 +1185,13 @@ interactive_main() {
     REMOVE_LABEL=$(_ "Remove")
     echo "[INFO] $(_ "Asking operation")"
     if $DETECTED; then
-        selected="$(ask_combobox "$(_ "TraduIA configuration")" "$(_ "What do you want to do?")" "" "$INSTALL_LABEL" "$REMOVE_LABEL")"
+        if ! selected="$(ask_combobox "$(_ "TraduIA configuration")" "$(_ "What do you want to do?")" "" "$INSTALL_LABEL" "$REMOVE_LABEL")"; then
+            abort_install
+        fi
     else
-        selected="$(ask_combobox "$(_ "TraduIA configuration")" "$(_ "What do you want to do?")" "" "$INSTALL_LABEL")"
+        if ! selected="$(ask_combobox "$(_ "TraduIA configuration")" "$(_ "What do you want to do?")" "" "$INSTALL_LABEL")"; then
+            abort_install
+        fi
     fi
     echo "[INFO] $(_ "Operation selected:") $selected"
 

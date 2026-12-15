@@ -5,9 +5,9 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: PACKAGE VERSION\n"
+"Project-Id-Version: traduia\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-24 14:19+0100\n"
+"POT-Creation-Date: 2026-12-15 13:31+0100\n"
 "PO-Revision-Date: 2026-05-08 17:54+0200\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -75,19 +75,18 @@ msgstr "[INFO] Translation mode: Marian (override via .use_marian marker)"
 
 #: traduia_server.py:280
 msgid ""
-"[WARN] Both markers present but Marian models are not complete; falling back"
-" to CT2."
+"[WARN] Both markers present but Marian models are not complete; falling back "
+"to CT2."
 msgstr ""
-"[WARN] Both markers present but Marian models are not complete; falling back"
-" to CT2."
+"[WARN] Both markers present but Marian models are not complete; falling back "
+"to CT2."
 
 #: traduia_server.py:281
 msgid "[INFO] Translation mode: CT2 (fallback, Marian unavailable)"
 msgstr "[INFO] Translation mode: CT2 (fallback, Marian unavailable)"
 
 #: traduia_server.py:285
-msgid ""
-"[INFO] Translation mode: Marian (both markers present, Marian priority)"
+msgid "[INFO] Translation mode: Marian (both markers present, Marian priority)"
 msgstr ""
 "[INFO] Translation mode: Marian (both markers present, Marian priority)"
 
@@ -213,11 +212,11 @@ msgstr "No speech voices are available on this device."
 
 #: traduia_server.py:993
 msgid ""
-"No voice is available for the selected language ({}). Install voices in your"
-" system or choose another language."
+"No voice is available for the selected language ({}). Install voices in your "
+"system or choose another language."
 msgstr ""
-"No voice is available for the selected language ({}). Install voices in your"
-" system or choose another language."
+"No voice is available for the selected language ({}). Install voices in your "
+"system or choose another language."
 
 #: traduia_server.py:994
 msgid "Loading voices…"
@@ -457,7 +456,7 @@ msgid "OK"
 msgstr "OK"
 
 #: traduia:13 install-models-traduia:8 traduia-make-repo:12
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:41
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:46
 msgid "--"
 msgstr ""
 
@@ -466,8 +465,7 @@ msgid "Usage: traduia [options]"
 msgstr ""
 
 #: traduia:32
-msgid ""
-"  --console               ask the questions on the console (no kdialog)"
+msgid "  --console               ask the questions on the console (no kdialog)"
 msgstr ""
 "  --console               ask the questions on the console (no kdialog)"
 
@@ -637,13 +635,11 @@ msgstr "                    (experimental); combinable with \"install\""
 
 #: install-models-traduia:19
 msgid "  all               install both model sets (Marian and optimized/CT2)"
-msgstr ""
-"  all               install both model sets (Marian and optimized/CT2)"
+msgstr "  all               install both model sets (Marian and optimized/CT2)"
 
 #: install-models-traduia:20
 msgid "                    in the same run; Marian takes priority; combinable"
-msgstr ""
-"                    in the same run; Marian takes priority; combinable"
+msgstr "                    in the same run; Marian takes priority; combinable"
 
 #: install-models-traduia:21
 msgid "                    with \"install\" and \"optimized\""
@@ -662,8 +658,7 @@ msgid "  --from <url|path> auto-detect: URL or local path"
 msgstr "  --from <url|path> auto-detect: URL or local path"
 
 #: install-models-traduia:25
-msgid ""
-"  --detect          print model set state (complete:* / partial / none)"
+msgid "  --detect          print model set state (complete:* / partial / none)"
 msgstr ""
 "  --detect          print model set state (complete:* / partial / none)"
 
@@ -733,11 +728,11 @@ msgstr "Offline Python dependencies are complete for Python"
 
 #: install-models-traduia:1004
 msgid ""
-"Both model sets installed. To use the optimized mode, rename the .use_marian"
-" marker to .use_ct2 manually in:"
+"Both model sets installed. To use the optimized mode, rename the .use_marian "
+"marker to .use_ct2 manually in:"
 msgstr ""
-"Both model sets installed. To use the optimized mode, rename the .use_marian"
-" marker to .use_ct2 manually in:"
+"Both model sets installed. To use the optimized mode, rename the .use_marian "
+"marker to .use_ct2 manually in:"
 
 #: install-models-traduia:1017
 msgid "Python dependency installation failed."
@@ -867,105 +862,105 @@ msgstr ""
 msgid "Offline execution (the launcher already exports it):"
 msgstr ""
 
-#: traduia-make-repo:159
+#: traduia-make-repo:162
 msgid "Usage:"
 msgstr "Usage:"
 
-#: traduia-make-repo:164
+#: traduia-make-repo:167
 msgid "Actions (exactly one):"
 msgstr "Actions (exactly one):"
 
-#: traduia-make-repo:165
+#: traduia-make-repo:168
 msgid "Export models from a local directory"
 msgstr "Export models from a local directory"
 
-#: traduia-make-repo:166
+#: traduia-make-repo:169
 msgid "Download models from HuggingFace"
 msgstr "Download models from HuggingFace"
 
-#: traduia-make-repo:167
+#: traduia-make-repo:170
 msgid "Export the Python wheels"
 msgstr "Export the Python wheels"
 
-#: traduia-make-repo:168
+#: traduia-make-repo:171
 msgid "Download the system packages"
 msgstr "Download the system packages"
 
-#: traduia-make-repo:169
+#: traduia-make-repo:172
 msgid "Build the complete offline repository"
 msgstr "Build the complete offline repository"
 
-#: traduia-make-repo:171
+#: traduia-make-repo:174
 msgid "Common options:"
 msgstr "Common options:"
 
-#: traduia-make-repo:172
+#: traduia-make-repo:175
 msgid "Output directory (required)"
 msgstr "Output directory (required)"
 
-#: traduia-make-repo:173
+#: traduia-make-repo:176
 msgid "Show this help and exit"
 msgstr "Show this help and exit"
 
-#: traduia-make-repo:174
+#: traduia-make-repo:177
 msgid "Show version and script path and exit"
 msgstr "Show version and script path and exit"
 
-#: traduia-make-repo:176
+#: traduia-make-repo:179
 msgid "Model options (--export, --fetch):"
 msgstr "Model options (--export, --fetch):"
 
-#: traduia-make-repo:177
+#: traduia-make-repo:180
 msgid "Model set (required)"
 msgstr "Model set (required)"
 
-#: traduia-make-repo:178
+#: traduia-make-repo:181
 msgid "Local models directory (required by --export)"
 msgstr "Local models directory (required by --export)"
 
-#: traduia-make-repo:179
+#: traduia-make-repo:182
 msgid "Force copying instead of hardlinking (--export only)"
 msgstr "Force copying instead of hardlinking (--export only)"
 
-#: traduia-make-repo:181
+#: traduia-make-repo:184
 msgid "Debs options (--debs, --full):"
 msgstr "Debs options (--debs, --full):"
 
-#: traduia-make-repo:182
+#: traduia-make-repo:185
 msgid "Distribution (--debs only; default: all)"
 msgstr "Distribution (--debs only; default: all)"
 
-#: traduia-make-repo:183
+#: traduia-make-repo:186
 msgid "Flat directory with local .deb files for jammy"
 msgstr "Flat directory with local .deb files for jammy"
 
-#: traduia-make-repo:184
+#: traduia-make-repo:187
 msgid "Flat directory with local .deb files for noble"
 msgstr "Flat directory with local .deb files for noble"
 
-#: traduia-make-repo:185
+#: traduia-make-repo:188
 msgid "Extra apt repository for jammy (repeatable)"
 msgstr "Extra apt repository for jammy (repeatable)"
 
-#: traduia-make-repo:186
+#: traduia-make-repo:189
 msgid "Extra apt repository for noble (repeatable)"
 msgstr "Extra apt repository for noble (repeatable)"
 
-#: traduia-make-repo:188
+#: traduia-make-repo:191
 msgid "Notes:"
 msgstr "Notes:"
 
-#: traduia-make-repo:189
+#: traduia-make-repo:192
 msgid ""
 "Model export is additive: run it once per set in the same output directory."
 msgstr ""
 "Model export is additive: run it once per set in the same output directory."
 
-#: traduia-make-repo:190
+#: traduia-make-repo:193
 msgid "whisper-small is copied only on the first run."
 msgstr "whisper-small is copied only on the first run."
 
-#: traduia-make-repo:191
+#: traduia-make-repo:194
 msgid ""
 "Hardlinks are used when source and destination share a filesystem; --copy "
 "forces copying."
@@ -973,27 +968,27 @@ msgstr ""
 "Hardlinks are used when source and destination share a filesystem; --copy "
 "forces copying."
 
-#: traduia-make-repo:192
+#: traduia-make-repo:195
 msgid "--fetch requires python3 with huggingface_hub."
 msgstr "--fetch requires python3 with huggingface_hub."
 
-#: traduia-make-repo:193
+#: traduia-make-repo:196
 msgid "--wheels requires python3 with pip and network access."
 msgstr "--wheels requires python3 with pip and network access."
 
-#: traduia-make-repo:194
+#: traduia-make-repo:197
 msgid "--debs and --full require dpkg-dev (dpkg-scanpackages)."
 msgstr "--debs and --full require dpkg-dev (dpkg-scanpackages)."
 
-#: traduia-make-repo:195
+#: traduia-make-repo:198
 msgid "--full continues when a step fails and exits 1 at the end."
 msgstr "--full continues when a step fails and exits 1 at the end."
 
-#: traduia-make-repo:196
+#: traduia-make-repo:199
 msgid "Positional arguments are not supported; use named options."
 msgstr "Positional arguments are not supported; use named options."
 
-#: traduia-make-repo:197
+#: traduia-make-repo:200
 msgid ""
 "Extra repositories use a base URL with dists/<suite>/<component>/binary-"
 "amd64/Packages.gz."
@@ -1001,43 +996,43 @@ msgstr ""
 "Extra repositories use a base URL with dists/<suite>/<component>/binary-"
 "amd64/Packages.gz."
 
-#: traduia-make-repo:198
+#: traduia-make-repo:201
 msgid ""
-"The tool probes <distro>, <distro>-updates and <distro>-security, and "
-"main/universe."
+"The tool probes <distro>, <distro>-updates and <distro>-security, and main/"
+"universe."
 msgstr ""
-"The tool probes <distro>, <distro>-updates and <distro>-security, and "
-"main/universe."
+"The tool probes <distro>, <distro>-updates and <distro>-security, and main/"
+"universe."
 
-#: traduia-make-repo:199
+#: traduia-make-repo:202
 msgid "lliurex.net and Ubuntu are always used; the highest version wins."
 msgstr "lliurex.net and Ubuntu are always used; the highest version wins."
 
-#: traduia-make-repo:200
+#: traduia-make-repo:203
 msgid "Accepts http(s)://, file:// and local paths."
 msgstr "Accepts http(s)://, file:// and local paths."
 
-#: traduia-make-repo:202
+#: traduia-make-repo:205
 msgid "Output directory:"
 msgstr "Output directory:"
 
-#: traduia-make-repo:203
+#: traduia-make-repo:206
 msgid "Must be an ABSOLUTE path. These exact paths are rejected:"
 msgstr "Must be an ABSOLUTE path. These exact paths are rejected:"
 
-#: traduia-make-repo:206
+#: traduia-make-repo:209
 msgid "Any path inside these trees is also rejected:"
 msgstr "Any path inside these trees is also rejected:"
 
-#: traduia-make-repo:208
+#: traduia-make-repo:211
 msgid ""
-"Data paths such as /srv/export/traduia, /media/<user>/<usb>, /opt/<app> or "
-"/tmp/<dir> are fine."
+"Data paths such as /srv/export/traduia, /media/<user>/<usb>, /opt/<app> or /"
+"tmp/<dir> are fine."
 msgstr ""
-"Data paths such as /srv/export/traduia, /media/<user>/<usb>, /opt/<app> or "
-"/tmp/<dir> are fine."
+"Data paths such as /srv/export/traduia, /media/<user>/<usb>, /opt/<app> or /"
+"tmp/<dir> are fine."
 
-#: traduia-make-repo:210
+#: traduia-make-repo:213
 msgid ""
 "The repository includes debs/<distro>/Packages and Packages.gz, install-"
 "offline.sh and the package lists."
@@ -1045,35 +1040,35 @@ msgstr ""
 "The repository includes debs/<distro>/Packages and Packages.gz, install-"
 "offline.sh and the package lists."
 
-#: traduia-make-repo:229
+#: traduia-make-repo:233
 msgid "Skipping cleanup outside the output directory:"
 msgstr ""
 
-#: traduia-make-repo:244
+#: traduia-make-repo:251
 msgid "Hashing files (sha256)..."
 msgstr "Hashing files (sha256)..."
 
-#: traduia-make-repo:351
+#: traduia-make-repo:359
 msgid "Refusing to overwrite a symlink:"
 msgstr ""
 
-#: traduia-make-repo:355 traduia-make-repo:693 traduia-make-repo:1139
+#: traduia-make-repo:363 traduia-make-repo:702 traduia-make-repo:1163
 msgid "Refusing to write outside output directory:"
 msgstr ""
 
-#: traduia-make-repo:714
+#: traduia-make-repo:723
 msgid "Downloading wheels for:"
 msgstr "Downloading wheels for:"
 
-#: traduia-make-repo:730 traduia-make-repo:752
+#: traduia-make-repo:739 traduia-make-repo:761
 msgid "Error downloading wheels for target:"
 msgstr "Error downloading wheels for target:"
 
-#: traduia-make-repo:731 traduia-make-repo:753
+#: traduia-make-repo:740 traduia-make-repo:762
 msgid "pip output:"
 msgstr "pip output:"
 
-#: traduia-make-repo:761
+#: traduia-make-repo:770
 msgid ""
 "The Python 3.10 wheels repository is incomplete: exceptiongroup wheel is "
 "missing."
@@ -1081,144 +1076,141 @@ msgstr ""
 "The Python 3.10 wheels repository is incomplete: exceptiongroup wheel is "
 "missing."
 
-#: traduia-make-repo:788
+#: traduia-make-repo:797
 msgid "Wheels ready in:"
 msgstr "Wheels ready in:"
 
-#: traduia-make-repo:796 traduia-make-repo:857 traduia-make-repo:937
-#: traduia-make-repo:949 traduia-make-repo:960 traduia-make-repo:972
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:1140
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:1152
+#: traduia-make-repo:805 traduia-make-repo:866 traduia-make-repo:946
+#: traduia-make-repo:958 traduia-make-repo:969 traduia-make-repo:981
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:1250
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:1262
 msgid "Option requires a value:"
 msgstr "Option requires a value:"
 
-#: traduia-make-repo:800 traduia-make-repo:860 traduia-make-repo:940
-#: traduia-make-repo:952 traduia-make-repo:963 traduia-make-repo:975
+#: traduia-make-repo:809 traduia-make-repo:869 traduia-make-repo:949
+#: traduia-make-repo:961 traduia-make-repo:972 traduia-make-repo:984
 msgid "Value cannot start with '-':"
 msgstr "Value cannot start with '-':"
 
-#: traduia-make-repo:849
+#: traduia-make-repo:858
 msgid "Only one action can be specified."
 msgstr "Only one action can be specified."
 
-#: traduia-make-repo:982
+#: traduia-make-repo:991
 msgid "--debs-dir has been replaced by --debs-dir-jammy and --debs-dir-noble."
-msgstr ""
-"--debs-dir has been replaced by --debs-dir-jammy and --debs-dir-noble."
+msgstr "--debs-dir has been replaced by --debs-dir-jammy and --debs-dir-noble."
 
-#: traduia-make-repo:985
+#: traduia-make-repo:994
 msgid "Unknown option:"
 msgstr "Unknown option:"
 
-#: traduia-make-repo:988
+#: traduia-make-repo:997
 msgid "Unexpected argument:"
 msgstr "Unexpected argument:"
 
-#: traduia-make-repo:989
-msgid ""
-"Positional arguments are not supported; use named options (see --help)."
-msgstr ""
-"Positional arguments are not supported; use named options (see --help)."
-
-#: traduia-make-repo:995 traduia-make-repo:1770
-msgid ""
-"No action specified. Use --export, --fetch, --wheels, --debs or --full."
-msgstr ""
-"No action specified. Use --export, --fetch, --wheels, --debs or --full."
-
 #: traduia-make-repo:998
+msgid "Positional arguments are not supported; use named options (see --help)."
+msgstr ""
+"Positional arguments are not supported; use named options (see --help)."
+
+#: traduia-make-repo:1004 traduia-make-repo:1808
+msgid "No action specified. Use --export, --fetch, --wheels, --debs or --full."
+msgstr ""
+"No action specified. Use --export, --fetch, --wheels, --debs or --full."
+
+#: traduia-make-repo:1007
 msgid "--output-dir is required."
 msgstr "--output-dir is required."
 
-#: traduia-make-repo:1003 traduia-make-repo:1009
+#: traduia-make-repo:1012 traduia-make-repo:1018
 msgid "--mode is required for --export and --fetch."
 msgstr "--mode is required for --export and --fetch."
 
-#: traduia-make-repo:1004
+#: traduia-make-repo:1013
 msgid "--models-dir is required for --export."
 msgstr "--models-dir is required for --export."
 
-#: traduia-make-repo:1005 traduia-make-repo:1006 traduia-make-repo:1012
-#: traduia-make-repo:1013 traduia-make-repo:1019 traduia-make-repo:1020
+#: traduia-make-repo:1014 traduia-make-repo:1015 traduia-make-repo:1021
+#: traduia-make-repo:1022 traduia-make-repo:1028 traduia-make-repo:1029
 msgid "Debs options are only valid with --debs and --full."
 msgstr "Debs options are only valid with --debs and --full."
 
-#: traduia-make-repo:1010 traduia-make-repo:1017 traduia-make-repo:1024
-#: traduia-make-repo:1029
+#: traduia-make-repo:1019 traduia-make-repo:1026 traduia-make-repo:1033
+#: traduia-make-repo:1038
 msgid "--models-dir is only valid with --export."
 msgstr "--models-dir is only valid with --export."
 
-#: traduia-make-repo:1011 traduia-make-repo:1018 traduia-make-repo:1025
-#: traduia-make-repo:1030
+#: traduia-make-repo:1020 traduia-make-repo:1027 traduia-make-repo:1034
+#: traduia-make-repo:1039
 msgid "--copy is only valid with --export."
 msgstr "--copy is only valid with --export."
 
-#: traduia-make-repo:1016 traduia-make-repo:1023 traduia-make-repo:1028
+#: traduia-make-repo:1025 traduia-make-repo:1032 traduia-make-repo:1037
 msgid "--mode is only valid with --export and --fetch."
 msgstr "--mode is only valid with --export and --fetch."
 
-#: traduia-make-repo:1031
+#: traduia-make-repo:1040
 msgid "--distro is only valid with --debs."
 msgstr "--distro is only valid with --debs."
 
-#: traduia-make-repo:1037
+#: traduia-make-repo:1046
 msgid "Error: mode must be 'ct2', 'marian' or 'all'."
 msgstr "Error: mode must be 'ct2', 'marian' or 'all'."
 
-#: traduia-make-repo:1041
+#: traduia-make-repo:1050
 msgid "Error: distribution must be 'jammy', 'noble' or 'all'."
 msgstr "Error: distribution must be 'jammy', 'noble' or 'all'."
 
-#: traduia-make-repo:1066
+#: traduia-make-repo:1075
 msgid "dpkg-scanpackages not found (install dpkg-dev)."
 msgstr ""
 
-#: traduia-make-repo:1070
+#: traduia-make-repo:1079
 msgid "Could not generate the apt index in:"
 msgstr ""
 
-#: traduia-make-repo:1074
+#: traduia-make-repo:1083
 msgid "Apt index generated:"
 msgstr ""
 
-#: traduia-make-repo:1092
+#: traduia-make-repo:1116
 msgid "Offline repository helper not found:"
 msgstr ""
 
-#: traduia-make-repo:1124
+#: traduia-make-repo:1148
 msgid "Unsupported repository URL:"
 msgstr "Unsupported repository URL:"
 
-#: traduia-make-repo:1135
+#: traduia-make-repo:1159
 msgid "Empty package list for:"
 msgstr ""
 
-#: traduia-make-repo:1143
+#: traduia-make-repo:1167
 msgid "Downloading system packages for:"
 msgstr "Downloading system packages for:"
 
-#: traduia-make-repo:1418
+#: traduia-make-repo:1442
 msgid "Packages ready in:"
 msgstr "Packages ready in:"
 
-#: traduia-make-repo:1433
+#: traduia-make-repo:1457
 msgid "Downloading models from HuggingFace..."
 msgstr "Downloading models from HuggingFace..."
 
-#: traduia-make-repo:1508
+#: traduia-make-repo:1539
 msgid "Fetch finished."
 msgstr "Fetch finished."
 
-#: traduia-make-repo:1522 traduia-make-repo:1546 traduia-make-repo:1566
-#: traduia-make-repo:1592 traduia-make-repo:1762
+#: traduia-make-repo:1554 traduia-make-repo:1579 traduia-make-repo:1600
+#: traduia-make-repo:1627 traduia-make-repo:1800
 msgid "Repository ready:"
 msgstr "Repository ready:"
 
-#: traduia-make-repo:1543
+#: traduia-make-repo:1576
 msgid "Could not download the system packages (see the errors above)."
 msgstr "Could not download the system packages (see the errors above)."
 
-#: traduia-make-repo:1553 traduia-make-repo:1578
+#: traduia-make-repo:1586 traduia-make-repo:1612
 msgid ""
 "This command requires the 'huggingface_hub' Python package (pip install "
 "huggingface_hub)."
@@ -1226,7 +1218,7 @@ msgstr ""
 "This command requires the 'huggingface_hub' Python package (pip install "
 "huggingface_hub)."
 
-#: traduia-make-repo:1563
+#: traduia-make-repo:1597
 msgid ""
 "Fetch finished with errors: some models may be missing. Re-run the same "
 "fetch command to retry."
@@ -1234,11 +1226,11 @@ msgstr ""
 "Fetch finished with errors: some models may be missing. Re-run the same "
 "fetch command to retry."
 
-#: traduia-make-repo:1573
+#: traduia-make-repo:1607
 msgid "Building a fully offline repository:"
 msgstr "Building a fully offline repository:"
 
-#: traduia-make-repo:1589
+#: traduia-make-repo:1624
 msgid ""
 "Offline repository built with errors; re-run the same command to retry what "
 "is missing."
@@ -1246,49 +1238,49 @@ msgstr ""
 "Offline repository built with errors; re-run the same command to retry what "
 "is missing."
 
-#: traduia-make-repo:1601
+#: traduia-make-repo:1636
 msgid "Error: models directory does not exist:"
 msgstr "Error: models directory does not exist:"
 
-#: traduia-make-repo:1671
+#: traduia-make-repo:1706
 msgid "Error: the following required files are missing or empty:"
 msgstr "Error: the following required files are missing or empty:"
 
-#: traduia-make-repo:1675
+#: traduia-make-repo:1710
 msgid "Refusing to generate an incomplete repository."
 msgstr "Refusing to generate an incomplete repository."
 
-#: traduia-make-repo:1680
+#: traduia-make-repo:1715
 msgid "Assembling repository in:"
 msgstr "Assembling repository in:"
 
-#: traduia-make-repo:1688
+#: traduia-make-repo:1723
 msgid "Copying files (forced by --copy)..."
 msgstr "Copying files (forced by --copy)..."
 
-#: traduia-make-repo:1691
+#: traduia-make-repo:1726
 msgid "Source and destination are on the same filesystem: using hardlinks."
 msgstr "Source and destination are on the same filesystem: using hardlinks."
 
-#: traduia-make-repo:1694
+#: traduia-make-repo:1729
 msgid "Source and destination are on different filesystems: copying files."
 msgstr "Source and destination are on different filesystems: copying files."
 
-#: traduia-make-repo:1708
+#: traduia-make-repo:1743
 msgid "whisper-small already present, skipping copy."
 msgstr "whisper-small already present, skipping copy."
 
-#: traduia-make-repo:1748
+#: traduia-make-repo:1785
 msgid ""
 "The {} set in the output directory seems incomplete (missing some pairs)."
 msgstr ""
 "The {} set in the output directory seems incomplete (missing some pairs)."
 
-#: traduia-make-repo:1763
+#: traduia-make-repo:1801
 msgid "Publish it statically over HTTP or copy it to a USB drive."
 msgstr "Publish it statically over HTTP or copy it to a USB drive."
 
-#: traduia-make-repo:1765
+#: traduia-make-repo:1803
 msgid "Example rsync to a server:"
 msgstr "Example rsync to a server:"
 
@@ -1316,750 +1308,522 @@ msgstr "Warning: no suitable browser (.desktop) found on this system."
 msgid "Error: xdg-open not found."
 msgstr "Error: xdg-open not found."
 
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:55
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:60
 msgid "zero-center not available; skipping state update"
 msgstr ""
 
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:59
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:64
 msgid "zero-center state update failed"
 msgstr ""
 
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:124
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:129
 msgid "Installation cancelled"
 msgstr "Installation cancelled"
 
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:133
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:174
 msgid "This command must be run as root"
 msgstr "This command must be run as root"
 
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:219
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:263
 msgid ""
-"manifest.json contains unexpected paths outside known prefixes; they will be"
-" ignored"
+"manifest.json contains unexpected paths outside known prefixes; they will be "
+"ignored"
 msgstr ""
 
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:360
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:375
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:413
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:306
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:321
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:359
 msgid "cards file processing failed:"
 msgstr "cards file processing failed:"
 
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:368
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:444
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:314
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:390
 msgid "icon not found:"
 msgstr "icon not found:"
 
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:377
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:415
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:323
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:361
 msgid "cards file not found:"
 msgstr "cards file not found:"
 
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:390
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:336
 msgid "Metas check skipped (TRADUIA_SKIP_METAS_CHECK=1)"
 msgstr "Metas check skipped (TRADUIA_SKIP_METAS_CHECK=1)"
 
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:395
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:341
 msgid "Checking LliureX meta:"
 msgstr "Checking LliureX meta:"
 
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:398
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:344
 msgid "LliureX metas found:"
 msgstr "LliureX metas found:"
 
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:401
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:347
 msgid "LliureX meta not installed:"
 msgstr "LliureX meta not installed:"
 
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:403
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:349
 msgid "Skipping web entries: no LliureX metas installed"
 msgstr "Skipping web entries: no LliureX metas installed"
 
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:479
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:423
 msgid "Client"
 msgstr "Client"
 
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:480
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:424
 msgid "Server"
 msgstr "Server"
 
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:483
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:427
 msgid "Asking install mode"
 msgstr "Asking install mode"
 
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:484
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:428
 msgid "Mode selector"
 msgstr "Mode selector"
 
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:484
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:428
 msgid "Install mode:"
 msgstr "Install mode:"
 
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:496
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:438
 msgid "Install mode selected:"
 msgstr "Install mode selected:"
 
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:503
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:444
 msgid "Model Optimization?"
 msgstr "Model Optimization?"
 
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:504
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:445
 msgid "Optimization mode:"
 msgstr "Optimization mode:"
 
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:505
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:446
 msgid "Marian"
 msgstr "Marian"
 
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:506
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:447
 msgid "Optimized (experimental)"
 msgstr "Optimized (experimental)"
 
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:508
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:449
 msgid "Asking optimization mode"
 msgstr "Asking optimization mode"
 
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:514
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:453
 msgid "Optimization mode selected:"
 msgstr "Optimization mode selected:"
 
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:567
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:544
 msgid "Installation source"
 msgstr "Installation source"
 
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:568
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:545
 msgid "Where are the packages and models taken from?"
 msgstr "Where are the packages and models taken from?"
 
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:569
-msgid "Internet"
-msgstr "Internet"
-
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:570
-msgid "USB"
-msgstr "USB"
-
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:571
-msgid "LAN"
-msgstr "LAN"
-
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:575
-msgid "Asking installation source (Internet/USB/LAN)"
-msgstr "Asking installation source (Internet/USB/LAN)"
-
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:585
-msgid "Select manifest.json or the repository folder (USB):"
-msgstr "Select manifest.json or the repository folder (USB):"
-
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:588
-msgid "Select the repository folder or a file inside it (USB):"
-msgstr "Select the repository folder or a file inside it (USB):"
-
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:592
-msgid "Asking offline repository path (USB)"
-msgstr "Asking offline repository path (USB)"
-
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:600
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:601
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:615
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:616
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:809
-msgid "The repository is not valid:"
-msgstr "The repository is not valid:"
-
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:606
-msgid "Asking offline repository URL (LAN)"
-msgstr "Asking offline repository URL (LAN)"
-
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:607
-msgid "Offline repository URL (LAN):"
-msgstr "Offline repository URL (LAN):"
-
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:623
-msgid "Installation source selected:"
-msgstr "Installation source selected:"
-
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:630
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:748
-msgid ""
-"The Piper TTS (TextToSpeech) text-to-speech reader is already installed; "
-"keeping the current voices."
-msgstr ""
-"The Piper TTS (TextToSpeech) text-to-speech reader is already installed; "
-"keeping the current voices."
-
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:633
-msgid "Yes"
-msgstr "Yes"
-
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:634
-msgid "No"
-msgstr "No"
-
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:635
-msgid ""
-"Asking whether to install the Piper TTS (TextToSpeech) text-to-speech reader"
-msgstr ""
-"Asking whether to install the Piper TTS (TextToSpeech) text-to-speech reader"
-
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:636
-msgid "Piper TTS (TextToSpeech)"
-msgstr "Piper TTS (TextToSpeech)"
-
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:636
-msgid ""
-"Piper TTS (TextToSpeech) text-to-speech reader. Do you want to install it?"
-msgstr ""
-"Piper TTS (TextToSpeech) text-to-speech reader. Do you want to install it?"
-
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:677
-msgid "Updating apt indexes..."
-msgstr "Updating apt indexes..."
-
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:680
-msgid "Could not update apt indexes."
-msgstr "Could not update apt indexes."
-
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:688
-msgid ""
-"Could not refresh all apt sources; continuing with the offline repository "
-"and the cached system lists."
-msgstr ""
-"Could not refresh all apt sources; continuing with the offline repository "
-"and the cached system lists."
-
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:735
-msgid "Installing traduia package"
-msgstr "Installing traduia package"
-
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:737
-msgid "Failed to install traduia package"
-msgstr "Failed to install traduia package"
-
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:753
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:772
-msgid ""
-"Installing the Piper TTS (TextToSpeech) text-to-speech reader and all "
-"voices..."
-msgstr ""
-"Installing the Piper TTS (TextToSpeech) text-to-speech reader and all "
-"voices..."
-
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:762
-msgid "Could not download the package list from:"
-msgstr "Could not download the package list from:"
-
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:779
-msgid "Could not install voice:"
-msgstr "Could not install voice:"
-
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:794
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:1178
-msgid "Invalid mode:"
-msgstr "Invalid mode:"
-
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:798
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:1182
-msgid "Invalid Piper value:"
-msgstr "Invalid Piper value:"
-
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:820
-msgid "Could not prepare the package source."
-msgstr "Could not prepare the package source."
-
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:831
-msgid ""
-"Could not install the Piper TTS (TextToSpeech) text-to-speech reader or all "
-"its voices; continuing."
-msgstr ""
-"Could not install the Piper TTS (TextToSpeech) text-to-speech reader or all "
-"its voices; continuing."
-
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:834
-msgid ""
-"Client mode: piper-tts-server is not installed; the TTS (TextToSpeech) "
-"reader may not work."
-msgstr ""
-"Client mode: piper-tts-server is not installed; the TTS (TextToSpeech) "
-"reader may not work."
-
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:840
-msgid "install-models-traduia not found; skipping model installation"
-msgstr ""
-
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:843
-msgid "Downloading models..."
-msgstr "Downloading models..."
-
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:876
-msgid "Setting server desktop"
-msgstr "Setting server desktop"
-
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:897
-msgid "Configuring lliurex-firefox-settings entry"
-msgstr "Configuring lliurex-firefox-settings entry"
-
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:901
-msgid "Configuring Ainur (lliurex-www) entry"
-msgstr "Configuring Ainur (lliurex-www) entry"
-
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:904
-msgid "Skipping Ainur entry: lliurex-www not installed"
-msgstr "Skipping Ainur entry: lliurex-www not installed"
-
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:940
-msgid "configure requires --mode and --source."
-msgstr "configure requires --mode and --source."
-
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:951
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:967
-msgid "Keep"
-msgstr "Keep"
-
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:952
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:968
-msgid "Delete"
-msgstr "Delete"
-
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:953
-msgid "Asking to remove the Piper TTS (TextToSpeech) text-to-speech reader"
-msgstr "Asking to remove the Piper TTS (TextToSpeech) text-to-speech reader"
-
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:954
-msgid "Remove the Piper TTS (TextToSpeech) text-to-speech reader?"
-msgstr "Remove the Piper TTS (TextToSpeech) text-to-speech reader?"
-
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:954
-msgid ""
-"Do you want to remove the Piper TTS (TextToSpeech) text-to-speech reader and"
-" its voices?"
-msgstr ""
-"Do you want to remove the Piper TTS (TextToSpeech) text-to-speech reader and"
-" its voices?"
-
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:969
-msgid "Asking remove models"
-msgstr "Asking remove models"
-
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:970
-msgid "Remove models?"
-msgstr "Remove models?"
-
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:970
-msgid "Do you want to delete the downloaded models?"
-msgstr "Do you want to delete the downloaded models?"
-
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:977
-msgid "Removing traduia package"
-msgstr "Removing traduia package"
-
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:982
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:997
-msgid "Removing lliurex-firefox-settings entry"
-msgstr "Removing lliurex-firefox-settings entry"
-
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:985
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:1000
-msgid "Removing Ainur (lliurex-www) entry"
-msgstr "Removing Ainur (lliurex-www) entry"
-
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:988
-msgid "Failed to remove traduia package"
-msgstr "Failed to remove traduia package"
-
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:1010
-msgid ""
-"Removing the Piper TTS (TextToSpeech) text-to-speech reader and voices..."
-msgstr ""
-"Removing the Piper TTS (TextToSpeech) text-to-speech reader and voices..."
-
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:1016
-msgid "lliurex-firefox-settings entry:"
-msgstr "lliurex-firefox-settings entry:"
-
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:1020
-msgid "Traduia card present:"
-msgstr "Traduia card present:"
-
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:1024
-msgid "Traduia card not present"
-msgstr "Traduia card not present"
-
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:1027
-msgid "cards.js not found:"
-msgstr "cards.js not found:"
-
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:1030
-msgid "Ainur (lliurex-www) entry:"
-msgstr "Ainur (lliurex-www) entry:"
-
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:1032
-msgid "Entry present:"
-msgstr "Entry present:"
-
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:1035
-msgid "Entry not present:"
-msgstr "Entry not present:"
-
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:1042
-msgid "validate requires a directory or URL"
-msgstr "validate requires a directory or URL"
-
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:1050
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:1056
-msgid "Valid models repository:"
-msgstr "Valid models repository:"
-
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:1061
-msgid "The models repository is not valid:"
-msgstr "The models repository is not valid:"
-
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:1070
-msgid "TraduIA package detected"
-msgstr "TraduIA package detected"
-
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:1072
-msgid "TraduIA package not detected"
-msgstr "TraduIA package not detected"
-
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:1075
-msgid "Install"
-msgstr "Install"
-
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:1076
-msgid "Remove"
-msgstr "Remove"
-
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:1077
-msgid "Asking operation"
-msgstr "Asking operation"
-
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:1079
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:1081
-msgid "TraduIA configuration"
-msgstr "TraduIA configuration"
-
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:1079
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:1081
-msgid "What do you want to do?"
-msgstr "What do you want to do?"
-
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:1087
-msgid "Operation selected:"
-msgstr "Operation selected:"
-
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:1094
-msgid "Unknown operation:"
-msgstr "Unknown operation:"
-
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:1100
-msgid "Usage: traduia-config [command] [--disable-meta-checks]"
-msgstr "Usage: traduia-config [command] [--disable-meta-checks]"
-
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:1102
-msgid "  (no parameters)  interactive: detects the traduia package and offers"
-msgstr ""
-"  (no parameters)  interactive: detects the traduia package and offers"
-
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:1103
-msgid "                    Install or Remove (only Install if not installed)"
-msgstr "                    Install or Remove (only Install if not installed)"
-
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:1104
-msgid "  install           preinstall + install traduia + postinstall"
-msgstr "  install           preinstall + install traduia + postinstall"
-
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:1105
-msgid "  install-package   install traduia using the prepared source"
-msgstr "  install-package   install traduia using the prepared source"
-
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:1106
-msgid ""
-"  configure         configure mode/source/Piper after packages are installed"
-msgstr ""
-"  configure         configure mode/source/Piper after packages are installed"
-
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:1107
-msgid "  remove            ask about models/Piper + apt-get remove + cleanup"
-msgstr "  remove            ask about models/Piper + apt-get remove + cleanup"
-
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:1108
-msgid "  preinstall        Q&A (mode/source/Piper/optimization) + markers"
-msgstr "  preinstall        Q&A (mode/source/Piper/optimization) + markers"
-
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:1109
-msgid "  postinstall       Piper/models + web entries (zero-center)"
-msgstr "  postinstall       Piper/models + web entries (zero-center)"
-
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:1110
-msgid "  status            web entries status"
-msgstr "  status            web entries status"
-
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:1111
-msgid "  validate <dir|url>  quick models repository validation"
-msgstr "  validate <dir|url>  quick models repository validation"
-
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:1112
-msgid "  --mode <Client|Server>  installation mode"
-msgstr "  --mode <Client|Server>  installation mode"
-
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:1113
-msgid "  --source <internet|path|url>  packages and models source"
-msgstr "  --source <internet|path|url>  packages and models source"
-
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:1114
-msgid ""
-"  --piper / --no-piper   install the Piper TTS (TextToSpeech) text-to-speech"
-" reader or not"
-msgstr ""
-"  --piper / --no-piper   install the Piper TTS (TextToSpeech) text-to-speech"
-" reader or not"
-
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:1115
-msgid "  --disable-meta-checks  skip the LliureX metas check (web entries)"
-msgstr "  --disable-meta-checks  skip the LliureX metas check (web entries)"
-
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:1116
-msgid "  help              this help"
-msgstr "  help              this help"
-
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:1186
-msgid "LliureX metas check disabled (--disable-meta-checks)"
-msgstr "LliureX metas check disabled (--disable-meta-checks)"
-
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:1109
-msgid "Saved installation source removed."
-msgstr "Saved installation source removed."
-
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:1282
-msgid "  reset-source      remove the saved installation source"
-msgstr "  reset-source      remove the saved installation source"
-
-
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:637
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:547
 msgid "USB (Advanced)"
 msgstr "USB (Advanced)"
 
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:638
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:548
 msgid "LAN (Advanced)"
 msgstr "LAN (Advanced)"
 
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:639
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:549
 msgid "Upstream repositories (Advanced)"
 msgstr "Upstream repositories (Advanced)"
 
-
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:643
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:553
 msgid "Asking installation source (GVA/USB/LAN/Upstream)"
 msgstr "Asking installation source (GVA/USB/LAN/Upstream)"
 
-#~ msgid "Piper is already installed; keeping the current voices."
-#~ msgstr "Piper is already installed; keeping the current voices."
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:562
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:563
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:581
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:582
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:594
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:595
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:873
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:879
+msgid "The repository is not valid:"
+msgstr "The repository is not valid:"
 
-#~ msgid "Piper TTS"
-#~ msgstr "Piper TTS"
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:567
+msgid "Select manifest.json or the repository folder (USB):"
+msgstr "Select manifest.json or the repository folder (USB):"
 
-#~ msgid "Install Piper TTS?"
-#~ msgstr "Install Piper TTS?"
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:570
+msgid "Select the repository folder or a file inside it (USB):"
+msgstr "Select the repository folder or a file inside it (USB):"
 
-#~ msgid "Installing Piper TTS and all voices..."
-#~ msgstr "Installing Piper TTS and all voices..."
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:574
+msgid "Asking offline repository path (USB)"
+msgstr "Asking offline repository path (USB)"
 
-#~ msgid "Could not install Piper TTS or all its voices; continuing."
-#~ msgstr "Could not install Piper TTS or all its voices; continuing."
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:587
+msgid "Asking offline repository URL (LAN)"
+msgstr "Asking offline repository URL (LAN)"
 
-#~ msgid "Asking remove Piper"
-#~ msgstr "Asking remove Piper"
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:588
+msgid "Offline repository URL (LAN):"
+msgstr "Offline repository URL (LAN):"
 
-#~ msgid "Remove Piper TTS?"
-#~ msgstr "Remove Piper TTS?"
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:604
+msgid "Installation source selected:"
+msgstr "Installation source selected:"
 
-#~ msgid "Do you want to remove Piper TTS and its voices?"
-#~ msgstr "Do you want to remove Piper TTS and its voices?"
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:611
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:809
+msgid ""
+"The Piper TTS (TextToSpeech) text-to-speech reader is already installed; "
+"keeping the current voices."
+msgstr ""
+"The Piper TTS (TextToSpeech) text-to-speech reader is already installed; "
+"keeping the current voices."
 
-#~ msgid "Removing Piper TTS and voices..."
-#~ msgstr "Removing Piper TTS and voices..."
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:614
+msgid "Yes"
+msgstr "Yes"
 
-#~ msgid "  --piper / --no-piper   install Piper TTS or not"
-#~ msgstr "  --piper / --no-piper   install Piper TTS or not"
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:615
+msgid "No"
+msgstr "No"
 
-#~ msgid "Using repository deb:"
-#~ msgstr "Using repository deb:"
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:616
+msgid ""
+"Asking whether to install the Piper TTS (TextToSpeech) text-to-speech reader"
+msgstr ""
+"Asking whether to install the Piper TTS (TextToSpeech) text-to-speech reader"
 
-#~ msgid "Failed to install repository deb:"
-#~ msgstr "Failed to install repository deb:"
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:617
+msgid "Piper TTS (TextToSpeech)"
+msgstr "Piper TTS (TextToSpeech)"
 
-#~ msgid "  install           preinstall + apt-get install traduia + postinstall"
-#~ msgstr ""
-#~ "  install           preinstall + apt-get install traduia + postinstall"
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:617
+msgid ""
+"Piper TTS (TextToSpeech) text-to-speech reader. Do you want to install it?"
+msgstr ""
+"Piper TTS (TextToSpeech) text-to-speech reader. Do you want to install it?"
 
-#~ msgid "  remove            ask about models + apt-get remove + cleanup"
-#~ msgstr "  remove            ask about models + apt-get remove + cleanup"
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:707
+msgid "Updating apt indexes..."
+msgstr "Updating apt indexes..."
 
-#~ msgid ""
-#~ "  preinstall        Q&A (mode/source/optimization) + markers (zero-center)"
-#~ msgstr ""
-#~ "  preinstall        Q&A (mode/source/optimization) + markers (zero-center)"
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:710
+msgid "Could not update apt indexes."
+msgstr "Could not update apt indexes."
 
-#~ msgid "  postinstall       model download + web entries (zero-center)"
-#~ msgstr "  postinstall       model download + web entries (zero-center)"
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:718
+msgid ""
+"Could not refresh all apt sources; continuing with the offline repository "
+"and the cached system lists."
+msgstr ""
+"Could not refresh all apt sources; continuing with the offline repository "
+"and the cached system lists."
 
-#~ msgid ""
-#~ "Generates a static manifest.json (with size+sha256) for a TraduIA model "
-#~ "repo."
-#~ msgstr ""
-#~ "Generates a static manifest.json (with size+sha256) for a TraduIA model "
-#~ "repo."
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:796
+msgid "Installing traduia package"
+msgstr "Installing traduia package"
 
-#~ msgid ""
-#~ "The output directory is shared: whisper-small/ + one or both model sets + "
-#~ "manifest.json"
-#~ msgstr ""
-#~ "The output directory is shared: whisper-small/ + one or both model sets + "
-#~ "manifest.json"
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:798
+msgid "Failed to install traduia package"
+msgstr "Failed to install traduia package"
 
-#~ msgid "It can be served statically over HTTP or copied to a USB drive."
-#~ msgstr "It can be served statically over HTTP or copied to a USB drive."
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:814
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:833
+msgid ""
+"Installing the Piper TTS (TextToSpeech) text-to-speech reader and all "
+"voices..."
+msgstr ""
+"Installing the Piper TTS (TextToSpeech) text-to-speech reader and all "
+"voices..."
 
-#~ msgid "Mode 'all' assembles both model sets (marian and ct2)."
-#~ msgstr "Mode 'all' assembles both model sets (marian and ct2)."
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:823
+msgid "Could not download the package list from:"
+msgstr "Could not download the package list from:"
 
-#~ msgid "The tool is additive: run it once per set you want in the same output"
-#~ msgstr "The tool is additive: run it once per set you want in the same output"
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:840
+msgid "Could not install voice:"
+msgstr "Could not install voice:"
 
-#~ msgid ""
-#~ "Hardlinks are used when source and destination are on the same filesystem;"
-#~ msgstr ""
-#~ "Hardlinks are used when source and destination are on the same filesystem;"
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:856
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:1288
+msgid "Invalid mode:"
+msgstr "Invalid mode:"
 
-#~ msgid "otherwise files are copied automatically (e.g. to a USB drive)."
-#~ msgstr "otherwise files are copied automatically (e.g. to a USB drive)."
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:860
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:1292
+msgid "Invalid Piper value:"
+msgstr "Invalid Piper value:"
 
-#~ msgid "Options:"
-#~ msgstr "Options:"
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:907
+msgid "Could not prepare the package source."
+msgstr "Could not prepare the package source."
 
-#~ msgid ""
-#~ "Force copying instead of hardlinking (optional; auto-detected by default)"
-#~ msgstr ""
-#~ "Force copying instead of hardlinking (optional; auto-detected by default)"
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:918
+msgid ""
+"Could not install the Piper TTS (TextToSpeech) text-to-speech reader or all "
+"its voices; continuing."
+msgstr ""
+"Could not install the Piper TTS (TextToSpeech) text-to-speech reader or all "
+"its voices; continuing."
 
-#~ msgid ""
-#~ "Or download the models directly from HuggingFace (additive, par a par):"
-#~ msgstr ""
-#~ "Or download the models directly from HuggingFace (additive, par a par):"
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:921
+msgid ""
+"Client mode: piper-tts-server is not installed; the TTS (TextToSpeech) "
+"reader may not work."
+msgstr ""
+"Client mode: piper-tts-server is not installed; the TTS (TextToSpeech) "
+"reader may not work."
 
-#~ msgid "Or export the Python wheels for fully offline installs (additive):"
-#~ msgstr "Or export the Python wheels for fully offline installs (additive):"
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:927
+msgid "install-models-traduia not found; skipping model installation"
+msgstr ""
 
-#~ msgid ""
-#~ "Or build a fully offline repository in one command (all models from "
-#~ "HuggingFace + Python wheels + system debs for jammy and noble):"
-#~ msgstr ""
-#~ "Or build a fully offline repository in one command (all models from "
-#~ "HuggingFace + Python wheels + system debs for jammy and noble):"
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:930
+msgid "Downloading models..."
+msgstr "Downloading models..."
 
-#~ msgid ""
-#~ "If some .deb is missing from the configured repositories, --debs-dir-jammy "
-#~ "or --debs-dir-noble can point to a flat directory with those files."
-#~ msgstr ""
-#~ "If some .deb is missing from the configured repositories, --debs-dir-jammy "
-#~ "or --debs-dir-noble can point to a flat directory with those files."
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:963
+msgid "Setting server desktop"
+msgstr "Setting server desktop"
 
-#~ msgid ""
-#~ "Use one directory per distribution to avoid mixing jammy and noble packages."
-#~ msgstr ""
-#~ "Use one directory per distribution to avoid mixing jammy and noble packages."
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:984
+msgid "Configuring lliurex-firefox-settings entry"
+msgstr "Configuring lliurex-firefox-settings entry"
 
-#~ msgid ""
-#~ "Use --extra-repo-jammy or --extra-repo-noble to add apt repositories with "
-#~ "unpublished packages."
-#~ msgstr ""
-#~ "Use --extra-repo-jammy or --extra-repo-noble to add apt repositories with "
-#~ "unpublished packages."
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:988
+msgid "Configuring Ainur (lliurex-www) entry"
+msgstr "Configuring Ainur (lliurex-www) entry"
 
-#~ msgid "These options are only valid with the debs and full subcommands."
-#~ msgstr "These options are only valid with the debs and full subcommands."
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:991
+msgid "Skipping Ainur entry: lliurex-www not installed"
+msgstr "Skipping Ainur entry: lliurex-www not installed"
 
-#~ msgid "--debs-dir-jammy requires a value: --debs-dir-jammy <dir>"
-#~ msgstr "--debs-dir-jammy requires a value: --debs-dir-jammy <dir>"
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:1039
+msgid "configure requires --mode and --source."
+msgstr "configure requires --mode and --source."
 
-#~ msgid "--debs-dir-noble requires a value: --debs-dir-noble <dir>"
-#~ msgstr "--debs-dir-noble requires a value: --debs-dir-noble <dir>"
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:1050
+msgid "Saved installation source removed."
+msgstr "Saved installation source removed."
 
-#~ msgid "--extra-repo-jammy requires a value: --extra-repo-jammy <url>"
-#~ msgstr "--extra-repo-jammy requires a value: --extra-repo-jammy <url>"
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:1057
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:1071
+msgid "Keep"
+msgstr "Keep"
 
-#~ msgid "--extra-repo-noble requires a value: --extra-repo-noble <url>"
-#~ msgstr "--extra-repo-noble requires a value: --extra-repo-noble <url>"
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:1058
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:1072
+msgid "Delete"
+msgstr "Delete"
 
-#~ msgid ""
-#~ "Or download the system packages (traduia, zero-lliurex-traduia) from an apt "
-#~ "repository over HTTP, for one or both distributions:"
-#~ msgstr ""
-#~ "Or download the system packages (traduia, zero-lliurex-traduia) from an apt "
-#~ "repository over HTTP, for one or both distributions:"
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:1059
+msgid "Asking to remove the Piper TTS (TextToSpeech) text-to-speech reader"
+msgstr "Asking to remove the Piper TTS (TextToSpeech) text-to-speech reader"
 
-#~ msgid "--url-jammy requires a value: --url-jammy <url>"
-#~ msgstr "--url-jammy requires a value: --url-jammy <url>"
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:1060
+msgid "Remove the Piper TTS (TextToSpeech) text-to-speech reader?"
+msgstr "Remove the Piper TTS (TextToSpeech) text-to-speech reader?"
 
-#~ msgid "--url-noble requires a value: --url-noble <url>"
-#~ msgstr "--url-noble requires a value: --url-noble <url>"
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:1060
+msgid ""
+"Do you want to remove the Piper TTS (TextToSpeech) text-to-speech reader and "
+"its voices?"
+msgstr ""
+"Do you want to remove the Piper TTS (TextToSpeech) text-to-speech reader and "
+"its voices?"
 
-#~ msgid "The server will shut down due to inactivity. Do you want to extend?"
-#~ msgstr "The server will shut down due to inactivity. Do you want to extend?"
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:1073
+msgid "Asking remove models"
+msgstr "Asking remove models"
 
-#~ msgid "The server will shut down due to inactivity in {} seconds."
-#~ msgstr "The server will shut down due to inactivity in {} seconds."
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:1074
+msgid "Remove models?"
+msgstr "Remove models?"
 
-#~ msgid ""
-#~ "Local mode requested but traduia_server.py was not found next to the "
-#~ "launcher:"
-#~ msgstr ""
-#~ "Local mode requested but traduia_server.py was not found next to the "
-#~ "launcher:"
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:1074
+msgid "Do you want to delete the downloaded models?"
+msgstr "Do you want to delete the downloaded models?"
 
-#~ msgid ""
-#~ "Or export the system .deb packages (traduia, zero-lliurex-traduia) for fully"
-#~ " offline installs (additive):"
-#~ msgstr ""
-#~ "Or export the system .deb packages (traduia, zero-lliurex-traduia) for fully"
-#~ " offline installs (additive):"
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:1085
+msgid "Removing traduia package"
+msgstr "Removing traduia package"
 
-#~ msgid "Downloading system packages (traduia, zero-lliurex-traduia)..."
-#~ msgstr "Downloading system packages (traduia, zero-lliurex-traduia)..."
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:1090
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:1106
+msgid "Removing lliurex-firefox-settings entry"
+msgstr "Removing lliurex-firefox-settings entry"
 
-#~ msgid "Error downloading system packages (apt-get download):"
-#~ msgstr "Error downloading system packages (apt-get download):"
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:1093
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:1109
+msgid "Removing Ainur (lliurex-www) entry"
+msgstr "Removing Ainur (lliurex-www) entry"
 
-#~ msgid "Error: could not download the package:"
-#~ msgstr "Error: could not download the package:"
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:1096
+msgid "Failed to remove traduia package"
+msgstr "Failed to remove traduia package"
 
-#~ msgid "Offline wheelhouse cannot install pip/setuptools/wheel."
-#~ msgstr "Offline wheelhouse cannot install pip/setuptools/wheel."
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:1119
+msgid ""
+"Removing the Piper TTS (TextToSpeech) text-to-speech reader and voices..."
+msgstr ""
+"Removing the Piper TTS (TextToSpeech) text-to-speech reader and voices..."
 
-#~ msgid ""
-#~ "The Python 3.10 wheelhouse is incomplete: exceptiongroup wheel is missing."
-#~ msgstr ""
-#~ "The Python 3.10 wheelhouse is incomplete: exceptiongroup wheel is missing."
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:1125
+msgid "lliurex-firefox-settings entry:"
+msgstr "lliurex-firefox-settings entry:"
 
-#~ msgid ""
-#~ "Failed to fetch repository wheels; Python dependencies will be downloaded "
-#~ "from the internet."
-#~ msgstr ""
-#~ "Failed to fetch repository wheels; Python dependencies will be downloaded "
-#~ "from the internet."
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:1129
+msgid "Traduia card present:"
+msgstr "Traduia card present:"
 
-#~ msgid "Failed to install Python dependencies from repository wheels."
-#~ msgstr "Failed to install Python dependencies from repository wheels."
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:1133
+msgid "Traduia card not present"
+msgstr "Traduia card not present"
 
-#~ msgid ""
-#~ "Fetch finished with errors: the ct2 set is incomplete. Re-run the same fetch"
-#~ " command to retry the missing pairs."
-#~ msgstr ""
-#~ "Fetch finished with errors: the ct2 set is incomplete. Re-run the same fetch"
-#~ " command to retry the missing pairs."
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:1136
+msgid "cards.js not found:"
+msgstr "cards.js not found:"
 
-#~ msgid "Error: mode must be 'ct2' or 'marian'."
-#~ msgstr "Error: mode must be 'ct2' or 'marian'."
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:1139
+msgid "Ainur (lliurex-www) entry:"
+msgstr "Ainur (lliurex-www) entry:"
 
-#~ msgid "Usage: traduia-config [command]"
-#~ msgstr "Usage: traduia-config [command]"
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:1141
+msgid "Entry present:"
+msgstr "Entry present:"
+
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:1144
+msgid "Entry not present:"
+msgstr "Entry not present:"
+
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:1151
+msgid "validate requires a directory or URL"
+msgstr "validate requires a directory or URL"
+
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:1159
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:1165
+msgid "Valid models repository:"
+msgstr "Valid models repository:"
+
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:1170
+msgid "The models repository is not valid:"
+msgstr "The models repository is not valid:"
+
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:1179
+msgid "TraduIA package detected"
+msgstr "TraduIA package detected"
+
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:1181
+msgid "TraduIA package not detected"
+msgstr "TraduIA package not detected"
+
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:1184
+msgid "Install"
+msgstr "Install"
+
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:1185
+msgid "Remove"
+msgstr "Remove"
+
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:1186
+msgid "Asking operation"
+msgstr "Asking operation"
+
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:1188
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:1192
+msgid "TraduIA configuration"
+msgstr "TraduIA configuration"
+
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:1188
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:1192
+msgid "What do you want to do?"
+msgstr "What do you want to do?"
+
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:1196
+msgid "Operation selected:"
+msgstr "Operation selected:"
+
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:1203
+msgid "Unknown operation:"
+msgstr "Unknown operation:"
+
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:1209
+msgid "Usage: traduia-config [command] [--disable-meta-checks]"
+msgstr "Usage: traduia-config [command] [--disable-meta-checks]"
+
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:1211
+msgid "  (no parameters)  interactive: detects the traduia package and offers"
+msgstr "  (no parameters)  interactive: detects the traduia package and offers"
+
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:1212
+msgid "                    Install or Remove (only Install if not installed)"
+msgstr "                    Install or Remove (only Install if not installed)"
+
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:1213
+msgid "  install           preinstall + install traduia + postinstall"
+msgstr "  install           preinstall + install traduia + postinstall"
+
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:1214
+msgid "  install-package   install traduia using the prepared source"
+msgstr "  install-package   install traduia using the prepared source"
+
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:1215
+msgid ""
+"  configure         configure mode/source/Piper after packages are installed"
+msgstr ""
+"  configure         configure mode/source/Piper after packages are installed"
+
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:1216
+msgid "  remove            ask about models/Piper + apt-get remove + cleanup"
+msgstr "  remove            ask about models/Piper + apt-get remove + cleanup"
+
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:1217
+msgid "  preinstall        Q&A (mode/source/Piper/optimization) + markers"
+msgstr "  preinstall        Q&A (mode/source/Piper/optimization) + markers"
+
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:1218
+msgid "  postinstall       Piper/models + web entries (zero-center)"
+msgstr "  postinstall       Piper/models + web entries (zero-center)"
+
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:1219
+msgid "  reset-source      remove the saved installation source"
+msgstr "  reset-source      remove the saved installation source"
+
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:1220
+msgid "  status            web entries status"
+msgstr "  status            web entries status"
+
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:1221
+msgid "  validate <dir|url>  quick models repository validation"
+msgstr "  validate <dir|url>  quick models repository validation"
+
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:1222
+msgid "  --mode <Client|Server>  installation mode"
+msgstr "  --mode <Client|Server>  installation mode"
+
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:1223
+msgid "  --source <internet|path|url>  packages and models source"
+msgstr "  --source <internet|path|url>  packages and models source"
+
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:1224
+msgid ""
+"  --piper / --no-piper   install the Piper TTS (TextToSpeech) text-to-speech "
+"reader or not"
+msgstr ""
+"  --piper / --no-piper   install the Piper TTS (TextToSpeech) text-to-speech "
+"reader or not"
+
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:1225
+msgid "  --disable-meta-checks  skip the LliureX metas check (web entries)"
+msgstr "  --disable-meta-checks  skip the LliureX metas check (web entries)"
+
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:1226
+msgid "  help              this help"
+msgstr "  help              this help"
+
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:1296
+msgid "LliureX metas check disabled (--disable-meta-checks)"
+msgstr "LliureX metas check disabled (--disable-meta-checks)"

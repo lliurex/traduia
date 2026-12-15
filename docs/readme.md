@@ -2,6 +2,24 @@
 
 ## 1. Crear el repositorio en el USB
 
+### Opción A — copiar el repositorio GVA (recomendada)
+
+El repositorio GVA publica la última release para jammy y noble, junto con
+los modelos, las dependencias Python, los paquetes del sistema y el
+verificador. Se puede copiar directamente a un USB o directorio local:
+
+    curl -fsSL http://lliurex.net/recursos/ai/traduia/copy-traduia-mirror.sh | bash
+
+El script pide el origen (por defecto, el GVA) y el directorio de destino
+(por defecto, `./traduia-mirror`). También se puede ejecutar con opciones:
+
+    bash copy-traduia-mirror.sh --output-dir /media/usuario/USB/traduia
+
+Omite los ficheros que ya existen con el mismo tamaño y sha256 y reintenta
+cada descarga hasta tres veces.
+
+### Opción B — generar el repositorio completo
+
 En un equipo con el paquete `traduia` instalado y acceso a Internet:
 
     traduia-make-repo --full --output-dir /media/usuario/USB/traduia
@@ -30,10 +48,15 @@ ejecutar `traduia-config`:
 
     sudo traduia-config
 
-En cliente/servidor el modo y el origen USB ya quedan preconfigurados; en
-“Todo con todas las voces”, `traduia-config` pregunta modo y origen. Los
+Si se acepta, en cliente/servidor se pasa automáticamente el modo y el
+origen USB a `traduia-config configure`; si se declina, no se guarda nada y
+la configuración queda pendiente. En “Todo con todas las voces”,
+`traduia-config` pregunta modo y origen. Si se ejecuta la configuración, los
 modelos quedan instalados y el sistema configurado, sin necesidad de
 Internet.
+
+`traduia-config` usa **GVA** como origen por defecto. Para instalar desde el
+USB, elegir **USB (Advanced)** en el diálogo de origen.
 
 > En el diálogo de origen USB de `traduia-config` puedes seleccionar
 > `manifest.json` o la carpeta del repositorio; también se acepta cualquier

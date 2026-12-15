@@ -115,10 +115,12 @@ TraduIA **no permite elegir voces**: si instala Piper, instala todas. Para elegi
 
 ## 6. Instalación offline
 
-El repositorio generado por `traduia-make-repo --full` incluye las listas
+El repositorio generado por `traduia-make-repo --full` (o copiado de GVA
+con `copy-traduia-mirror.sh`) incluye las listas
 `debs-jammy.txt`/`debs-noble.txt` (TraduIA, instaladores zero-center, Piper,
 voces, ONNX y dependencias estáticas), el índice apt local
-(`Packages`/`Packages.gz`) y el instalador `install-offline.sh`.
+(`Packages`/`Packages.gz`), el instalador `install-offline.sh` y el script
+`copy-traduia-mirror.sh`.
 
 ```bash
 sudo ./install-offline.sh --client --with-piper
@@ -129,12 +131,15 @@ sudo ./install-offline.sh --all
 - Menú interactivo: TraduIA cliente / TraduIA servidor / Todo con todas las
   voces. En cliente/servidor se pregunta si instalar Piper; si se acepta, se
   instalan todas las voces.
-- El instalador usa un entorno apt temporal en `/tmp` con los repositorios
-  del sistema y el repo local al final.
+- El instalador usa un entorno apt temporal en `/tmp`: copia las fuentes y
+  preferencias del sistema, añade el repositorio local y aplica pins a 500 a
+  los paquetes distribuidos. Apt elige la versión mayor entre todas las
+  fuentes.
 - No modifica `/etc/apt`, `/var/lib/apt/lists` ni `/var/cache/apt`.
-- Al terminar avisa y ofrece ejecutar `traduia-config`. En cliente/servidor
-  el modo y el origen USB quedan preconfigurados; en “Todo con todas las
-  voces”, `traduia-config` pregunta modo y origen.
+- Al terminar avisa y ofrece ejecutar `traduia-config`. Si se acepta, en
+  cliente/servidor se pasan el modo y el origen USB a
+  `traduia-config configure`; si se declina, no se guarda nada. En “Todo con
+  todas las voces”, `traduia-config` pregunta modo y origen.
 - `--with-piper` / `--without-piper` y `--run-config` / `--no-run-config`
   permiten el modo no interactivo con `--yes`. `--configure` es alias de
   `--run-config`.
@@ -143,9 +148,7 @@ sudo ./install-offline.sh --all
   usa estado (`Service=False`).
 - Si un paquete Piper no está disponible en el repo, el instalador avisa y
   continúa con el resto; TraduIA no falla por Piper.
-- `--debs-dir-jammy <dir>` y `--debs-dir-noble <dir>` permiten aportar
-  `.deb` locales que falten para cada distro. Se elige la versión máxima
-  disponible entre esas fuentes y lliurex.net/Ubuntu.
-- `--extra-repo-jammy <url>` y `--extra-repo-noble <url>` añaden
-  repositorios apt extra para paquetes aún no publicados. lliurex.net y
-  Ubuntu siguen presentes y gana la versión máxima.
+- Las opciones `--debs-dir-jammy` / `--debs-dir-noble` y
+  `--extra-repo-jammy` / `--extra-repo-noble` pertenecen a
+  `traduia-make-repo`, no a `install-offline.sh`; se documentan en la guía
+  completa, sección 4.5.
