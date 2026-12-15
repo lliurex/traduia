@@ -5,9 +5,9 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: \n"
+"Project-Id-Version: traduia\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-24 14:19+0100\n"
+"POT-Creation-Date: 2026-12-15 13:31+0100\n"
 "PO-Revision-Date: 2026-05-19 12:35+0200\n"
 "Last-Translator: Gemini CLI\n"
 "Language-Team: Valencian\n"
@@ -47,8 +47,7 @@ msgstr "[WARN] S'usaran els models Marian."
 #: traduia_server.py:257
 msgid "[INFO] Translation mode: Marian (fallback from stale .use_ct2 marker)"
 msgstr ""
-"[INFO] Mode de traducció: Marian (fallback des del marcador .use_ct2 "
-"obsolet)"
+"[INFO] Mode de traducció: Marian (fallback des del marcador .use_ct2 obsolet)"
 
 #: traduia_server.py:259 traduia_server.py:271 traduia_server.py:283
 msgid "[ERROR] No complete model set found. Run install-models-traduia."
@@ -81,30 +80,28 @@ msgstr "[WARN] S'usaran els models CT2."
 #: traduia_server.py:269
 msgid "[INFO] Translation mode: CT2 (fallback from stale .use_marian marker)"
 msgstr ""
-"[INFO] Mode de traducció: CT2 (fallback des del marcador .use_marian "
-"obsolet)"
+"[INFO] Mode de traducció: CT2 (fallback des del marcador .use_marian obsolet)"
 
 #: traduia_server.py:273
 msgid "[INFO] Translation mode: Marian (override via .use_marian marker)"
 msgstr ""
-"[INFO] Mode de traducció: Marian (override mitjançant el marcador "
-".use_marian)"
+"[INFO] Mode de traducció: Marian (override mitjançant el marcador ."
+"use_marian)"
 
 #: traduia_server.py:280
 msgid ""
-"[WARN] Both markers present but Marian models are not complete; falling back"
-" to CT2."
+"[WARN] Both markers present but Marian models are not complete; falling back "
+"to CT2."
 msgstr ""
-"[WARN] Tots dos marcadors presents però els models Marian no estan complets;"
-" s'usarà CT2."
+"[WARN] Tots dos marcadors presents però els models Marian no estan complets; "
+"s'usarà CT2."
 
 #: traduia_server.py:281
 msgid "[INFO] Translation mode: CT2 (fallback, Marian unavailable)"
 msgstr "[INFO] Mode de traducció: CT2 (fallback, Marian no disponible)"
 
 #: traduia_server.py:285
-msgid ""
-"[INFO] Translation mode: Marian (both markers present, Marian priority)"
+msgid "[INFO] Translation mode: Marian (both markers present, Marian priority)"
 msgstr ""
 "[INFO] Mode de traducció: Marian (tots dos marcadors presents, prioritat "
 "Marian)"
@@ -215,8 +212,8 @@ msgid ""
 "Reading is disabled on this device because the server captures the system "
 "audio and would transcribe its own output."
 msgstr ""
-"La lectura està desactivada en este equip perquè el servidor captura l'àudio"
-" del sistema i transcriuria la seua pròpia eixida."
+"La lectura està desactivada en este equip perquè el servidor captura l'àudio "
+"del sistema i transcriuria la seua pròpia eixida."
 
 #: traduia_server.py:991
 msgid ""
@@ -232,8 +229,8 @@ msgstr "No hi ha veus de síntesi disponibles en este equip."
 
 #: traduia_server.py:993
 msgid ""
-"No voice is available for the selected language ({}). Install voices in your"
-" system or choose another language."
+"No voice is available for the selected language ({}). Install voices in your "
+"system or choose another language."
 msgstr ""
 "No hi ha cap veu per a l'idioma seleccionat ({}). Instal·la veus en el "
 "sistema o tria un altre idioma."
@@ -476,7 +473,7 @@ msgid "OK"
 msgstr "OK"
 
 #: traduia:13 install-models-traduia:8 traduia-make-repo:12
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:41
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:46
 msgid "--"
 msgstr ""
 
@@ -485,10 +482,8 @@ msgid "Usage: traduia [options]"
 msgstr "Ús: traduia [opcions]"
 
 #: traduia:32
-msgid ""
-"  --console               ask the questions on the console (no kdialog)"
-msgstr ""
-"  --console               fa les preguntes per consola (sense kdialog)"
+msgid "  --console               ask the questions on the console (no kdialog)"
+msgstr "  --console               fa les preguntes per consola (sense kdialog)"
 
 #: traduia:33
 msgid ""
@@ -643,8 +638,8 @@ msgstr "  (sense paràmetres)  aquesta ajuda"
 #: install-models-traduia:15
 msgid "  install           install the standard (Marian) model set from the"
 msgstr ""
-"  install           instal·la el conjunt de models estàndard (Marian) des de"
-" la"
+"  install           instal·la el conjunt de models estàndard (Marian) des de "
+"la"
 
 #: install-models-traduia:16
 msgid "                    configured source (default: internet)"
@@ -662,8 +657,7 @@ msgstr "                    (experimental); combinable amb \"install\""
 #: install-models-traduia:19
 msgid "  all               install both model sets (Marian and optimized/CT2)"
 msgstr ""
-"  all               instal·la els dos sets de models (Marian i "
-"optimized/CT2)"
+"  all               instal·la els dos sets de models (Marian i optimized/CT2)"
 
 #: install-models-traduia:20
 msgid "                    in the same run; Marian takes priority; combinable"
@@ -688,8 +682,7 @@ msgid "  --from <url|path> auto-detect: URL or local path"
 msgstr "  --from <url|ruta> autodetecció: URL o ruta local"
 
 #: install-models-traduia:25
-msgid ""
-"  --detect          print model set state (complete:* / partial / none)"
+msgid "  --detect          print model set state (complete:* / partial / none)"
 msgstr ""
 "  --detect          imprimeix l'estat del conjunt (complete:* / partial / "
 "none)"
@@ -762,8 +755,8 @@ msgstr "Les dependències Python offline estan completes per a Python"
 
 #: install-models-traduia:1004
 msgid ""
-"Both model sets installed. To use the optimized mode, rename the .use_marian"
-" marker to .use_ct2 manually in:"
+"Both model sets installed. To use the optimized mode, rename the .use_marian "
+"marker to .use_ct2 manually in:"
 msgstr ""
 "Tots dos sets de models instal·lats. Per a usar el mode optimitzat, "
 "reanomena a mà el marcador .use_marian per .use_ct2 en:"
@@ -896,214 +889,213 @@ msgstr "Enllestit."
 msgid "Offline execution (the launcher already exports it):"
 msgstr "Execució fora de línia (el llançador ja ho exporta):"
 
-#: traduia-make-repo:159
+#: traduia-make-repo:162
 msgid "Usage:"
 msgstr "Ús:"
 
-#: traduia-make-repo:164
+#: traduia-make-repo:167
 msgid "Actions (exactly one):"
 msgstr "Accions (exactament una):"
 
-#: traduia-make-repo:165
+#: traduia-make-repo:168
 msgid "Export models from a local directory"
 msgstr "Exportar models des d'un directori local"
 
-#: traduia-make-repo:166
+#: traduia-make-repo:169
 msgid "Download models from HuggingFace"
 msgstr "Descarregar models de HuggingFace"
 
-#: traduia-make-repo:167
+#: traduia-make-repo:170
 msgid "Export the Python wheels"
 msgstr "Exportar els wheels de Python"
 
-#: traduia-make-repo:168
+#: traduia-make-repo:171
 msgid "Download the system packages"
 msgstr "Descarregar els paquets del sistema"
 
-#: traduia-make-repo:169
+#: traduia-make-repo:172
 msgid "Build the complete offline repository"
 msgstr "Construir el repositori offline complet"
 
-#: traduia-make-repo:171
+#: traduia-make-repo:174
 msgid "Common options:"
 msgstr "Opcions comunes:"
 
-#: traduia-make-repo:172
+#: traduia-make-repo:175
 msgid "Output directory (required)"
 msgstr "Directori d'eixida (obligatori)"
 
-#: traduia-make-repo:173
+#: traduia-make-repo:176
 msgid "Show this help and exit"
 msgstr "Mostra aquesta ajuda i ix"
 
-#: traduia-make-repo:174
+#: traduia-make-repo:177
 msgid "Show version and script path and exit"
 msgstr "Mostra la versió i la ruta de l'script i ix"
 
-#: traduia-make-repo:176
+#: traduia-make-repo:179
 msgid "Model options (--export, --fetch):"
 msgstr "Opcions de models (--export, --fetch):"
 
-#: traduia-make-repo:177
+#: traduia-make-repo:180
 msgid "Model set (required)"
 msgstr "Conjunt de models (obligatori)"
 
-#: traduia-make-repo:178
+#: traduia-make-repo:181
 msgid "Local models directory (required by --export)"
 msgstr "Directori local de models (obligatori amb --export)"
 
-#: traduia-make-repo:179
+#: traduia-make-repo:182
 msgid "Force copying instead of hardlinking (--export only)"
 msgstr "Forçar còpia en lloc d'hardlink (només --export)"
 
-#: traduia-make-repo:181
+#: traduia-make-repo:184
 msgid "Debs options (--debs, --full):"
 msgstr "Opcions de paquets (--debs, --full):"
 
-#: traduia-make-repo:182
+#: traduia-make-repo:185
 msgid "Distribution (--debs only; default: all)"
 msgstr "Distribució (només --debs; per defecte: all)"
 
-#: traduia-make-repo:183
+#: traduia-make-repo:186
 msgid "Flat directory with local .deb files for jammy"
 msgstr "Directori pla amb fitxers .deb locals per a jammy"
 
-#: traduia-make-repo:184
+#: traduia-make-repo:187
 msgid "Flat directory with local .deb files for noble"
 msgstr "Directori pla amb fitxers .deb locals per a noble"
 
-#: traduia-make-repo:185
+#: traduia-make-repo:188
 msgid "Extra apt repository for jammy (repeatable)"
 msgstr "Repositori apt extra per a jammy (repetible)"
 
-#: traduia-make-repo:186
+#: traduia-make-repo:189
 msgid "Extra apt repository for noble (repeatable)"
 msgstr "Repositori apt extra per a noble (repetible)"
 
-#: traduia-make-repo:188
+#: traduia-make-repo:191
 msgid "Notes:"
 msgstr "Notes:"
 
-#: traduia-make-repo:189
+#: traduia-make-repo:192
 msgid ""
 "Model export is additive: run it once per set in the same output directory."
 msgstr ""
 "L'exportació de models és additiva: executa-la una vegada per conjunt en el "
 "mateix directori d'eixida."
 
-#: traduia-make-repo:190
+#: traduia-make-repo:193
 msgid "whisper-small is copied only on the first run."
 msgstr "whisper-small només es copia en la primera execució."
 
-#: traduia-make-repo:191
+#: traduia-make-repo:194
 msgid ""
 "Hardlinks are used when source and destination share a filesystem; --copy "
 "forces copying."
 msgstr ""
-"S'usen hardlinks quan origen i destinació comparteixen sistema de fitxers; "
-"--copy força la còpia."
+"S'usen hardlinks quan origen i destinació comparteixen sistema de fitxers; --"
+"copy força la còpia."
 
-#: traduia-make-repo:192
+#: traduia-make-repo:195
 msgid "--fetch requires python3 with huggingface_hub."
 msgstr "--fetch requereix python3 amb huggingface_hub."
 
-#: traduia-make-repo:193
+#: traduia-make-repo:196
 msgid "--wheels requires python3 with pip and network access."
 msgstr "--wheels requereix python3 amb pip i accés a la xarxa."
 
-#: traduia-make-repo:194
+#: traduia-make-repo:197
 msgid "--debs and --full require dpkg-dev (dpkg-scanpackages)."
 msgstr "--debs i --full requereixen dpkg-dev (dpkg-scanpackages)."
 
-#: traduia-make-repo:195
+#: traduia-make-repo:198
 msgid "--full continues when a step fails and exits 1 at the end."
 msgstr "--full continua quan falla un pas i ix amb 1 al final."
 
-#: traduia-make-repo:196
+#: traduia-make-repo:199
 msgid "Positional arguments are not supported; use named options."
 msgstr "No s'admeten arguments posicionals; usa opcions amb nom."
 
-#: traduia-make-repo:197
+#: traduia-make-repo:200
 msgid ""
 "Extra repositories use a base URL with dists/<suite>/<component>/binary-"
 "amd64/Packages.gz."
 msgstr ""
-"Els repositoris extra usen una URL base amb "
-"dists/<suite>/<component>/binary-amd64/Packages.gz."
+"Els repositoris extra usen una URL base amb dists/<suite>/<component>/binary-"
+"amd64/Packages.gz."
 
-#: traduia-make-repo:198
+#: traduia-make-repo:201
 msgid ""
-"The tool probes <distro>, <distro>-updates and <distro>-security, and "
-"main/universe."
+"The tool probes <distro>, <distro>-updates and <distro>-security, and main/"
+"universe."
 msgstr ""
-"L'eina prova <distro>, <distro>-updates i <distro>-security, i "
-"main/universe."
+"L'eina prova <distro>, <distro>-updates i <distro>-security, i main/universe."
 
-#: traduia-make-repo:199
+#: traduia-make-repo:202
 msgid "lliurex.net and Ubuntu are always used; the highest version wins."
 msgstr "lliurex.net i Ubuntu sempre hi són; guanya la versió màxima."
 
-#: traduia-make-repo:200
+#: traduia-make-repo:203
 msgid "Accepts http(s)://, file:// and local paths."
 msgstr "Accepta http(s)://, file:// i rutes locals."
 
-#: traduia-make-repo:202
+#: traduia-make-repo:205
 msgid "Output directory:"
 msgstr "Directori d'eixida:"
 
-#: traduia-make-repo:203
+#: traduia-make-repo:206
 msgid "Must be an ABSOLUTE path. These exact paths are rejected:"
 msgstr "Ha de ser una ruta ABSOLUTA. Es rebutgen exactament estes rutes:"
 
-#: traduia-make-repo:206
+#: traduia-make-repo:209
 msgid "Any path inside these trees is also rejected:"
 msgstr "També es rebutja qualsevol ruta dins d'estos arbres:"
 
-#: traduia-make-repo:208
+#: traduia-make-repo:211
 msgid ""
-"Data paths such as /srv/export/traduia, /media/<user>/<usb>, /opt/<app> or "
-"/tmp/<dir> are fine."
+"Data paths such as /srv/export/traduia, /media/<user>/<usb>, /opt/<app> or /"
+"tmp/<dir> are fine."
 msgstr ""
-"Les rutes de dades com /srv/export/traduia, /media/<usuari>/<usb>, "
-"/opt/<app> o /tmp/<dir> són vàlides."
+"Les rutes de dades com /srv/export/traduia, /media/<usuari>/<usb>, /opt/"
+"<app> o /tmp/<dir> són vàlides."
 
-#: traduia-make-repo:210
+#: traduia-make-repo:213
 msgid ""
 "The repository includes debs/<distro>/Packages and Packages.gz, install-"
 "offline.sh and the package lists."
 msgstr ""
-"El repositori inclou debs/<distro>/Packages i Packages.gz, install-"
-"offline.sh i les llistes de paquets."
+"El repositori inclou debs/<distro>/Packages i Packages.gz, install-offline."
+"sh i les llistes de paquets."
 
-#: traduia-make-repo:229
+#: traduia-make-repo:233
 msgid "Skipping cleanup outside the output directory:"
 msgstr "S'omet la neteja fora del directori d'eixida:"
 
-#: traduia-make-repo:244
+#: traduia-make-repo:251
 msgid "Hashing files (sha256)..."
 msgstr "Calculant hash dels fitxers (sha256)..."
 
-#: traduia-make-repo:351
+#: traduia-make-repo:359
 msgid "Refusing to overwrite a symlink:"
 msgstr "Es rebutja sobreescriure un enllaç simbòlic:"
 
-#: traduia-make-repo:355 traduia-make-repo:693 traduia-make-repo:1139
+#: traduia-make-repo:363 traduia-make-repo:702 traduia-make-repo:1163
 msgid "Refusing to write outside output directory:"
 msgstr "Es rebutja escriure fora del directori d'eixida:"
 
-#: traduia-make-repo:714
+#: traduia-make-repo:723
 msgid "Downloading wheels for:"
 msgstr "Descarregant wheels per a:"
 
-#: traduia-make-repo:730 traduia-make-repo:752
+#: traduia-make-repo:739 traduia-make-repo:761
 msgid "Error downloading wheels for target:"
 msgstr "Error descarregant wheels per a l'objectiu:"
 
-#: traduia-make-repo:731 traduia-make-repo:753
+#: traduia-make-repo:740 traduia-make-repo:762
 msgid "pip output:"
 msgstr "Sortida de pip:"
 
-#: traduia-make-repo:761
+#: traduia-make-repo:770
 msgid ""
 "The Python 3.10 wheels repository is incomplete: exceptiongroup wheel is "
 "missing."
@@ -1111,146 +1103,144 @@ msgstr ""
 "El repositori de wheels per a Python 3.10 està incomplet: falta el wheel "
 "d'exceptiongroup."
 
-#: traduia-make-repo:788
+#: traduia-make-repo:797
 msgid "Wheels ready in:"
 msgstr "Wheels llests a:"
 
-#: traduia-make-repo:796 traduia-make-repo:857 traduia-make-repo:937
-#: traduia-make-repo:949 traduia-make-repo:960 traduia-make-repo:972
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:1140
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:1152
+#: traduia-make-repo:805 traduia-make-repo:866 traduia-make-repo:946
+#: traduia-make-repo:958 traduia-make-repo:969 traduia-make-repo:981
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:1250
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:1262
 msgid "Option requires a value:"
 msgstr "L'opció requereix un valor:"
 
-#: traduia-make-repo:800 traduia-make-repo:860 traduia-make-repo:940
-#: traduia-make-repo:952 traduia-make-repo:963 traduia-make-repo:975
+#: traduia-make-repo:809 traduia-make-repo:869 traduia-make-repo:949
+#: traduia-make-repo:961 traduia-make-repo:972 traduia-make-repo:984
 msgid "Value cannot start with '-':"
 msgstr "El valor no pot començar per '-':"
 
-#: traduia-make-repo:849
+#: traduia-make-repo:858
 msgid "Only one action can be specified."
 msgstr "Només es pot indicar una acció."
 
-#: traduia-make-repo:982
+#: traduia-make-repo:991
 msgid "--debs-dir has been replaced by --debs-dir-jammy and --debs-dir-noble."
 msgstr ""
 "--debs-dir ha estat substituït per --debs-dir-jammy i --debs-dir-noble."
 
-#: traduia-make-repo:985
+#: traduia-make-repo:994
 msgid "Unknown option:"
 msgstr "Opció desconeguda:"
 
-#: traduia-make-repo:988
+#: traduia-make-repo:997
 msgid "Unexpected argument:"
 msgstr "Argument inesperat:"
 
-#: traduia-make-repo:989
-msgid ""
-"Positional arguments are not supported; use named options (see --help)."
+#: traduia-make-repo:998
+msgid "Positional arguments are not supported; use named options (see --help)."
 msgstr ""
 "No s'admeten arguments posicionals; usa opcions amb nom (veure --help)."
 
-#: traduia-make-repo:995 traduia-make-repo:1770
-msgid ""
-"No action specified. Use --export, --fetch, --wheels, --debs or --full."
+#: traduia-make-repo:1004 traduia-make-repo:1808
+msgid "No action specified. Use --export, --fetch, --wheels, --debs or --full."
 msgstr ""
 "No s'ha indicat cap acció. Usa --export, --fetch, --wheels, --debs o --full."
 
-#: traduia-make-repo:998
+#: traduia-make-repo:1007
 msgid "--output-dir is required."
 msgstr "--output-dir és obligatori."
 
-#: traduia-make-repo:1003 traduia-make-repo:1009
+#: traduia-make-repo:1012 traduia-make-repo:1018
 msgid "--mode is required for --export and --fetch."
 msgstr "--mode és obligatori amb --export i --fetch."
 
-#: traduia-make-repo:1004
+#: traduia-make-repo:1013
 msgid "--models-dir is required for --export."
 msgstr "--models-dir és obligatori amb --export."
 
-#: traduia-make-repo:1005 traduia-make-repo:1006 traduia-make-repo:1012
-#: traduia-make-repo:1013 traduia-make-repo:1019 traduia-make-repo:1020
+#: traduia-make-repo:1014 traduia-make-repo:1015 traduia-make-repo:1021
+#: traduia-make-repo:1022 traduia-make-repo:1028 traduia-make-repo:1029
 msgid "Debs options are only valid with --debs and --full."
 msgstr "Les opcions de paquets només són vàlides amb --debs i --full."
 
-#: traduia-make-repo:1010 traduia-make-repo:1017 traduia-make-repo:1024
-#: traduia-make-repo:1029
+#: traduia-make-repo:1019 traduia-make-repo:1026 traduia-make-repo:1033
+#: traduia-make-repo:1038
 msgid "--models-dir is only valid with --export."
 msgstr "--models-dir només és vàlid amb --export."
 
-#: traduia-make-repo:1011 traduia-make-repo:1018 traduia-make-repo:1025
-#: traduia-make-repo:1030
+#: traduia-make-repo:1020 traduia-make-repo:1027 traduia-make-repo:1034
+#: traduia-make-repo:1039
 msgid "--copy is only valid with --export."
 msgstr "--copy només és vàlid amb --export."
 
-#: traduia-make-repo:1016 traduia-make-repo:1023 traduia-make-repo:1028
+#: traduia-make-repo:1025 traduia-make-repo:1032 traduia-make-repo:1037
 msgid "--mode is only valid with --export and --fetch."
 msgstr "--mode només és vàlid amb --export i --fetch."
 
-#: traduia-make-repo:1031
+#: traduia-make-repo:1040
 msgid "--distro is only valid with --debs."
 msgstr "--distro només és vàlid amb --debs."
 
-#: traduia-make-repo:1037
+#: traduia-make-repo:1046
 msgid "Error: mode must be 'ct2', 'marian' or 'all'."
 msgstr "Error: el mode ha de ser 'ct2', 'marian' o 'all'."
 
-#: traduia-make-repo:1041
+#: traduia-make-repo:1050
 msgid "Error: distribution must be 'jammy', 'noble' or 'all'."
 msgstr "Error: la distribució ha de ser 'jammy', 'noble' o 'all'."
 
-#: traduia-make-repo:1066
+#: traduia-make-repo:1075
 msgid "dpkg-scanpackages not found (install dpkg-dev)."
 msgstr "dpkg-scanpackages no trobat (instal·la dpkg-dev)."
 
-#: traduia-make-repo:1070
+#: traduia-make-repo:1079
 msgid "Could not generate the apt index in:"
 msgstr "No s'ha pogut generar l'índex apt a:"
 
-#: traduia-make-repo:1074
+#: traduia-make-repo:1083
 msgid "Apt index generated:"
 msgstr "Índex apt generat:"
 
-#: traduia-make-repo:1092
+#: traduia-make-repo:1116
 msgid "Offline repository helper not found:"
 msgstr "No s'ha trobat l'instal·lador offline del repositori:"
 
-#: traduia-make-repo:1124
+#: traduia-make-repo:1148
 msgid "Unsupported repository URL:"
 msgstr "URL de repositori no suportada:"
 
-#: traduia-make-repo:1135
+#: traduia-make-repo:1159
 msgid "Empty package list for:"
 msgstr "Llista de paquets buida per a:"
 
-#: traduia-make-repo:1143
+#: traduia-make-repo:1167
 msgid "Downloading system packages for:"
 msgstr "Descarregant els paquets del sistema per a:"
 
-#: traduia-make-repo:1418
+#: traduia-make-repo:1442
 msgid "Packages ready in:"
 msgstr "Paquets llests a:"
 
-#: traduia-make-repo:1433
+#: traduia-make-repo:1457
 msgid "Downloading models from HuggingFace..."
 msgstr "Descarregant models des de HuggingFace..."
 
-#: traduia-make-repo:1508
+#: traduia-make-repo:1539
 msgid "Fetch finished."
 msgstr "Descàrrega finalitzada."
 
-#: traduia-make-repo:1522 traduia-make-repo:1546 traduia-make-repo:1566
-#: traduia-make-repo:1592 traduia-make-repo:1762
+#: traduia-make-repo:1554 traduia-make-repo:1579 traduia-make-repo:1600
+#: traduia-make-repo:1627 traduia-make-repo:1800
 msgid "Repository ready:"
 msgstr "Repositori a punt:"
 
-#: traduia-make-repo:1543
+#: traduia-make-repo:1576
 msgid "Could not download the system packages (see the errors above)."
 msgstr ""
 "No s'han pogut descarregar els paquets del sistema (vegeu els errors "
 "anteriors)."
 
-#: traduia-make-repo:1553 traduia-make-repo:1578
+#: traduia-make-repo:1586 traduia-make-repo:1612
 msgid ""
 "This command requires the 'huggingface_hub' Python package (pip install "
 "huggingface_hub)."
@@ -1258,19 +1248,19 @@ msgstr ""
 "Aquesta ordre requereix el paquet Python 'huggingface_hub' (pip install "
 "huggingface_hub)."
 
-#: traduia-make-repo:1563
+#: traduia-make-repo:1597
 msgid ""
 "Fetch finished with errors: some models may be missing. Re-run the same "
 "fetch command to retry."
 msgstr ""
-"La descàrrega ha acabat amb errors: pot ser que falten alguns models. Torneu"
-" a executar la mateixa ordre fetch per a reintentar-los."
+"La descàrrega ha acabat amb errors: pot ser que falten alguns models. Torneu "
+"a executar la mateixa ordre fetch per a reintentar-los."
 
-#: traduia-make-repo:1573
+#: traduia-make-repo:1607
 msgid "Building a fully offline repository:"
 msgstr "Generant un repositori totalment offline:"
 
-#: traduia-make-repo:1589
+#: traduia-make-repo:1624
 msgid ""
 "Offline repository built with errors; re-run the same command to retry what "
 "is missing."
@@ -1278,53 +1268,53 @@ msgstr ""
 "Repositori offline generat amb errors; torneu a executar el mateix "
 "comandament per a reintentar el que falta."
 
-#: traduia-make-repo:1601
+#: traduia-make-repo:1636
 msgid "Error: models directory does not exist:"
 msgstr "Error: el directori de models no existix:"
 
-#: traduia-make-repo:1671
+#: traduia-make-repo:1706
 msgid "Error: the following required files are missing or empty:"
 msgstr "Error: falten els fitxers requerits següents o estan buits:"
 
-#: traduia-make-repo:1675
+#: traduia-make-repo:1710
 msgid "Refusing to generate an incomplete repository."
 msgstr "Es rebutja generar un repositori incomplet."
 
-#: traduia-make-repo:1680
+#: traduia-make-repo:1715
 msgid "Assembling repository in:"
 msgstr "Muntant el repositori a:"
 
-#: traduia-make-repo:1688
+#: traduia-make-repo:1723
 msgid "Copying files (forced by --copy)..."
 msgstr "Copiant fitxers (forçat amb --copy)..."
 
-#: traduia-make-repo:1691
+#: traduia-make-repo:1726
 msgid "Source and destination are on the same filesystem: using hardlinks."
 msgstr ""
 "Origen i destinació estan en el mateix sistema de fitxers: s'usen hardlinks."
 
-#: traduia-make-repo:1694
+#: traduia-make-repo:1729
 msgid "Source and destination are on different filesystems: copying files."
 msgstr ""
 "Origen i destinació estan en sistemes de fitxers diferents: es copien els "
 "fitxers."
 
-#: traduia-make-repo:1708
+#: traduia-make-repo:1743
 msgid "whisper-small already present, skipping copy."
 msgstr "whisper-small ja present, s'omet la còpia."
 
-#: traduia-make-repo:1748
+#: traduia-make-repo:1785
 msgid ""
 "The {} set in the output directory seems incomplete (missing some pairs)."
 msgstr ""
 "El conjunt {} del directori d'eixida sembla incomplet (falten alguns "
 "parells)."
 
-#: traduia-make-repo:1763
+#: traduia-make-repo:1801
 msgid "Publish it statically over HTTP or copy it to a USB drive."
 msgstr "Publiqueu-lo estàticament per HTTP o copieu-lo a un disc USB."
 
-#: traduia-make-repo:1765
+#: traduia-make-repo:1803
 msgid "Example rsync to a server:"
 msgstr "Exemple d'rsync a un servidor:"
 
@@ -1353,172 +1343,175 @@ msgstr "Avís: no s'ha trobat un navegador adequat (.desktop) en este sistema."
 msgid "Error: xdg-open not found."
 msgstr "Error: no es troba xdg-open."
 
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:55
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:60
 msgid "zero-center not available; skipping state update"
 msgstr "zero-center no disponible; s'omet l'actualització d'estat"
 
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:59
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:64
 msgid "zero-center state update failed"
 msgstr "Ha fallat l'actualització d'estat de zero-center"
 
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:124
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:129
 msgid "Installation cancelled"
 msgstr "Instal·lació cancel·lada"
 
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:133
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:174
 msgid "This command must be run as root"
 msgstr "Este comandament s'ha d'executar com a root"
 
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:219
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:263
 msgid ""
-"manifest.json contains unexpected paths outside known prefixes; they will be"
-" ignored"
+"manifest.json contains unexpected paths outside known prefixes; they will be "
+"ignored"
 msgstr ""
 "manifest.json conté rutes inesperades fora dels prefixos coneguts; "
 "s'ignoraran"
 
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:360
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:375
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:413
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:306
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:321
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:359
 msgid "cards file processing failed:"
 msgstr "ha fallat el processament del fitxer de targetes:"
 
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:368
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:444
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:314
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:390
 msgid "icon not found:"
 msgstr "no es troba la icona:"
 
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:377
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:415
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:323
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:361
 msgid "cards file not found:"
 msgstr "no es troba el fitxer de targetes:"
 
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:390
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:336
 msgid "Metas check skipped (TRADUIA_SKIP_METAS_CHECK=1)"
 msgstr "Validació de metes omesa (TRADUIA_SKIP_METAS_CHECK=1)"
 
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:395
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:341
 msgid "Checking LliureX meta:"
 msgstr "Comprovant meta de LliureX:"
 
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:398
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:344
 msgid "LliureX metas found:"
 msgstr "Metes de LliureX trobades:"
 
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:401
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:347
 msgid "LliureX meta not installed:"
 msgstr "Meta de LliureX no instal·lada:"
 
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:403
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:349
 msgid "Skipping web entries: no LliureX metas installed"
 msgstr "Ometent les entrades web: no hi ha metes de LliureX instal·lades"
 
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:479
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:423
 msgid "Client"
 msgstr "Client"
 
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:480
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:424
 msgid "Server"
 msgstr "Servidor"
 
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:483
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:427
 msgid "Asking install mode"
 msgstr "Preguntant mode d'instal·lació"
 
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:484
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:428
 msgid "Mode selector"
 msgstr "Selector de mode"
 
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:484
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:428
 msgid "Install mode:"
 msgstr "Mode d'instal·lació:"
 
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:496
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:438
 msgid "Install mode selected:"
 msgstr "Mode d'instal·lació seleccionat:"
 
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:503
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:444
 msgid "Model Optimization?"
 msgstr "Optimització de model?"
 
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:504
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:445
 msgid "Optimization mode:"
 msgstr "Mode d'optimització:"
 
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:505
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:446
 msgid "Marian"
 msgstr "Marian"
 
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:506
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:447
 msgid "Optimized (experimental)"
 msgstr "Optimitzat (experimental)"
 
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:508
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:449
 msgid "Asking optimization mode"
 msgstr "Preguntant mode d'optimització"
 
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:514
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:453
 msgid "Optimization mode selected:"
 msgstr "Mode d'optimització seleccionat:"
 
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:567
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:544
 msgid "Installation source"
 msgstr "Origen d'instal·lació"
 
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:568
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:545
 msgid "Where are the packages and models taken from?"
 msgstr "D'on s'instal·len els paquets i els models?"
 
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:569
-msgid "Internet"
-msgstr "Internet"
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:547
+msgid "USB (Advanced)"
+msgstr "USB (Avançat)"
 
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:570
-msgid "USB"
-msgstr "USB"
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:548
+msgid "LAN (Advanced)"
+msgstr "LAN (Avançat)"
 
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:571
-msgid "LAN"
-msgstr "LAN"
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:549
+msgid "Upstream repositories (Advanced)"
+msgstr "Repositoris upstream (Avançat)"
 
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:575
-msgid "Asking installation source (Internet/USB/LAN)"
-msgstr "Preguntant l'origen d'instal·lació (Internet/USB/LAN)"
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:553
+msgid "Asking installation source (GVA/USB/LAN/Upstream)"
+msgstr "Preguntant l'origen d'instal·lació (GVA/USB/LAN/Upstream)"
 
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:585
-msgid "Select manifest.json or the repository folder (USB):"
-msgstr "Selecciona manifest.json o la carpeta del repositori (USB):"
-
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:588
-msgid "Select the repository folder or a file inside it (USB):"
-msgstr "Selecciona la carpeta del repositori o un fitxer de dins (USB):"
-
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:592
-msgid "Asking offline repository path (USB)"
-msgstr "Preguntant la ruta del repositori offline (USB)"
-
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:600
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:601
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:615
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:616
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:809
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:562
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:563
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:581
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:582
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:594
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:595
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:873
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:879
 msgid "The repository is not valid:"
 msgstr "El repositori no és vàlid:"
 
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:606
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:567
+msgid "Select manifest.json or the repository folder (USB):"
+msgstr "Selecciona manifest.json o la carpeta del repositori (USB):"
+
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:570
+msgid "Select the repository folder or a file inside it (USB):"
+msgstr "Selecciona la carpeta del repositori o un fitxer de dins (USB):"
+
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:574
+msgid "Asking offline repository path (USB)"
+msgstr "Preguntant la ruta del repositori offline (USB)"
+
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:587
 msgid "Asking offline repository URL (LAN)"
 msgstr "Preguntant la URL del repositori offline (LAN)"
 
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:607
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:588
 msgid "Offline repository URL (LAN):"
 msgstr "URL del repositori offline (LAN):"
 
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:623
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:604
 msgid "Installation source selected:"
 msgstr "Origen d'instal·lació seleccionat:"
 
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:630
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:748
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:611
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:809
 msgid ""
 "The Piper TTS (TextToSpeech) text-to-speech reader is already installed; "
 "keeping the current voices."
@@ -1526,38 +1519,38 @@ msgstr ""
 "El lector de text a veu Piper TTS (TextToSpeech) ja està instal·lat; es "
 "conserven les veus actuals."
 
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:633
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:614
 msgid "Yes"
 msgstr "Sí"
 
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:634
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:615
 msgid "No"
 msgstr "No"
 
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:635
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:616
 msgid ""
 "Asking whether to install the Piper TTS (TextToSpeech) text-to-speech reader"
 msgstr ""
 "Preguntant si s'instal·la el lector de text a veu Piper TTS (TextToSpeech)"
 
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:636
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:617
 msgid "Piper TTS (TextToSpeech)"
 msgstr "Piper TTS (TextToSpeech)"
 
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:636
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:617
 msgid ""
 "Piper TTS (TextToSpeech) text-to-speech reader. Do you want to install it?"
 msgstr "Lector de text a veu Piper TTS (TextToSpeech). Voleu instal·lar-lo?"
 
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:677
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:707
 msgid "Updating apt indexes..."
 msgstr "Actualitzant els índexs d'apt..."
 
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:680
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:710
 msgid "Could not update apt indexes."
 msgstr "No s'han pogut actualitzar els índexs d'apt."
 
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:688
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:718
 msgid ""
 "Could not refresh all apt sources; continuing with the offline repository "
 "and the cached system lists."
@@ -1565,16 +1558,16 @@ msgstr ""
 "No s'han pogut refrescar totes les fonts d'apt; es continua amb el "
 "repositori offline i les llistes del sistema en memòria cau."
 
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:735
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:796
 msgid "Installing traduia package"
 msgstr "Instal·lant el paquet traduia"
 
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:737
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:798
 msgid "Failed to install traduia package"
 msgstr "Ha fallat la instal·lació del paquet traduia"
 
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:753
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:772
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:814
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:833
 msgid ""
 "Installing the Piper TTS (TextToSpeech) text-to-speech reader and all "
 "voices..."
@@ -1582,29 +1575,29 @@ msgstr ""
 "Instal·lant el lector de text a veu Piper TTS (TextToSpeech) i totes les "
 "veus..."
 
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:762
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:823
 msgid "Could not download the package list from:"
 msgstr "No s'ha pogut descarregar la llista de paquets de:"
 
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:779
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:840
 msgid "Could not install voice:"
 msgstr "No s'ha pogut instal·lar la veu:"
 
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:794
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:1178
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:856
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:1288
 msgid "Invalid mode:"
 msgstr "Mode no vàlid:"
 
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:798
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:1182
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:860
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:1292
 msgid "Invalid Piper value:"
 msgstr "Valor de Piper no vàlid:"
 
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:820
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:907
 msgid "Could not prepare the package source."
 msgstr "No s'ha pogut preparar l'origen dels paquets."
 
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:831
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:918
 msgid ""
 "Could not install the Piper TTS (TextToSpeech) text-to-speech reader or all "
 "its voices; continuing."
@@ -1612,7 +1605,7 @@ msgstr ""
 "No s'ha pogut instal·lar el lector de text a veu Piper TTS (TextToSpeech) o "
 "totes les seues veus; es continua."
 
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:834
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:921
 msgid ""
 "Client mode: piper-tts-server is not installed; the TTS (TextToSpeech) "
 "reader may not work."
@@ -1620,525 +1613,260 @@ msgstr ""
 "Mode Client: piper-tts-server no està instal·lat; el lector de text a veu "
 "TTS (TextToSpeech) pot no funcionar."
 
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:840
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:927
 msgid "install-models-traduia not found; skipping model installation"
 msgstr "install-models-traduia no trobat; s'omet la instal·lació de models"
 
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:843
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:930
 msgid "Downloading models..."
 msgstr "Descarregant models..."
 
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:876
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:963
 msgid "Setting server desktop"
 msgstr "Configurant l'escriptori del servidor"
 
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:897
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:984
 msgid "Configuring lliurex-firefox-settings entry"
 msgstr "Configurant l'entrada de lliurex-firefox-settings"
 
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:901
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:988
 msgid "Configuring Ainur (lliurex-www) entry"
 msgstr "Configurant l'entrada d'Ainur (lliurex-www)"
 
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:904
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:991
 msgid "Skipping Ainur entry: lliurex-www not installed"
 msgstr "Ometent l'entrada d'Ainur: lliurex-www no està instal·lat"
 
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:940
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:1039
 msgid "configure requires --mode and --source."
 msgstr "configure requereix --mode i --source."
 
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:951
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:967
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:1050
+msgid "Saved installation source removed."
+msgstr "Origen d'instal·lació desat eliminat."
+
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:1057
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:1071
 msgid "Keep"
 msgstr "Conservar"
 
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:952
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:968
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:1058
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:1072
 msgid "Delete"
 msgstr "Eliminar"
 
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:953
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:1059
 msgid "Asking to remove the Piper TTS (TextToSpeech) text-to-speech reader"
 msgstr ""
 "Preguntant si s'elimina el lector de text a veu Piper TTS (TextToSpeech)"
 
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:954
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:1060
 msgid "Remove the Piper TTS (TextToSpeech) text-to-speech reader?"
 msgstr "Voleu eliminar el lector de text a veu Piper TTS (TextToSpeech)?"
 
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:954
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:1060
 msgid ""
-"Do you want to remove the Piper TTS (TextToSpeech) text-to-speech reader and"
-" its voices?"
+"Do you want to remove the Piper TTS (TextToSpeech) text-to-speech reader and "
+"its voices?"
 msgstr ""
 "Voleu eliminar el lector de text a veu Piper TTS (TextToSpeech) i les seues "
 "veus?"
 
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:969
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:1073
 msgid "Asking remove models"
 msgstr "Preguntant eliminació de models"
 
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:970
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:1074
 msgid "Remove models?"
 msgstr "¿Eliminar models?"
 
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:970
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:1074
 msgid "Do you want to delete the downloaded models?"
 msgstr "¿Voleu eliminar els models descarregats?"
 
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:977
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:1085
 msgid "Removing traduia package"
 msgstr "Eliminant el paquet traduia"
 
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:982
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:997
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:1090
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:1106
 msgid "Removing lliurex-firefox-settings entry"
 msgstr "Eliminant l'entrada de lliurex-firefox-settings"
 
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:985
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:1000
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:1093
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:1109
 msgid "Removing Ainur (lliurex-www) entry"
 msgstr "Eliminant l'entrada d'Ainur (lliurex-www)"
 
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:988
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:1096
 msgid "Failed to remove traduia package"
 msgstr "Ha fallat l'eliminació del paquet traduia"
 
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:1010
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:1119
 msgid ""
 "Removing the Piper TTS (TextToSpeech) text-to-speech reader and voices..."
 msgstr ""
 "Eliminant el lector de text a veu Piper TTS (TextToSpeech) i les veus..."
 
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:1016
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:1125
 msgid "lliurex-firefox-settings entry:"
 msgstr "Entrada de lliurex-firefox-settings:"
 
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:1020
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:1129
 msgid "Traduia card present:"
 msgstr "Targeta Traduia present:"
 
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:1024
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:1133
 msgid "Traduia card not present"
 msgstr "Targeta Traduia no present"
 
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:1027
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:1136
 msgid "cards.js not found:"
 msgstr "cards.js no trobat:"
 
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:1030
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:1139
 msgid "Ainur (lliurex-www) entry:"
 msgstr "Entrada d'Ainur (lliurex-www):"
 
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:1032
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:1141
 msgid "Entry present:"
 msgstr "Entrada present:"
 
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:1035
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:1144
 msgid "Entry not present:"
 msgstr "Entrada no present:"
 
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:1042
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:1151
 msgid "validate requires a directory or URL"
 msgstr "validate requerix un directori o una URL"
 
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:1050
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:1056
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:1159
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:1165
 msgid "Valid models repository:"
 msgstr "Repositori de models vàlid:"
 
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:1061
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:1170
 msgid "The models repository is not valid:"
 msgstr "El repositori de models no és vàlid:"
 
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:1070
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:1179
 msgid "TraduIA package detected"
 msgstr "Paquet TraduIA detectat"
 
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:1072
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:1181
 msgid "TraduIA package not detected"
 msgstr "Paquet TraduIA no detectat"
 
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:1075
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:1184
 msgid "Install"
 msgstr "Instal·lar"
 
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:1076
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:1185
 msgid "Remove"
 msgstr "Eliminar"
 
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:1077
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:1186
 msgid "Asking operation"
 msgstr "Preguntant operació"
 
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:1079
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:1081
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:1188
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:1192
 msgid "TraduIA configuration"
 msgstr "Configuració de TraduIA"
 
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:1079
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:1081
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:1188
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:1192
 msgid "What do you want to do?"
 msgstr "Què vols fer?"
 
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:1087
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:1196
 msgid "Operation selected:"
 msgstr "Operació seleccionada:"
 
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:1094
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:1203
 msgid "Unknown operation:"
 msgstr "Operació desconeguda:"
 
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:1100
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:1209
 msgid "Usage: traduia-config [command] [--disable-meta-checks]"
 msgstr "Ús: traduia-config [comandament] [--disable-meta-checks]"
 
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:1102
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:1211
 msgid "  (no parameters)  interactive: detects the traduia package and offers"
 msgstr "  (sense paràmetres)  interactiu: detecta el paquet traduia i oferix"
 
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:1103
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:1212
 msgid "                    Install or Remove (only Install if not installed)"
 msgstr ""
 "                    Instal·lar o Eliminar (només Instal·lar si no està "
 "instal·lat)"
 
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:1104
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:1213
 msgid "  install           preinstall + install traduia + postinstall"
 msgstr "  install           preinstall + instal·la traduia + postinstall"
 
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:1105
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:1214
 msgid "  install-package   install traduia using the prepared source"
 msgstr "  install-package   instal·la traduia amb l'origen preparat"
 
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:1106
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:1215
 msgid ""
 "  configure         configure mode/source/Piper after packages are installed"
 msgstr ""
 "  configure         configura mode/origen/Piper després d'instal·lar els "
 "paquets"
 
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:1107
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:1216
 msgid "  remove            ask about models/Piper + apt-get remove + cleanup"
 msgstr ""
 "  remove            pregunta per models/Piper + apt-get remove + neteja"
 
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:1108
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:1217
 msgid "  preinstall        Q&A (mode/source/Piper/optimization) + markers"
 msgstr ""
 "  preinstall        preguntes (mode/origen/Piper/optimització) + marcadors"
 
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:1109
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:1218
 msgid "  postinstall       Piper/models + web entries (zero-center)"
 msgstr "  postinstall       Piper/models + entrades web (zero-center)"
 
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:1110
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:1219
+msgid "  reset-source      remove the saved installation source"
+msgstr "  reset-source      elimina l'origen d'instal·lació desat"
+
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:1220
 msgid "  status            web entries status"
 msgstr "  status            estat de les entrades web"
 
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:1111
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:1221
 msgid "  validate <dir|url>  quick models repository validation"
 msgstr "  validate <dir|url>  validació ràpida de repositori de models"
 
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:1112
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:1222
 msgid "  --mode <Client|Server>  installation mode"
 msgstr "  --mode <Client|Server>  mode d'instal·lació"
 
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:1113
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:1223
 msgid "  --source <internet|path|url>  packages and models source"
 msgstr "  --source <internet|path|url>  origen de paquets i models"
 
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:1114
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:1224
 msgid ""
-"  --piper / --no-piper   install the Piper TTS (TextToSpeech) text-to-speech"
-" reader or not"
+"  --piper / --no-piper   install the Piper TTS (TextToSpeech) text-to-speech "
+"reader or not"
 msgstr ""
 "  --piper / --no-piper   instal·la el lector de text a veu Piper TTS "
 "(TextToSpeech) o no"
 
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:1115
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:1225
 msgid "  --disable-meta-checks  skip the LliureX metas check (web entries)"
 msgstr ""
 "  --disable-meta-checks  omet la comprovació de metes LliureX (entrades web)"
 
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:1116
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:1226
 msgid "  help              this help"
 msgstr "  help              esta ajuda"
 
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:1186
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:1296
 msgid "LliureX metas check disabled (--disable-meta-checks)"
 msgstr "Comprovació de metes LliureX desactivada (--disable-meta-checks)"
-
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:1109
-msgid "Saved installation source removed."
-msgstr "Origen d'instal·lació desat eliminat."
-
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:1282
-msgid "  reset-source      remove the saved installation source"
-msgstr "  reset-source      elimina l'origen d'instal·lació desat"
-
-
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:637
-msgid "USB (Advanced)"
-msgstr "USB (Avançat)"
-
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:638
-msgid "LAN (Advanced)"
-msgstr "LAN (Avançat)"
-
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:639
-msgid "Upstream repositories (Advanced)"
-msgstr "Repositoris upstream (Avançat)"
-
-
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:643
-msgid "Asking installation source (GVA/USB/LAN/Upstream)"
-msgstr "Preguntant l'origen d'instal·lació (GVA/USB/LAN/Upstream)"
-
-#~ msgid "Piper is already installed; keeping the current voices."
-#~ msgstr "Piper ja està instal·lat; es conserven les veus actuals."
-
-#~ msgid "Piper TTS"
-#~ msgstr "Piper TTS"
-
-#~ msgid "Install Piper TTS?"
-#~ msgstr "Voleu instal·lar Piper TTS?"
-
-#~ msgid "Installing Piper TTS and all voices..."
-#~ msgstr "Instal·lant Piper TTS i totes les veus..."
-
-#~ msgid "Could not install Piper TTS or all its voices; continuing."
-#~ msgstr "No s'ha pogut instal·lar Piper TTS o totes les veus; es continua."
-
-#~ msgid "Client mode: piper-tts-server is not installed; TTS may not work."
-#~ msgstr ""
-#~ "Mode client: piper-tts-server no està instal·lat; la lectura en veu alta pot"
-#~ " no funcionar."
-
-#~ msgid "Asking remove Piper"
-#~ msgstr "Preguntant si s'elimina Piper"
-
-#~ msgid "Remove Piper TTS?"
-#~ msgstr "Voleu eliminar Piper TTS?"
-
-#~ msgid "Do you want to remove Piper TTS and its voices?"
-#~ msgstr "Voleu eliminar Piper TTS i les seues veus?"
-
-#~ msgid "Removing Piper TTS and voices..."
-#~ msgstr "Eliminant Piper TTS i les veus..."
-
-#~ msgid "  --piper / --no-piper   install Piper TTS or not"
-#~ msgstr "  --piper / --no-piper   instal·la Piper TTS o no"
-
-#~ msgid "Using repository deb:"
-#~ msgstr "Usant el paquet del repositori:"
-
-#~ msgid "Failed to install repository deb:"
-#~ msgstr "Error en instal·lar el paquet del repositori:"
-
-#~ msgid "  install           preinstall + apt-get install traduia + postinstall"
-#~ msgstr ""
-#~ "  install           preinstall + apt-get install traduia + postinstall"
-
-#~ msgid "  remove            ask about models + apt-get remove + cleanup"
-#~ msgstr "  remove            pregunta de models + apt-get remove + neteja"
-
-#~ msgid ""
-#~ "  preinstall        Q&A (mode/source/optimization) + markers (zero-center)"
-#~ msgstr ""
-#~ "  preinstall        Q&A (mode/origen/optimització) + marcadors (zero-center)"
-
-#~ msgid "  postinstall       model download + web entries (zero-center)"
-#~ msgstr "  postinstall       descàrrega de models + entrades web (zero-center)"
-
-#~ msgid ""
-#~ "Generates a static manifest.json (with size+sha256) for a TraduIA model "
-#~ "repo."
-#~ msgstr ""
-#~ "Genera un manifest.json estàtic (amb size+sha256) per a un repositori de "
-#~ "models TraduIA."
-
-#~ msgid ""
-#~ "The output directory is shared: whisper-small/ + one or both model sets + "
-#~ "manifest.json"
-#~ msgstr ""
-#~ "El directori d'eixida és compartit: whisper-small/ + un o tots dos conjunts "
-#~ "de models + manifest.json"
-
-#~ msgid "It can be served statically over HTTP or copied to a USB drive."
-#~ msgstr "Pot servir-se estàticament per HTTP o copiar-se a un disc USB."
-
-#~ msgid "Mode 'all' assembles both model sets (marian and ct2)."
-#~ msgstr "El mode 'all' ensambla els dos sets de models (marian i ct2)."
-
-#~ msgid "The tool is additive: run it once per set you want in the same output"
-#~ msgstr ""
-#~ "La ferramenta és additiva: executeu-la una vegada per cada conjunt que "
-#~ "vulgueu en el mateix directori d'eixida"
-
-#~ msgid ""
-#~ "Hardlinks are used when source and destination are on the same filesystem;"
-#~ msgstr ""
-#~ "S'usen hardlinks quan origen i destinació estan en el mateix sistema de "
-#~ "fitxers;"
-
-#~ msgid "otherwise files are copied automatically (e.g. to a USB drive)."
-#~ msgstr ""
-#~ "en cas contrari els fitxers es copien automàticament (p. ex. a un USB)."
-
-#~ msgid "Options:"
-#~ msgstr "Opcions:"
-
-#~ msgid ""
-#~ "Force copying instead of hardlinking (optional; auto-detected by default)"
-#~ msgstr ""
-#~ "Forçar la còpia en lloc de l'hardlink (opcional; s'autodetecta per defecte)"
-
-#~ msgid ""
-#~ "Or download the models directly from HuggingFace (additive, par a par):"
-#~ msgstr ""
-#~ "O descarregar els models directament des de HuggingFace (additiu, parell a "
-#~ "parell):"
-
-#~ msgid "Or export the Python wheels for fully offline installs (additive):"
-#~ msgstr ""
-#~ "O exporta els wheels de Python per a instal·lacions totalment offline "
-#~ "(additiu):"
-
-#~ msgid ""
-#~ "Or build a fully offline repository in one command (all models from "
-#~ "HuggingFace + Python wheels + system debs for jammy and noble):"
-#~ msgstr ""
-#~ "O generar un repositori totalment offline amb un sol comandament (tots els "
-#~ "models des de HuggingFace + wheels Python + debs del sistema per a jammy i "
-#~ "noble):"
-
-#~ msgid ""
-#~ "If some .deb is missing from the configured repositories, --debs-dir-jammy "
-#~ "or --debs-dir-noble can point to a flat directory with those files."
-#~ msgstr ""
-#~ "Si falta algun .deb als repositoris configurats, --debs-dir-jammy o --debs-"
-#~ "dir-noble poden apuntar a un directori pla amb eixos fitxers."
-
-#~ msgid ""
-#~ "Use one directory per distribution to avoid mixing jammy and noble packages."
-#~ msgstr ""
-#~ "Usa un directori per distribució per a no barrejar paquets de jammy i noble."
-
-#~ msgid ""
-#~ "Use --extra-repo-jammy or --extra-repo-noble to add apt repositories with "
-#~ "unpublished packages."
-#~ msgstr ""
-#~ "Usa --extra-repo-jammy o --extra-repo-noble per a afegir repositoris apt amb"
-#~ " paquets encara no publicats."
-
-#~ msgid "These options are only valid with the debs and full subcommands."
-#~ msgstr "Aquestes opcions només són vàlides amb els subcomandes debs i full."
-
-#~ msgid "--debs-dir-jammy requires a value: --debs-dir-jammy <dir>"
-#~ msgstr "--debs-dir-jammy requereix un valor: --debs-dir-jammy <dir>"
-
-#~ msgid "--debs-dir-noble requires a value: --debs-dir-noble <dir>"
-#~ msgstr "--debs-dir-noble requereix un valor: --debs-dir-noble <dir>"
-
-#~ msgid "--extra-repo-jammy requires a value: --extra-repo-jammy <url>"
-#~ msgstr "--extra-repo-jammy requereix un valor: --extra-repo-jammy <url>"
-
-#~ msgid "--extra-repo-noble requires a value: --extra-repo-noble <url>"
-#~ msgstr "--extra-repo-noble requereix un valor: --extra-repo-noble <url>"
-
-#~ msgid "--debs-dir requires a value: --debs-dir <dir>"
-#~ msgstr "--debs-dir requereix un valor: --debs-dir <dir>"
-
-#~ msgid ""
-#~ "Or download the system packages (traduia, zero-lliurex-traduia) from an apt "
-#~ "repository over HTTP, for one or both distributions:"
-#~ msgstr ""
-#~ "O descarregar els paquets del sistema (traduia, zero-lliurex-traduia) des "
-#~ "d'un repositori apt per HTTP, per a una o totes dues distribucions:"
-
-#~ msgid "--url-jammy requires a value: --url-jammy <url>"
-#~ msgstr "--url-jammy requereix un valor: --url-jammy <url>"
-
-#~ msgid "--url-noble requires a value: --url-noble <url>"
-#~ msgstr "--url-noble requereix un valor: --url-noble <url>"
-
-#~ msgid "Supported languages: en, fr, de, ru, ar, uk, ro, it"
-#~ msgstr "Idiomes suportats: en, fr, de, ru, ar, uk, ro, it"
-
-#~ msgid "The server will shut down due to inactivity. Do you want to extend?"
-#~ msgstr "El servidor s'apagarà per inactivitat. Voleu estendre'l?"
-
-#~ msgid "The server will shut down due to inactivity in {} seconds."
-#~ msgstr "El servidor s'apagarà per inactivitat en {} segons."
-
-#~ msgid ""
-#~ "Local mode requested but traduia_server.py was not found next to the "
-#~ "launcher:"
-#~ msgstr ""
-#~ "S'ha sol·licitat el mode local però no s'ha trobat traduia_server.py al "
-#~ "costat del llançador:"
-
-#~ msgid ""
-#~ "  -console, --console     ask the questions on the console (no kdialog)"
-#~ msgstr ""
-#~ "  -console, --console     fa les preguntes per consola (sense kdialog)"
-
-#~ msgid ""
-#~ "Or export the system .deb packages (traduia, zero-lliurex-traduia) for fully"
-#~ " offline installs (additive):"
-#~ msgstr ""
-#~ "O exportar els paquets .deb del sistema (traduia, zero-lliurex-traduia) per "
-#~ "a instal·lacions totalment offline (additiu):"
-
-#~ msgid "Downloading system packages (traduia, zero-lliurex-traduia)..."
-#~ msgstr "Descarregant paquets del sistema (traduia, zero-lliurex-traduia)..."
-
-#~ msgid "Error downloading system packages (apt-get download):"
-#~ msgstr "Error descarregant paquets del sistema (apt-get download):"
-
-#~ msgid "Error: could not download the package:"
-#~ msgstr "Error: no s'ha pogut descarregar el paquet:"
-
-#~ msgid "Offline wheelhouse cannot install pip/setuptools/wheel."
-#~ msgstr "El wheelhouse offline no pot instal·lar pip/setuptools/wheel."
-
-#~ msgid ""
-#~ "The Python 3.10 wheelhouse is incomplete: exceptiongroup wheel is missing."
-#~ msgstr ""
-#~ "El wheelhouse de Python 3.10 està incomplet: manca la wheel exceptiongroup."
-
-#~ msgid ""
-#~ "Failed to fetch repository wheels; Python dependencies will be downloaded "
-#~ "from the internet."
-#~ msgstr ""
-#~ "Ha fallat la descàrrega dels wheels del repositori; les dependències Python "
-#~ "es descarregaran d'internet."
-
-#~ msgid "Failed to install Python dependencies from repository wheels."
-#~ msgstr ""
-#~ "Ha fallat la instal·lació de les dependències Python des dels wheels del "
-#~ "repositori."
-
-#~ msgid "Downloading torch"
-#~ msgstr "Descarregant torch"
-
-#~ msgid "Torch downloaded!"
-#~ msgstr "Torch descarregat!"
-
-#~ msgid "Creating venv"
-#~ msgstr "Creant venv"
-
-#~ msgid ""
-#~ "Fetch finished with errors: the ct2 set is incomplete. Re-run the same fetch"
-#~ " command to retry the missing pairs."
-#~ msgstr ""
-#~ "La descàrrega ha acabat amb errors: el set de ct2 està incomplet. Torneu a "
-#~ "executar la mateixa ordre fetch per a reintentar els parells que falten."
-
-#~ msgid "Error: mode must be 'ct2' or 'marian'."
-#~ msgstr "Error: el mode ha de ser 'ct2' o 'marian'."
-
-#~ msgid "Usage: traduia-config [command]"
-#~ msgstr "Ús: traduia-config [comandament]"

@@ -505,7 +505,7 @@ PY
 }
 
 # =========================================================
-# Wheels Python del repositorio (USB/LAN): permiten instalar
+# Wheels Python del repositorio (GVA/USB/LAN): permiten instalar
 # TODAS las dependencias (pip, deps, torch, sacremoses) sin
 # internet (--no-index --find-links). Los repos sin wheels
 # mantienen el comportamiento histórico (internet).
