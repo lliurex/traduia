@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: traduia\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-14 14:06+0100\n"
+"POT-Creation-Date: 2026-12-15 13:31+0100\n"
 "PO-Revision-Date: 2026-05-08 17:54+0200\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -1082,8 +1082,8 @@ msgstr "Wheels ready in:"
 
 #: traduia-make-repo:805 traduia-make-repo:866 traduia-make-repo:946
 #: traduia-make-repo:958 traduia-make-repo:969 traduia-make-repo:981
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:1235
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:1247
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:1250
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:1262
 msgid "Option requires a value:"
 msgstr "Option requires a value:"
 
@@ -1320,161 +1320,161 @@ msgstr ""
 msgid "Installation cancelled"
 msgstr "Installation cancelled"
 
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:173
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:174
 msgid "This command must be run as root"
 msgstr "This command must be run as root"
 
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:262
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:263
 msgid ""
 "manifest.json contains unexpected paths outside known prefixes; they will be "
 "ignored"
 msgstr ""
 
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:305
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:320
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:358
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:306
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:321
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:359
 msgid "cards file processing failed:"
 msgstr "cards file processing failed:"
 
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:313
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:389
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:314
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:390
 msgid "icon not found:"
 msgstr "icon not found:"
 
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:322
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:360
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:323
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:361
 msgid "cards file not found:"
 msgstr "cards file not found:"
 
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:335
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:336
 msgid "Metas check skipped (TRADUIA_SKIP_METAS_CHECK=1)"
 msgstr "Metas check skipped (TRADUIA_SKIP_METAS_CHECK=1)"
 
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:340
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:341
 msgid "Checking LliureX meta:"
 msgstr "Checking LliureX meta:"
 
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:343
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:344
 msgid "LliureX metas found:"
 msgstr "LliureX metas found:"
 
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:346
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:347
 msgid "LliureX meta not installed:"
 msgstr "LliureX meta not installed:"
 
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:348
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:349
 msgid "Skipping web entries: no LliureX metas installed"
 msgstr "Skipping web entries: no LliureX metas installed"
 
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:422
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:423
 msgid "Client"
 msgstr "Client"
 
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:423
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:424
 msgid "Server"
 msgstr "Server"
 
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:426
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:427
 msgid "Asking install mode"
 msgstr "Asking install mode"
 
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:427
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:428
 msgid "Mode selector"
 msgstr "Mode selector"
 
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:427
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:428
 msgid "Install mode:"
 msgstr "Install mode:"
 
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:435
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:438
 msgid "Install mode selected:"
 msgstr "Install mode selected:"
 
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:441
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:444
 msgid "Model Optimization?"
 msgstr "Model Optimization?"
 
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:442
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:445
 msgid "Optimization mode:"
 msgstr "Optimization mode:"
 
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:443
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:446
 msgid "Marian"
 msgstr "Marian"
 
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:444
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:447
 msgid "Optimized (experimental)"
 msgstr "Optimized (experimental)"
 
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:446
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:449
 msgid "Asking optimization mode"
 msgstr "Asking optimization mode"
 
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:448
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:453
 msgid "Optimization mode selected:"
 msgstr "Optimization mode selected:"
 
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:539
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:544
 msgid "Installation source"
 msgstr "Installation source"
 
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:540
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:545
 msgid "Where are the packages and models taken from?"
 msgstr "Where are the packages and models taken from?"
 
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:542
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:547
 msgid "USB (Advanced)"
 msgstr "USB (Advanced)"
 
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:543
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:548
 msgid "LAN (Advanced)"
 msgstr "LAN (Advanced)"
 
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:544
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:549
 msgid "Upstream repositories (Advanced)"
 msgstr "Upstream repositories (Advanced)"
 
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:548
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:553
 msgid "Asking installation source (GVA/USB/LAN/Upstream)"
 msgstr "Asking installation source (GVA/USB/LAN/Upstream)"
 
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:555
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:556
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:575
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:576
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:589
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:590
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:866
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:872
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:562
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:563
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:581
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:582
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:594
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:595
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:873
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:879
 msgid "The repository is not valid:"
 msgstr "The repository is not valid:"
 
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:560
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:567
 msgid "Select manifest.json or the repository folder (USB):"
 msgstr "Select manifest.json or the repository folder (USB):"
 
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:563
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:570
 msgid "Select the repository folder or a file inside it (USB):"
 msgstr "Select the repository folder or a file inside it (USB):"
 
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:567
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:574
 msgid "Asking offline repository path (USB)"
 msgstr "Asking offline repository path (USB)"
 
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:581
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:587
 msgid "Asking offline repository URL (LAN)"
 msgstr "Asking offline repository URL (LAN)"
 
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:582
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:588
 msgid "Offline repository URL (LAN):"
 msgstr "Offline repository URL (LAN):"
 
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:599
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:604
 msgid "Installation source selected:"
 msgstr "Installation source selected:"
 
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:606
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:802
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:611
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:809
 msgid ""
 "The Piper TTS (TextToSpeech) text-to-speech reader is already installed; "
 "keeping the current voices."
@@ -1482,39 +1482,39 @@ msgstr ""
 "The Piper TTS (TextToSpeech) text-to-speech reader is already installed; "
 "keeping the current voices."
 
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:609
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:614
 msgid "Yes"
 msgstr "Yes"
 
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:610
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:615
 msgid "No"
 msgstr "No"
 
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:611
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:616
 msgid ""
 "Asking whether to install the Piper TTS (TextToSpeech) text-to-speech reader"
 msgstr ""
 "Asking whether to install the Piper TTS (TextToSpeech) text-to-speech reader"
 
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:612
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:617
 msgid "Piper TTS (TextToSpeech)"
 msgstr "Piper TTS (TextToSpeech)"
 
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:612
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:617
 msgid ""
 "Piper TTS (TextToSpeech) text-to-speech reader. Do you want to install it?"
 msgstr ""
 "Piper TTS (TextToSpeech) text-to-speech reader. Do you want to install it?"
 
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:700
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:707
 msgid "Updating apt indexes..."
 msgstr "Updating apt indexes..."
 
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:703
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:710
 msgid "Could not update apt indexes."
 msgstr "Could not update apt indexes."
 
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:711
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:718
 msgid ""
 "Could not refresh all apt sources; continuing with the offline repository "
 "and the cached system lists."
@@ -1522,16 +1522,16 @@ msgstr ""
 "Could not refresh all apt sources; continuing with the offline repository "
 "and the cached system lists."
 
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:789
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:796
 msgid "Installing traduia package"
 msgstr "Installing traduia package"
 
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:791
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:798
 msgid "Failed to install traduia package"
 msgstr "Failed to install traduia package"
 
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:807
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:826
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:814
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:833
 msgid ""
 "Installing the Piper TTS (TextToSpeech) text-to-speech reader and all "
 "voices..."
@@ -1539,29 +1539,29 @@ msgstr ""
 "Installing the Piper TTS (TextToSpeech) text-to-speech reader and all "
 "voices..."
 
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:816
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:823
 msgid "Could not download the package list from:"
 msgstr "Could not download the package list from:"
 
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:833
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:840
 msgid "Could not install voice:"
 msgstr "Could not install voice:"
 
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:849
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:1273
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:856
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:1288
 msgid "Invalid mode:"
 msgstr "Invalid mode:"
 
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:853
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:1277
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:860
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:1292
 msgid "Invalid Piper value:"
 msgstr "Invalid Piper value:"
 
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:900
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:907
 msgid "Could not prepare the package source."
 msgstr "Could not prepare the package source."
 
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:911
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:918
 msgid ""
 "Could not install the Piper TTS (TextToSpeech) text-to-speech reader or all "
 "its voices; continuing."
@@ -1569,7 +1569,7 @@ msgstr ""
 "Could not install the Piper TTS (TextToSpeech) text-to-speech reader or all "
 "its voices; continuing."
 
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:914
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:921
 msgid ""
 "Client mode: piper-tts-server is not installed; the TTS (TextToSpeech) "
 "reader may not work."
@@ -1577,57 +1577,57 @@ msgstr ""
 "Client mode: piper-tts-server is not installed; the TTS (TextToSpeech) "
 "reader may not work."
 
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:920
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:927
 msgid "install-models-traduia not found; skipping model installation"
 msgstr ""
 
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:923
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:930
 msgid "Downloading models..."
 msgstr "Downloading models..."
 
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:956
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:963
 msgid "Setting server desktop"
 msgstr "Setting server desktop"
 
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:977
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:984
 msgid "Configuring lliurex-firefox-settings entry"
 msgstr "Configuring lliurex-firefox-settings entry"
 
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:981
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:988
 msgid "Configuring Ainur (lliurex-www) entry"
 msgstr "Configuring Ainur (lliurex-www) entry"
 
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:984
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:991
 msgid "Skipping Ainur entry: lliurex-www not installed"
 msgstr "Skipping Ainur entry: lliurex-www not installed"
 
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:1032
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:1039
 msgid "configure requires --mode and --source."
 msgstr "configure requires --mode and --source."
 
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:1043
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:1050
 msgid "Saved installation source removed."
 msgstr "Saved installation source removed."
 
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:1050
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:1062
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:1057
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:1071
 msgid "Keep"
 msgstr "Keep"
 
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:1051
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:1063
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:1058
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:1072
 msgid "Delete"
 msgstr "Delete"
 
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:1052
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:1059
 msgid "Asking to remove the Piper TTS (TextToSpeech) text-to-speech reader"
 msgstr "Asking to remove the Piper TTS (TextToSpeech) text-to-speech reader"
 
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:1053
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:1060
 msgid "Remove the Piper TTS (TextToSpeech) text-to-speech reader?"
 msgstr "Remove the Piper TTS (TextToSpeech) text-to-speech reader?"
 
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:1053
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:1060
 msgid ""
 "Do you want to remove the Piper TTS (TextToSpeech) text-to-speech reader and "
 "its voices?"
@@ -1635,180 +1635,180 @@ msgstr ""
 "Do you want to remove the Piper TTS (TextToSpeech) text-to-speech reader and "
 "its voices?"
 
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:1064
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:1073
 msgid "Asking remove models"
 msgstr "Asking remove models"
 
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:1065
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:1074
 msgid "Remove models?"
 msgstr "Remove models?"
 
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:1065
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:1074
 msgid "Do you want to delete the downloaded models?"
 msgstr "Do you want to delete the downloaded models?"
 
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:1074
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:1085
 msgid "Removing traduia package"
 msgstr "Removing traduia package"
 
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:1079
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:1095
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:1090
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:1106
 msgid "Removing lliurex-firefox-settings entry"
 msgstr "Removing lliurex-firefox-settings entry"
 
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:1082
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:1098
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:1093
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:1109
 msgid "Removing Ainur (lliurex-www) entry"
 msgstr "Removing Ainur (lliurex-www) entry"
 
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:1085
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:1096
 msgid "Failed to remove traduia package"
 msgstr "Failed to remove traduia package"
 
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:1108
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:1119
 msgid ""
 "Removing the Piper TTS (TextToSpeech) text-to-speech reader and voices..."
 msgstr ""
 "Removing the Piper TTS (TextToSpeech) text-to-speech reader and voices..."
 
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:1114
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:1125
 msgid "lliurex-firefox-settings entry:"
 msgstr "lliurex-firefox-settings entry:"
 
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:1118
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:1129
 msgid "Traduia card present:"
 msgstr "Traduia card present:"
 
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:1122
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:1133
 msgid "Traduia card not present"
 msgstr "Traduia card not present"
 
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:1125
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:1136
 msgid "cards.js not found:"
 msgstr "cards.js not found:"
 
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:1128
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:1139
 msgid "Ainur (lliurex-www) entry:"
 msgstr "Ainur (lliurex-www) entry:"
 
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:1130
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:1141
 msgid "Entry present:"
 msgstr "Entry present:"
 
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:1133
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:1144
 msgid "Entry not present:"
 msgstr "Entry not present:"
 
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:1140
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:1151
 msgid "validate requires a directory or URL"
 msgstr "validate requires a directory or URL"
 
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:1148
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:1154
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:1159
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:1165
 msgid "Valid models repository:"
 msgstr "Valid models repository:"
 
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:1159
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:1170
 msgid "The models repository is not valid:"
 msgstr "The models repository is not valid:"
 
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:1168
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:1179
 msgid "TraduIA package detected"
 msgstr "TraduIA package detected"
 
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:1170
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:1181
 msgid "TraduIA package not detected"
 msgstr "TraduIA package not detected"
 
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:1173
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:1184
 msgid "Install"
 msgstr "Install"
 
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:1174
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:1185
 msgid "Remove"
 msgstr "Remove"
 
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:1175
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:1186
 msgid "Asking operation"
 msgstr "Asking operation"
 
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:1177
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:1179
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:1188
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:1192
 msgid "TraduIA configuration"
 msgstr "TraduIA configuration"
 
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:1177
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:1179
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:1188
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:1192
 msgid "What do you want to do?"
 msgstr "What do you want to do?"
 
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:1181
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:1196
 msgid "Operation selected:"
 msgstr "Operation selected:"
 
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:1188
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:1203
 msgid "Unknown operation:"
 msgstr "Unknown operation:"
 
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:1194
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:1209
 msgid "Usage: traduia-config [command] [--disable-meta-checks]"
 msgstr "Usage: traduia-config [command] [--disable-meta-checks]"
 
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:1196
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:1211
 msgid "  (no parameters)  interactive: detects the traduia package and offers"
 msgstr "  (no parameters)  interactive: detects the traduia package and offers"
 
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:1197
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:1212
 msgid "                    Install or Remove (only Install if not installed)"
 msgstr "                    Install or Remove (only Install if not installed)"
 
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:1198
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:1213
 msgid "  install           preinstall + install traduia + postinstall"
 msgstr "  install           preinstall + install traduia + postinstall"
 
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:1199
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:1214
 msgid "  install-package   install traduia using the prepared source"
 msgstr "  install-package   install traduia using the prepared source"
 
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:1200
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:1215
 msgid ""
 "  configure         configure mode/source/Piper after packages are installed"
 msgstr ""
 "  configure         configure mode/source/Piper after packages are installed"
 
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:1201
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:1216
 msgid "  remove            ask about models/Piper + apt-get remove + cleanup"
 msgstr "  remove            ask about models/Piper + apt-get remove + cleanup"
 
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:1202
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:1217
 msgid "  preinstall        Q&A (mode/source/Piper/optimization) + markers"
 msgstr "  preinstall        Q&A (mode/source/Piper/optimization) + markers"
 
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:1203
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:1218
 msgid "  postinstall       Piper/models + web entries (zero-center)"
 msgstr "  postinstall       Piper/models + web entries (zero-center)"
 
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:1204
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:1219
 msgid "  reset-source      remove the saved installation source"
 msgstr "  reset-source      remove the saved installation source"
 
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:1205
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:1220
 msgid "  status            web entries status"
 msgstr "  status            web entries status"
 
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:1206
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:1221
 msgid "  validate <dir|url>  quick models repository validation"
 msgstr "  validate <dir|url>  quick models repository validation"
 
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:1207
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:1222
 msgid "  --mode <Client|Server>  installation mode"
 msgstr "  --mode <Client|Server>  installation mode"
 
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:1208
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:1223
 msgid "  --source <internet|path|url>  packages and models source"
 msgstr "  --source <internet|path|url>  packages and models source"
 
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:1209
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:1224
 msgid ""
 "  --piper / --no-piper   install the Piper TTS (TextToSpeech) text-to-speech "
 "reader or not"
@@ -1816,14 +1816,14 @@ msgstr ""
 "  --piper / --no-piper   install the Piper TTS (TextToSpeech) text-to-speech "
 "reader or not"
 
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:1210
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:1225
 msgid "  --disable-meta-checks  skip the LliureX metas check (web entries)"
 msgstr "  --disable-meta-checks  skip the LliureX metas check (web entries)"
 
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:1211
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:1226
 msgid "  help              this help"
 msgstr "  help              this help"
 
-#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:1281
+#: zero-lliurex-traduia.install-files/usr/sbin/traduia-config:1296
 msgid "LliureX metas check disabled (--disable-meta-checks)"
 msgstr "LliureX metas check disabled (--disable-meta-checks)"

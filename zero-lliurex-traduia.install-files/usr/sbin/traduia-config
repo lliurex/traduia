@@ -133,8 +133,9 @@ function abort_install() {
 }
 
 # ask_combobox <title> <text> <default> <option>...
-# Cancel aborts the operation. An empty answer uses the default when set;
-# otherwise the dialog is reopened until a valid option is selected.
+# On cancel returns 1 without output; the caller must abort the operation.
+# An empty answer uses the default when set; otherwise the dialog is
+# reopened until a valid option is selected.
 function ask_combobox() {
     local title="$1" text="$2" default="$3"
     shift 3
@@ -148,7 +149,7 @@ function ask_combobox() {
         fi
         ret=$?
         if [ $ret -ne 0 ]; then
-            abort_install
+            return 1
         fi
         if [ -z "$choice" ] && [ -n "$default" ]; then
             choice="$default"
@@ -424,7 +425,9 @@ ask_mode() {
 
     # Sin default: se reabre hasta que se seleccione Client o Server.
     echo "[INFO] $(_ "Asking install mode")"
-    selected="$(ask_combobox "$(_ "Mode selector")" "$(_ "Install mode:")" "" "$CLIENT_LABEL" "$SERVER_LABEL")"
+    if ! selected="$(ask_combobox "$(_ "Mode selector")" "$(_ "Install mode:")" "" "$CLIENT_LABEL" "$SERVER_LABEL")"; then
+        abort_install
+    fi
 
     # Mapeamos la selección a un valor interno neutro (en inglés)
     if [ "$selected" == "$SERVER_LABEL" ]; then
@@ -444,7 +447,9 @@ ask_optimization() {
     OPT_YES=$(_ "Optimized (experimental)")
 
     echo "[INFO] $(_ "Asking optimization mode")"
-    selected="$(ask_combobox "$OPT_TITLE" "$OPT_LABEL" "$OPT_NO" "$OPT_NO" "$OPT_YES")"
+    if ! selected="$(ask_combobox "$OPT_TITLE" "$OPT_LABEL" "$OPT_NO" "$OPT_NO" "$OPT_YES")"; then
+        abort_install
+    fi
     echo "[INFO] $(_ "Optimization mode selected:") $selected"
     if [ "$selected" == "$OPT_YES" ]; then
         echo "optimized" > "$TRADUIA_OPTIMIZE_FILE"
@@ -546,7 +551,9 @@ ask_install_source() {
 
     while [ -z "$INSTALL_SOURCE" ]; do
         echo "[INFO] $(_ "Asking installation source (GVA/USB/LAN/Upstream)")"
-        selected="$(ask_combobox "$SOURCE_TITLE" "$SOURCE_LABEL" "$SOURCE_GVA" "$SOURCE_GVA" "$SOURCE_USB" "$SOURCE_LAN" "$SOURCE_UPSTREAM")"
+        if ! selected="$(ask_combobox "$SOURCE_TITLE" "$SOURCE_LABEL" "$SOURCE_GVA" "$SOURCE_GVA" "$SOURCE_USB" "$SOURCE_LAN" "$SOURCE_UPSTREAM")"; then
+            abort_install
+        fi
 
         if [ "$selected" == "$SOURCE_GVA" ]; then
             if valid_install_repo_url "$GVA_SOURCE_URL"; then
@@ -565,8 +572,7 @@ ask_install_source() {
             fi
             while [ -z "$INSTALL_SOURCE" ]; do
                 echo "[INFO] $(_ "Asking offline repository path (USB)")"
-                selected_path=$(kdialog --title "$repo_title" --getopenfilename / "$repo_filter")
-                if [ $? -ne 0 ]; then
+                if ! selected_path=$(kdialog --title "$repo_title" --getopenfilename / "$repo_filter"); then
                     abort_install
                 fi
                 if repo_path="$(find_install_repo_root "$selected_path")"; then
@@ -579,8 +585,7 @@ ask_install_source() {
         elif [ "$selected" == "$SOURCE_LAN" ]; then
             while [ -z "$INSTALL_SOURCE" ]; do
                 echo "[INFO] $(_ "Asking offline repository URL (LAN)")"
-                raw_url=$(kdialog --inputbox "$(_ "Offline repository URL (LAN):")" "")
-                if [ $? -ne 0 ]; then
+                if ! raw_url=$(kdialog --inputbox "$(_ "Offline repository URL (LAN):")" ""); then
                     abort_install
                 fi
                 if repo_url="$(normalize_install_repo_url "$raw_url")"; then
@@ -609,7 +614,9 @@ ask_piper() {
     YES_LABEL=$(_ "Yes")
     NO_LABEL=$(_ "No")
     echo "[INFO] $(_ "Asking whether to install the Piper TTS (TextToSpeech) text-to-speech reader")"
-    selected="$(ask_combobox "$(_ "Piper TTS (TextToSpeech)")" "$(_ "Piper TTS (TextToSpeech) text-to-speech reader. Do you want to install it?")" "$YES_LABEL" "$YES_LABEL" "$NO_LABEL")"
+    if ! selected="$(ask_combobox "$(_ "Piper TTS (TextToSpeech)")" "$(_ "Piper TTS (TextToSpeech) text-to-speech reader. Do you want to install it?")" "$YES_LABEL" "$YES_LABEL" "$NO_LABEL")"; then
+        abort_install
+    fi
     if [ "$selected" == "$YES_LABEL" ]; then
         echo "yes" > "$TRADUIA_PIPER_FILE"
     else
@@ -1050,7 +1057,9 @@ do_remove() {
         KEEP_LABEL=$(_ "Keep")
         DELETE_LABEL=$(_ "Delete")
         echo "[INFO] $(_ "Asking to remove the Piper TTS (TextToSpeech) text-to-speech reader")"
-        selected="$(ask_combobox "$(_ "Remove the Piper TTS (TextToSpeech) text-to-speech reader?")" "$(_ "Do you want to remove the Piper TTS (TextToSpeech) text-to-speech reader and its voices?")" "$KEEP_LABEL" "$KEEP_LABEL" "$DELETE_LABEL")"
+        if ! selected="$(ask_combobox "$(_ "Remove the Piper TTS (TextToSpeech) text-to-speech reader?")" "$(_ "Do you want to remove the Piper TTS (TextToSpeech) text-to-speech reader and its voices?")" "$KEEP_LABEL" "$KEEP_LABEL" "$DELETE_LABEL")"; then
+            abort_install
+        fi
         if [ "$selected" == "$DELETE_LABEL" ]; then
             REMOVE_PIPER=true
         fi
@@ -1062,7 +1071,9 @@ do_remove() {
         KEEP_LABEL=$(_ "Keep")
         DELETE_LABEL=$(_ "Delete")
         echo "[INFO] $(_ "Asking remove models")"
-        selected="$(ask_combobox "$(_ "Remove models?")" "$(_ "Do you want to delete the downloaded models?")" "$KEEP_LABEL" "$KEEP_LABEL" "$DELETE_LABEL")"
+        if ! selected="$(ask_combobox "$(_ "Remove models?")" "$(_ "Do you want to delete the downloaded models?")" "$KEEP_LABEL" "$KEEP_LABEL" "$DELETE_LABEL")"; then
+            abort_install
+        fi
         if [ "$selected" == "$DELETE_LABEL" ]; then
             REMOVE_MODELS=true
         fi
@@ -1174,9 +1185,13 @@ interactive_main() {
     REMOVE_LABEL=$(_ "Remove")
     echo "[INFO] $(_ "Asking operation")"
     if $DETECTED; then
-        selected="$(ask_combobox "$(_ "TraduIA configuration")" "$(_ "What do you want to do?")" "" "$INSTALL_LABEL" "$REMOVE_LABEL")"
+        if ! selected="$(ask_combobox "$(_ "TraduIA configuration")" "$(_ "What do you want to do?")" "" "$INSTALL_LABEL" "$REMOVE_LABEL")"; then
+            abort_install
+        fi
     else
-        selected="$(ask_combobox "$(_ "TraduIA configuration")" "$(_ "What do you want to do?")" "" "$INSTALL_LABEL")"
+        if ! selected="$(ask_combobox "$(_ "TraduIA configuration")" "$(_ "What do you want to do?")" "" "$INSTALL_LABEL")"; then
+            abort_install
+        fi
     fi
     echo "[INFO] $(_ "Operation selected:") $selected"
 
