@@ -1,3 +1,11 @@
+traduia (0.9.9.7.8) jammy; urgency=medium
+
+  * Fix and unify dialog cancellation in traduia-config.
+  * Update documentation for GVA mirror and current installation flows.
+  * Clean translation catalogs and update internal installer comments.
+
+ -- M.Angel Juan <m.angel.juan@gmail.com>  Tue, 15 Dec 2026 13:55:00 +0100
+
 traduia (0.9.9.7.7) jammy; urgency=medium
 
   * Remove unused .h5 model files from generated repositories.
