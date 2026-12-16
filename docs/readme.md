@@ -62,4 +62,62 @@ USB, elegir **USB (Advanced)** en el diálogo de origen.
 > `manifest.json` o la carpeta del repositorio; también se acepta cualquier
 > fichero dentro del repo (por ejemplo `debs/<codename>/Packages`).
 
+## 3. Despliegue masivo (varios centros y equipos)
+
+Para desplegar TraduIA en varios centros, con varios equipos en cada uno:
+
+- **Un servidor TraduIA por área de conectividad**: instalar **TraduIA
+  servidor** (incluye los modelos).
+- **Resto de equipos como clientes**: instalar **TraduIA cliente** y, si se
+  necesita lectura en voz alta local, Piper. Los clientes no descargan
+  modelos y usan el servidor TraduIA del área.
+
+El repositorio GVA copiado al USB (sección 1, opción A) se puede montar en
+un equipo del centro y servir por HTTP para todos los equipos del área:
+
+    cd /media/usuario/USB/traduia
+    python3 -m http.server -d . 8080
+
+En cada equipo, al elegir el origen en `traduia-config`, seleccionar
+**LAN (Advanced)** e indicar `<ip-del-equipo>:8080` (por ejemplo,
+`192.168.1.10:8080`). Así el repositorio se sirve desde un único equipo del
+área y los modelos solo se descargan en el servidor, sin copiar el USB ni
+salir a Internet en cada equipo.
+
+Si el equipo que sirve el repositorio es también el servidor TraduIA, usar
+un puerto distinto del `8000` de TraduIA. El servidor HTTP del repositorio
+solo es necesario durante el despliegue.
+
+### Instalación por consola
+
+En un equipo que ya disponga de `traduia-config` (paquete
+`zero-lliurex-traduia`), se puede ejecutar el mismo flujo que usa
+zero-center desde la consola.
+
+Cliente:
+
+    sudo traduia-config install --mode Client \
+      --source http://192.168.1.10:8080 --piper
+
+Servidor:
+
+    sudo traduia-config install --mode Server \
+      --source http://192.168.1.10:8080 --no-piper
+
+- `--source` admite una URL, una ruta local o `internet`.
+- `--piper` instala Piper y todas las voces; `--no-piper` lo omite.
+- En modo Servidor se seguirá preguntando la optimización de modelos
+  (Marian/Optimized) si no hay una elección previa.
+- Añadir `--disable-meta-checks` si no hay metas de LliureX instaladas y
+  se quiere configurar la tarjeta de Firefox.
+
+La secuencia equivalente ejecutando las fases del script de zero-center por
+separado sería, por ejemplo para un cliente:
+
+    sudo traduia-config reset-source
+    sudo traduia-config preinstall --mode Client \
+      --source http://192.168.1.10:8080 --piper
+    sudo traduia-config install-package
+    sudo traduia-config postinstall
+
 Guía completa: [`howto-export-models.md`](howto-export-models.md).
