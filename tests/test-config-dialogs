@@ -41,6 +41,7 @@ run_case() {
     set +e
     CASE_OUT="$(
         TMPDIR="$dir" \
+        TRADUIA_UI=kdialog \
         FAKE_RESPONSES="$dir/responses" \
         FAKE_COUNT="$dir/count" \
         FUNCS="$funcs" BODY="$body" \
@@ -211,6 +212,34 @@ run_case interactive_cancel '1|' '
 expect_rc interactive_cancel 1
 expect_calls interactive_cancel 1
 expect_contains interactive_cancel "Installation cancelled"
+
+# 11. Default de Piper en Servidor: No.
+run_case piper_server_default '0|' '
+    mode=Server
+    dpkg-query() { return 1; }
+    ask_piper
+    cat "$TRADUIA_PIPER_FILE"
+'
+expect_rc piper_server_default 0
+expect_contains piper_server_default "no"
+
+# 12. Default de Piper en Cliente: Sí.
+run_case piper_client_default '0|' '
+    mode=Client
+    dpkg-query() { return 1; }
+    ask_piper
+    cat "$TRADUIA_PIPER_FILE"
+'
+expect_rc piper_client_default 0
+expect_contains piper_client_default "yes"
+
+# 13. Default de optimización: Marian (marcador marian).
+run_case opt_default '0|' '
+    ask_optimization
+    cat "$TRADUIA_OPTIMIZE_FILE"
+'
+expect_rc opt_default 0
+expect_contains opt_default "marian"
 
 if [ "$fail" -ne 0 ]; then
     echo "FAIL: hay errores en los diálogos de traduia-config" >&2
