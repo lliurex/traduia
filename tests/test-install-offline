@@ -1,0 +1,193 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+# Tests del bootstrap de install-offline.sh sin root ni apt reales:
+# se simulan id/apt-get y traduia-config, y se comprueba el reenvio de
+# opciones a traduia-config y los paquetes base instalados.
+
+TESTS_DIR="$(cd "$(dirname "$0")" && pwd)"
+REPO_DIR="$(dirname "$TESTS_DIR")"
+SCRIPT="$REPO_DIR/install-offline.sh"
+
+export LC_ALL=C
+export LANGUAGE=en
+
+CODENAME="$(. /etc/os-release 2>/dev/null; echo "${VERSION_CODENAME:-}")"
+
+TMP="$(mktemp -d)"
+trap 'rm -rf -- "$TMP"' EXIT
+
+fail=0
+note_fail() { echo "FAIL: $*" >&2; fail=1; }
+
+REPO="$TMP/repo"
+mkdir -p "$REPO/debs/$CODENAME" "$TMP/bin" "$TMP/tmp"
+cp "$SCRIPT" "$REPO/install-offline.sh"
+chmod +x "$REPO/install-offline.sh"
+: > "$REPO/debs/$CODENAME/Packages"
+printf 'zero-lliurex-traduia\nzero-lliurex-piper-tts-server\n' \
+    > "$REPO/debs-$CODENAME.txt"
+
+cat > "$TMP/bin/id" <<'STUB'
+#!/bin/sh
+echo 0
+STUB
+cat > "$TMP/bin/apt-get" <<'STUB'
+#!/bin/sh
+printf '%s\n' "$*" >> "$APT_LOG"
+exit 0
+STUB
+cat > "$TMP/fake-traduia-config" <<'STUB'
+#!/bin/sh
+for arg in "$@"; do
+    printf '%s\n' "$arg" > "$CFG_LOG.tmp"
+    cat "$CFG_LOG" >> "$CFG_LOG.tmp" 2>/dev/null || true
+    mv "$CFG_LOG.tmp" "$CFG_LOG"
+done
+exit 0
+STUB
+chmod +x "$TMP/bin/id" "$TMP/bin/apt-get" "$TMP/fake-traduia-config"
+
+OUT=""
+RC=0
+CFG_LOG=""
+APT_LOG=""
+
+run_offline() {
+    local name="$1"; shift
+    CFG_LOG="$TMP/cfg-$name.log"
+    APT_LOG="$TMP/apt-$name.log"
+    : > "$CFG_LOG"
+    : > "$APT_LOG"
+    set +e
+    OUT="$(
+        PATH="$TMP/bin:$PATH" \
+        TMPDIR="$TMP/tmp" \
+        APT_LOG="$APT_LOG" \
+        CFG_LOG="$CFG_LOG" \
+        TRADUIA_CONFIG_BIN="$TMP/fake-traduia-config" \
+        bash "$REPO/install-offline.sh" "$@" 2>&1
+    )"
+    RC=$?
+    set -e
+}
+
+# fake-traduia-config escribe los argumentos en orden inverso; se normaliza
+# con tac para poder comparar la linea de argumentos.
+cfg_args() {
+    [ -s "$CFG_LOG" ] && tac "$CFG_LOG" || true
+}
+
+expect_rc() {
+    local name="$1" expected="$2"
+    if [ "$RC" -ne "$expected" ]; then
+        note_fail "$name: exit $RC, esperado $expected"
+        printf '  output: %s\n' "$OUT" >&2
+    fi
+}
+
+expect_out() {
+    local name="$1" needle="$2"
+    case "$OUT" in
+        *"$needle"*) ;;
+        *) note_fail "$name: falta '$needle' en la salida"; printf '  output: %s\n' "$OUT" >&2 ;;
+    esac
+}
+
+expect_args() {
+    local name="$1"; shift
+    local expected got
+    expected="$(printf '%s\n' "$@")"
+    got="$(cfg_args)"
+    if [ "$got" != "$expected" ]; then
+        note_fail "$name: argumentos incorrectos"
+        printf '  esperado:\n%s\n  obtenido:\n%s\n' "$expected" "$got" >&2
+    fi
+}
+
+# 1) Ayuda: opciones nuevas y sin opciones eliminadas.
+run_offline help --help
+expect_rc help 0
+expect_out help "--client"
+expect_out help "--optimization yes|no"
+expect_out help "--yes"
+for old in --all --with-piper --without-piper --run-config --no-run-config; do
+    case "$OUT" in
+        *"$old"*) note_fail "help: aparece opcion eliminada $old" ;;
+    esac
+done
+
+# 2) Errores de opciones y validacion temprana.
+run_offline badopt --desconocida
+[ "$RC" -ne 0 ] || note_fail "badopt: deberia fallar"
+expect_out badopt "Opción desconocida"
+
+run_offline oldall --all
+[ "$RC" -ne 0 ] || note_fail "oldall: --all deberia fallar"
+expect_out oldall "Opción desconocida"
+
+run_offline badmode --client --server
+[ "$RC" -ne 0 ] || note_fail "badmode: --client --server deberia fallar"
+expect_out badmode "incompatibles"
+
+run_offline badpiper --piper --no-piper
+[ "$RC" -ne 0 ] || note_fail "badpiper: --piper --no-piper deberia fallar"
+expect_out badpiper "incompatibles"
+
+run_offline badoptval --optimization maybe
+[ "$RC" -ne 0 ] || note_fail "badoptval: optimizacion invalida deberia fallar"
+expect_out badoptval "Valor inválido"
+
+run_offline yesnomode --yes
+[ "$RC" -ne 0 ] || note_fail "yesnomode: --yes sin modo deberia fallar"
+expect_out yesnomode "es necesario indicar --client o --server"
+
+# 3) Bootstrap sin opciones: solo los dos paquetes zero-lliurex-* y
+#    delegacion con --text install --source <repo>.
+run_offline noargs
+expect_rc noargs 0
+expect_args noargs --text install --source "$REPO"
+python3 - "$APT_LOG" <<'PY'
+import sys
+lines = [l.strip() for l in open(sys.argv[1]) if l.strip()]
+installs = [l for l in lines if " install " in f" {l} "]
+if not installs:
+    print("FAIL: no se llamo a apt-get install", file=sys.stderr)
+    sys.exit(1)
+tokens = installs[-1].split()
+for pkg in ("zero-lliurex-traduia", "zero-lliurex-piper-tts-server"):
+    if pkg not in tokens:
+        print(f"FAIL: falta paquete base {pkg}: {installs[-1]}", file=sys.stderr)
+        sys.exit(1)
+if "traduia" in tokens:
+    print(f"FAIL: el bootstrap no debe instalar traduia directamente: {installs[-1]}", file=sys.stderr)
+    sys.exit(1)
+PY
+if [ "$?" -ne 0 ]; then note_fail "noargs: paquetes base incorrectos"; fi
+
+# 4) Reenvio de combinaciones de opciones.
+run_offline client_yes --client --yes
+expect_rc client_yes 0
+expect_args client_yes --text install --source "$REPO" --mode Client --yes
+
+run_offline server_yes --server --yes
+expect_rc server_yes 0
+expect_args server_yes --text install --source "$REPO" --mode Server --yes
+
+run_offline server_piper_opt_yes --server --piper --optimization yes --yes
+expect_rc server_piper_opt_yes 0
+expect_args server_piper_opt_yes --text install --source "$REPO" --mode Server --piper --optimization yes --yes
+
+run_offline client_nopiper_opt_no --client --no-piper --optimization no
+expect_rc client_nopiper_opt_no 0
+expect_args client_nopiper_opt_no --text install --source "$REPO" --mode Client --no-piper --optimization no
+
+run_offline server_plain --server
+expect_rc server_plain 0
+expect_args server_plain --text install --source "$REPO" --mode Server
+
+if [ "$fail" -ne 0 ]; then
+    echo "test-install-offline: FALLOS" >&2
+    exit 1
+fi
+echo "test-install-offline: OK"

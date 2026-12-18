@@ -189,6 +189,26 @@ else:
             if missing:
                 bad(f"DENIED_OUT_DIRS no incluye árboles protegidos: {missing}")
 
+# 6) Lista canonica de archivos raiz identica en generador, verificador e instalador.
+ro_root_sets = {}
+for name, src in FILES.items():
+    found = re.findall(r"ROOT_FILES\s*=\s*\(([^)]*)\)", src, re.S)
+    if not found:
+        bad(f"ROOT_FILES no encontrada en {name}")
+        continue
+    for raw in found:
+        vals = tuple(re.findall(r'"([^"]+)"', raw))
+        ro_root_sets.setdefault(vals, []).append(name)
+if len(ro_root_sets) > 1:
+    bad(f"ROOT_FILES difiere entre ficheros: {[v for v in ro_root_sets.values()]}")
+elif ro_root_sets:
+    roots = next(iter(ro_root_sets))
+    if "copy-traduia-mirror.sh" not in roots:
+        bad("ROOT_FILES no incluye copy-traduia-mirror.sh")
+    if "verify-models.py" not in roots or "install-offline.sh" not in roots:
+        bad("ROOT_FILES no incluye los archivos raiz basicos")
+    print(f"ok: ROOT_FILES coherente en {sum(len(v) for v in ro_root_sets.values())} ubicaciones")
+
 print("parity: OK" if fail == 0 else "parity: FALLOS")
 sys.exit(fail)
 PY

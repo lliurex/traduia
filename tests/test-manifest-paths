@@ -266,7 +266,30 @@ if ! grep -qiE 'unexpected path|ignorad|ignored' "$TMP/imt.out" 2>/dev/null; the
     note_fail "install-models-traduia no avisó de rutas desconocidas"
 fi
 
-# 15) Canario: nada debe haberse borrado ni escrito en el directorio externo.
+# 15) Archivo raíz copy-traduia-mirror.sh reconocido sin aviso en todos.
+r="$TMP/root-helper"; make_valid_repo "$r"
+printf '#!/bin/sh\n' > "$r/copy-traduia-mirror.sh"
+python3 - "$r/manifest.json" <<'PY'
+import hashlib, json, os, sys
+p = sys.argv[1]
+repo = os.path.dirname(p)
+m = json.load(open(p))
+f = os.path.join(repo, "copy-traduia-mirror.sh")
+m["files"].append({"path": "copy-traduia-mirror.sh", "size": os.path.getsize(f),
+                   "sha256": hashlib.sha256(open(f, "rb").read()).hexdigest()})
+json.dump(m, open(p, "w"))
+PY
+expect_config_accept "$r"
+expect_install_accept "$r"
+if grep -qiE 'unexpected path' "$TMP/imt.out" 2>/dev/null; then
+    note_fail "install-models-traduia avisó de copy-traduia-mirror.sh como desconocido"
+fi
+expect_verify_accept "$r"
+if grep -qiE 'unexpected path' "$TMP/verify.out" 2>/dev/null; then
+    note_fail "traduia-verify-models avisó de copy-traduia-mirror.sh como desconocido"
+fi
+
+# 16) Canario: nada debe haberse borrado ni escrito en el directorio externo.
 [ -f "$TMP/outside/canary" ] || note_fail "el canario externo desapareció"
 extra="$(find "$TMP/outside" -mindepth 1 -maxdepth 1 ! -name canary ! -name data-repo | head -n 1)"
 [ -z "$extra" ] || note_fail "aparecieron ficheros en el directorio externo: $extra"

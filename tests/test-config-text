@@ -1,0 +1,402 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+# Tests del backend de texto y de las opciones --yes/--optimization de
+# traduia-config. Sin root, sin red y sin kdialog: se extraen las funciones
+# del script y se alimenta stdin con las respuestas.
+
+TESTS_DIR="$(cd "$(dirname "$0")" && pwd)"
+REPO_DIR="$(dirname "$TESTS_DIR")"
+CONFIG="$REPO_DIR/zero-lliurex-traduia.install-files/usr/sbin/traduia-config"
+
+export LC_ALL=C
+export LANGUAGE=en
+
+TMP="$(mktemp -d)"
+trap 'rm -rf -- "$TMP"' EXIT
+
+FUNCS="$TMP/functions.sh"
+awk '/^ARGS=\(\)$/{exit} {print}' "$CONFIG" > "$FUNCS"
+FUNCS_MODELS="$TMP/functions-models.sh"
+sed 's|/opt/ai/traduia/models|"$TEST_MODELS_DIR"|g' "$FUNCS" > "$FUNCS_MODELS"
+
+CODENAME="$(. /etc/os-release 2>/dev/null; echo "${VERSION_CODENAME:-}")"
+
+fail=0
+note_fail() { echo "FAIL: $*" >&2; fail=1; }
+
+CASE_OUT=""
+CASE_RC=0
+CASE_DIR=""
+
+# run_text_case <name> <stdin-text> <body> [funcs]
+run_text_case() {
+    local name="$1" input="$2" body="$3" funcs="${4:-$FUNCS}"
+    local dir="$TMP/$name"
+    mkdir -p "$dir"
+    printf '%s' "$input" > "$dir/stdin"
+
+    set +e
+    CASE_OUT="$(
+        TMPDIR="$dir" TRADUIA_UI=text FUNCS="$funcs" BODY="$body" \
+        bash -c '
+            set +e
+            source "$FUNCS"
+            eval "$BODY"
+        ' < "$dir/stdin" 2>&1
+    )"
+    CASE_RC=$?
+    set -e
+    CASE_DIR="$dir"
+}
+
+expect_rc() {
+    local name="$1" expected="$2"
+    if [ "$CASE_RC" -ne "$expected" ]; then
+        note_fail "$name: exit $CASE_RC, esperado $expected"
+        printf '  output: %s\n' "$CASE_OUT" >&2
+    fi
+}
+
+expect_contains() {
+    local name="$1" needle="$2"
+    case "$CASE_OUT" in
+        *"$needle"*) ;;
+        *) note_fail "$name: falta '$needle' en la salida"; printf '  output: %s\n' "$CASE_OUT" >&2 ;;
+    esac
+}
+
+expect_not_contains() {
+    local name="$1" needle="$2"
+    case "$CASE_OUT" in
+        *"$needle"*)
+            note_fail "$name: no debería aparecer '$needle' en la salida"
+            printf '  output: %s\n' "$CASE_OUT" >&2
+            ;;
+    esac
+}
+
+expect_marker() {
+    local name="$1" file="$2" expected="$3"
+    if [ ! -f "$file" ]; then
+        note_fail "$name: no existe marcador $file"
+        return
+    fi
+    local got
+    got="$(cat "$file")"
+    if [ "$got" != "$expected" ]; then
+        note_fail "$name: marcador $(basename "$file")='$got', esperado '$expected'"
+    fi
+}
+
+expect_no_marker() {
+    local name="$1" file="$2"
+    if [ -e "$file" ]; then
+        note_fail "$name: no debería existir $file"
+    fi
+}
+
+make_repo() {
+    local dir="$1" with_manifest="$2"
+    mkdir -p "$dir/debs/$CODENAME"
+    : > "$dir/debs/$CODENAME/Packages"
+    if [ "$with_manifest" = yes ]; then
+        cat > "$dir/manifest.json" <<'JSON'
+{"version":1,"mode":"marian","files":[{"path":"marian/opus-mt-es-en/model.bin","size":1,"sha256":"0000000000000000000000000000000000000000000000000000000000000000"}]}
+JSON
+    fi
+}
+
+# --- ask_combobox: numeros, default, cancelar, EOF y stdout limpio --------
+run_text_case combobox_default $'\n' \
+    'out="$(ask_combobox "Titulo" "Elige" "Yes" "Yes" "No")"; printf "RC=%s OUT=%s\n" "$?" "$out"'
+expect_rc combobox_default 0
+expect_contains combobox_default "OUT=Yes"
+expect_contains combobox_default "Yes [default]"
+
+run_text_case combobox_number $'2\n' \
+    'out="$(ask_combobox "Titulo" "Elige" "Yes" "Yes" "No")"; printf "RC=%s OUT=%s\n" "$?" "$out"'
+expect_rc combobox_number 0
+expect_contains combobox_number "OUT=No"
+
+run_text_case combobox_invalid $'x\n1\n' \
+    'out="$(ask_combobox "Titulo" "Elige" "" "Uno" "Dos")"; printf "RC=%s OUT=%s\n" "$?" "$out"'
+expect_rc combobox_invalid 0
+expect_contains combobox_invalid "OUT=Uno"
+expect_contains combobox_invalid "Invalid option."
+
+run_text_case combobox_cancel $'c\n' \
+    'out="$(ask_combobox "Titulo" "Elige" "Yes" "Yes" "No")"; rc=$?; printf "RC=%s OUT=%s\n" "$rc" "$out"'
+expect_rc combobox_cancel 0
+expect_contains combobox_cancel "RC=1 OUT="
+
+run_text_case combobox_eof '' \
+    'out="$(ask_combobox "Titulo" "Elige" "Yes" "Yes" "No")"; rc=$?; printf "RC=%s OUT=%s\n" "$rc" "$out"'
+expect_rc combobox_eof 0
+expect_contains combobox_eof "RC=1 OUT="
+
+# Solo la respuesta debe ir por stdout; menu/prompt van por stderr.
+mkdir -p "$TMP/stdout"
+STDOUT_ONLY="$(
+    printf '2\n' | TMPDIR="$TMP/stdout" TRADUIA_UI=text FUNCS="$FUNCS" \
+    bash -c 'source "$FUNCS"; ask_combobox "Titulo" "Elige" "" "Uno" "Dos"' \
+    2>"$TMP/stdout.err"
+)"
+if [ "$STDOUT_ONLY" != "Dos" ]; then
+    note_fail "ask_combobox stdout contiene '${STDOUT_ONLY}', esperado 'Dos'"
+fi
+if ! grep -q 'Titulo' "$TMP/stdout.err"; then
+    note_fail "ask_combobox no mostro el menu por stderr"
+fi
+
+# --- ask_mode: modo obligatorio y cancelacion -----------------------------
+run_text_case mode_empty_then_server $'\n2\n' \
+    'ask_mode; printf "MODE=%s\n" "$mode"'
+expect_rc mode_empty_then_server 0
+expect_contains mode_empty_then_server "MODE=Server"
+expect_contains mode_empty_then_server "Invalid option."
+expect_marker mode_empty_then_server "$CASE_DIR/.traduia_install_mode" Server
+
+run_text_case mode_cancel $'c\n' 'ask_mode'
+expect_rc mode_cancel 1
+expect_contains mode_cancel "Installation cancelled"
+expect_no_marker mode_cancel "$CASE_DIR/.traduia_install_mode"
+
+# --- ask_piper: defaults por modo, ya instalado y --yes -------------------
+run_text_case piper_server_default $'\n' \
+    'mode=Server; dpkg-query() { return 1; }; ask_piper; printf "PIPER=%s\n" "$(cat "$TRADUIA_PIPER_FILE")"'
+expect_rc piper_server_default 0
+expect_contains piper_server_default "PIPER=no"
+expect_marker piper_server_default "$CASE_DIR/.traduia_install_piper" no
+
+run_text_case piper_client_default $'\n' \
+    'mode=Client; dpkg-query() { return 1; }; ask_piper; printf "PIPER=%s\n" "$(cat "$TRADUIA_PIPER_FILE")"'
+expect_rc piper_client_default 0
+expect_contains piper_client_default "PIPER=yes"
+
+run_text_case piper_installed '' \
+    'dpkg-query() { printf "install ok installed\n"; }; ask_piper; printf "PIPER=%s\n" "$(cat "$TRADUIA_PIPER_FILE")"'
+expect_rc piper_installed 0
+expect_contains piper_installed "PIPER=no"
+expect_contains piper_installed "keeping the current voices"
+
+run_text_case piper_yes_server '' \
+    'mode=Server; CLI_YES=true; dpkg-query() { return 1; }; ask_piper; printf "PIPER=%s\n" "$(cat "$TRADUIA_PIPER_FILE")"'
+expect_rc piper_yes_server 0
+expect_contains piper_yes_server "PIPER=no"
+
+run_text_case piper_yes_client '' \
+    'mode=Client; CLI_YES=true; dpkg-query() { return 1; }; ask_piper; printf "PIPER=%s\n" "$(cat "$TRADUIA_PIPER_FILE")"'
+expect_rc piper_yes_client 0
+expect_contains piper_yes_client "PIPER=yes"
+
+# --- ask_optimization: default Marian, Optimized y cancelar --------------
+run_text_case opt_default $'\n' \
+    'ask_optimization; printf "OPT=%s\n" "$(cat "$TRADUIA_OPTIMIZE_FILE")"'
+expect_rc opt_default 0
+expect_contains opt_default "OPT=marian"
+
+run_text_case opt_yes $'2\n' \
+    'ask_optimization; printf "OPT=%s\n" "$(cat "$TRADUIA_OPTIMIZE_FILE")"'
+expect_rc opt_yes 0
+expect_contains opt_yes "OPT=optimized"
+
+run_text_case opt_cancel $'c\n' 'ask_optimization'
+expect_rc opt_cancel 1
+expect_contains opt_cancel "Installation cancelled"
+expect_no_marker opt_cancel "$CASE_DIR/.traduia_optimize_model"
+
+# --- Origen en modo texto: GVA por defecto, USB fichero/directorio, LAN ---
+REPO_SRV="$TMP/repo-server"
+make_repo "$REPO_SRV" yes
+MANIFEST_SRV="$REPO_SRV/manifest.json"
+REPO_CLI="$TMP/repo-client"
+make_repo "$REPO_CLI" no
+
+run_text_case source_gva_default $'\n' \
+    'valid_install_repo_url() { return 0; }; mode=Client; ask_install_source; printf "SOURCE=%s\n" "$(cat "$TRADUIA_SOURCE_FILE")"'
+expect_rc source_gva_default 0
+expect_contains source_gva_default "SOURCE=http://lliurex.net/recursos/ai/traduia"
+
+run_text_case source_usb_manifest $'2\n'"$MANIFEST_SRV"$'\n' \
+    "mode=Server; ask_install_source; printf 'SOURCE=%s\n' \"\$(cat \"\$TRADUIA_SOURCE_FILE\")\""
+expect_rc source_usb_manifest 0
+expect_contains source_usb_manifest "SOURCE=$REPO_SRV"
+
+run_text_case source_usb_dir $'2\n'"$REPO_SRV"$'\n' \
+    "mode=Server; ask_install_source; printf 'SOURCE=%s\n' \"\$(cat \"\$TRADUIA_SOURCE_FILE\")\""
+expect_rc source_usb_dir 0
+expect_contains source_usb_dir "SOURCE=$REPO_SRV"
+
+run_text_case source_usb_invalid_then_valid $'2\n'"$TMP/no-existe"$'\n'"$MANIFEST_SRV"$'\n' \
+    "mode=Server; ask_install_source; printf 'SOURCE=%s\n' \"\$(cat \"\$TRADUIA_SOURCE_FILE\")\""
+expect_rc source_usb_invalid_then_valid 0
+expect_contains source_usb_invalid_then_valid "The repository is not valid:"
+expect_contains source_usb_invalid_then_valid "SOURCE=$REPO_SRV"
+
+run_text_case source_usb_client_no_manifest $'2\n'"$REPO_CLI"$'\n' \
+    "mode=Client; ask_install_source; printf 'SOURCE=%s\n' \"\$(cat \"\$TRADUIA_SOURCE_FILE\")\""
+expect_rc source_usb_client_no_manifest 0
+expect_contains source_usb_client_no_manifest "SOURCE=$REPO_CLI"
+
+REPO_BAD_MANIFEST="$TMP/repo-bad-manifest"
+make_repo "$REPO_BAD_MANIFEST" yes
+printf '{}\n' > "$REPO_BAD_MANIFEST/manifest.json"
+run_text_case source_usb_invalid_manifest $'2\n'"$REPO_BAD_MANIFEST"$'\nc\n' \
+    'mode=Server; ask_install_source'
+expect_rc source_usb_invalid_manifest 1
+expect_contains source_usb_invalid_manifest "The repository is not valid:"
+expect_contains source_usb_invalid_manifest "Installation cancelled"
+expect_no_marker source_usb_invalid_manifest "$CASE_DIR/.traduia_models_source"
+
+run_text_case source_lan $'3\nhttp://192.168.1.10:8080\n' \
+    'normalize_install_repo_url() { printf "http://192.168.1.10:8080\n"; return 0; }; mode=Client; ask_install_source; printf "SOURCE=%s\n" "$(cat "$TRADUIA_SOURCE_FILE")"'
+expect_rc source_lan 0
+expect_contains source_lan "SOURCE=http://192.168.1.10:8080"
+
+run_text_case source_path_cancel $'2\nc\n' 'mode=Server; ask_install_source'
+expect_rc source_path_cancel 1
+expect_contains source_path_cancel "Installation cancelled"
+expect_no_marker source_path_cancel "$CASE_DIR/.traduia_models_source"
+
+# --- do_preinstall: --yes, defaults y --optimization ----------------------
+run_text_case preinstall_yes_client '' \
+    'require_root() { :; }; prepare_apt_env() { return 0; }; dpkg-query() { return 1; }; CLI_MODE=Client; CLI_SOURCE=internet; CLI_YES=true; CLI_PIPER=""; CLI_OPTIMIZATION=""; do_preinstall >/dev/null; printf "MODE=%s PIPER=%s OPT=%s\n" "$(cat "$TRADUIA_MODE_FILE")" "$(cat "$TRADUIA_PIPER_FILE")" "$([ -f "$TRADUIA_OPTIMIZE_FILE" ] && cat "$TRADUIA_OPTIMIZE_FILE" || echo none)"'
+expect_rc preinstall_yes_client 0
+expect_contains preinstall_yes_client "MODE=Client PIPER=yes OPT=none"
+
+run_text_case preinstall_yes_server '' \
+    'require_root() { :; }; prepare_apt_env() { return 0; }; dpkg-query() { return 1; }; CLI_MODE=Server; CLI_SOURCE=internet; CLI_YES=true; CLI_PIPER=""; CLI_OPTIMIZATION=""; do_preinstall >/dev/null; printf "MODE=%s PIPER=%s OPT=%s\n" "$(cat "$TRADUIA_MODE_FILE")" "$(cat "$TRADUIA_PIPER_FILE")" "$(cat "$TRADUIA_OPTIMIZE_FILE")"'
+expect_rc preinstall_yes_server 0
+expect_contains preinstall_yes_server "MODE=Server PIPER=no OPT=marian"
+
+run_text_case preinstall_yes_no_mode '' \
+    'require_root() { :; }; prepare_apt_env() { return 0; }; CLI_MODE=""; CLI_YES=true; do_preinstall; printf "RC=%s\n" "$?"'
+expect_rc preinstall_yes_no_mode 0
+expect_contains preinstall_yes_no_mode "RC=1"
+expect_contains preinstall_yes_no_mode "Option --yes requires --mode"
+
+run_text_case preinstall_opt_no_overwrites '' \
+    'require_root() { :; }; prepare_apt_env() { return 0; }; echo optimized > "$TRADUIA_OPTIMIZE_FILE"; CLI_MODE=Server; CLI_SOURCE=internet; CLI_PIPER=no; CLI_OPTIMIZATION=no; CLI_YES=false; do_preinstall >/dev/null; printf "OPT=%s\n" "$(cat "$TRADUIA_OPTIMIZE_FILE")"'
+expect_rc preinstall_opt_no_overwrites 0
+expect_contains preinstall_opt_no_overwrites "OPT=marian"
+
+run_text_case preinstall_opt_yes '' \
+    'require_root() { :; }; prepare_apt_env() { return 0; }; CLI_MODE=Server; CLI_SOURCE=internet; CLI_PIPER=no; CLI_OPTIMIZATION=yes; CLI_YES=false; do_preinstall >/dev/null; printf "OPT=%s\n" "$(cat "$TRADUIA_OPTIMIZE_FILE")"'
+expect_rc preinstall_opt_yes 0
+expect_contains preinstall_opt_yes "OPT=optimized"
+
+run_text_case preinstall_opt_client_ignored '' \
+    'require_root() { :; }; prepare_apt_env() { return 0; }; CLI_MODE=Client; CLI_SOURCE=internet; CLI_PIPER=no; CLI_OPTIMIZATION=yes; CLI_YES=true; do_preinstall >/dev/null; if [ -e "$TRADUIA_OPTIMIZE_FILE" ]; then echo OPT_PRESENT; else echo OPT_ABSENT; fi'
+expect_rc preinstall_opt_client_ignored 0
+expect_contains preinstall_opt_client_ignored "OPT_ABSENT"
+
+# Marcadores residuales de una ejecución interrumpida: do_preinstall debe
+# limpiarlos antes de preguntar y no reutilizar modo/piper/origen/optimización.
+run_text_case preinstall_stale_markers $'2\n\n\n\n' \
+    'require_root() { :; }; prepare_apt_env() { return 0; }; valid_install_repo_url() { return 0; }; dpkg-query() { return 1; }; printf "Client\n" > "$TRADUIA_MODE_FILE"; printf "optimized\n" > "$TRADUIA_OPTIMIZE_FILE"; printf "yes\n" > "$TRADUIA_PIPER_FILE"; printf "internet\n" > "$TRADUIA_SOURCE_FILE"; mkdir -p "$TMPDIR/apt-stale"; touch "$TMPDIR/apt-stale/x"; printf "%s\n" "$TMPDIR/apt-stale" > "$TRADUIA_APT_ENV"; CLI_MODE=""; CLI_SOURCE=""; CLI_PIPER=""; CLI_OPTIMIZATION=""; CLI_YES=false; do_preinstall; printf "MODE=%s PIPER=%s OPT=%s SRC=%s APT=%s\n" "$(cat "$TRADUIA_MODE_FILE")" "$(cat "$TRADUIA_PIPER_FILE")" "$(cat "$TRADUIA_OPTIMIZE_FILE")" "$(cat "$TRADUIA_SOURCE_FILE")" "$([ -e "$TMPDIR/apt-stale" ] && echo present || echo absent)"'
+expect_rc preinstall_stale_markers 0
+expect_contains preinstall_stale_markers "Asking install mode"
+expect_contains preinstall_stale_markers "MODE=Server PIPER=no OPT=marian SRC=http://lliurex.net/recursos/ai/traduia APT=absent"
+
+# abort_install debe limpiar el entorno apt antes de borrar su marcador.
+run_text_case abort_cleans_apt_env '' \
+    'mkdir -p "$TMPDIR/apt-stale"; touch "$TMPDIR/apt-stale/x"; printf "%s\n" "$TMPDIR/apt-stale" > "$TRADUIA_APT_ENV"; printf "Client\n" > "$TRADUIA_MODE_FILE"; abort_install'
+expect_rc abort_cleans_apt_env 1
+expect_contains abort_cleans_apt_env "Installation cancelled"
+if [ -e "$CASE_DIR/apt-stale" ]; then
+    note_fail "abort_cleans_apt_env: no limpio el directorio apt temporal"
+fi
+expect_no_marker abort_cleans_apt_env "$CASE_DIR/.traduia_apt_env"
+expect_no_marker abort_cleans_apt_env "$CASE_DIR/.traduia_install_mode"
+
+# --- interactive_main y remove en modo texto ------------------------------
+run_text_case interactive_cancel $'c\n' \
+    'require_root() { :; }; dpkg() { return 1; }; interactive_main'
+expect_rc interactive_cancel 1
+expect_contains interactive_cancel "Installation cancelled"
+
+run_text_case remove_cancel $'c\n' \
+    'require_root() { :; }; dpkg-query() { printf "install ok installed\n"; }; apt-get() { echo APT_CALLED >&2; return 99; }; do_remove' \
+    "$FUNCS_MODELS"
+expect_rc remove_cancel 1
+expect_contains remove_cancel "Installation cancelled"
+expect_not_contains remove_cancel "APT_CALLED"
+
+# --- Ctrl+C (SIGINT) mientras se espera una respuesta de texto --------
+if ! python3 - "$FUNCS" "$TMP/sigint" <<'PY'
+import os
+import signal
+import subprocess
+import sys
+import time
+
+funcs, case_dir = sys.argv[1], sys.argv[2]
+os.makedirs(case_dir, exist_ok=True)
+script = f'''
+set +e
+source "{funcs}"
+TRADUIA_UI_MODE=text
+trap 'on_interrupt' INT TERM
+sel="$(ask_combobox "Titulo" "Elige" "" "Uno" "Dos")"
+echo "SEL=$sel"
+'''
+env = os.environ.copy()
+env["TMPDIR"] = case_dir
+proc = subprocess.Popen(
+    ["bash", "-c", script],
+    stdin=subprocess.PIPE,
+    stdout=subprocess.PIPE,
+    stderr=subprocess.PIPE,
+    text=True,
+    env=env,
+)
+time.sleep(0.3)
+proc.send_signal(signal.SIGINT)
+try:
+    out, err = proc.communicate(timeout=5)
+except subprocess.TimeoutExpired:
+    proc.kill()
+    out, err = proc.communicate()
+    print("SIGINT: timeout", file=sys.stderr)
+    sys.exit(1)
+combined = out + err
+if proc.returncode != 1:
+    print(f"SIGINT: exit {proc.returncode}, esperado 1: {combined!r}", file=sys.stderr)
+    sys.exit(1)
+if "Installation cancelled" not in combined:
+    print(f"SIGINT: falta mensaje de cancelacion: {combined!r}", file=sys.stderr)
+    sys.exit(1)
+if "SEL=" in combined:
+    print(f"SIGINT: no debe continuar tras cancelar: {combined!r}", file=sys.stderr)
+    sys.exit(1)
+PY
+then
+    note_fail "Ctrl+C en modo texto no ejecuto la cancelacion esperada"
+fi
+
+# --- Parser CLI: ayuda y validacion de --optimization --------------------
+HELP_OUT="$(TRADUIA_CONFIG_LOG="$TMP/help.log" bash "$CONFIG" --help 2>&1)"
+for opt in --optimization --yes --text; do
+    case "$HELP_OUT" in
+        *"$opt"*) ;;
+        *) note_fail "help: falta $opt" ;;
+    esac
+done
+set +e
+BAD_OUT="$(TRADUIA_CONFIG_LOG="$TMP/bad.log" bash "$CONFIG" --optimization maybe --help 2>&1)"
+BAD_RC=$?
+set -e
+if [ "$BAD_RC" -eq 0 ]; then
+    note_fail "CLI acepto --optimization maybe"
+fi
+case "$BAD_OUT" in
+    *"Invalid optimization value"*) ;;
+    *) note_fail "CLI no reporto valor invalido de optimizacion" ;;
+esac
+
+if [ "$fail" -ne 0 ]; then
+    echo "test-config-text: FALLOS" >&2
+    exit 1
+fi
+echo "test-config-text: OK"

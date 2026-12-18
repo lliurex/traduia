@@ -3,6 +3,11 @@
 
 Uso: traduia-verify-models [--mode ct2|marian] [directorio]
      (directorio por defecto: /opt/ai/traduia/models)
+
+COHERENCIA: ROOT_FILES debe coincidir con install-models-traduia,
+traduia-make-repo (generate_manifest y verificador embebido) y
+traduia-config (warn_unknown_manifest_paths). Tests:
+tests/test-manifest-paths y tests/test-validator-parity.
 """
 import gettext
 import hashlib
@@ -21,10 +26,18 @@ ALLOWED_TOP = ("whisper-small/", "ct2/", "marian/", "wheels/", "debs/")
 MAX_MANIFEST_BYTES = 64 * 1024 * 1024
 MAX_ENTRIES = 100000
 MAX_PATH = 4096
+ROOT_FILES = (
+    "verify-models.py",
+    "install-offline.sh",
+    "copy-traduia-mirror.sh",
+    "debs-jammy.txt",
+    "debs-noble.txt",
+    "debs-sources.conf",
+)
 
 
 def is_expected_path(rel):
-    if rel in ("verify-models.py", "install-offline.sh", "debs-jammy.txt", "debs-noble.txt", "debs-sources.conf"):
+    if rel in ROOT_FILES:
         return True
     return rel.startswith(ALLOWED_TOP)
 

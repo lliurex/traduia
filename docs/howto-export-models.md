@@ -354,44 +354,46 @@ El instalador:
   sistema, añade `debs/<distro>/` y aplica pins a 500 a los paquetes
   distribuidos. Apt elige la versión mayor entre todas las fuentes.
 - **No modifica** `/etc/apt`, `/var/lib/apt/lists` ni `/var/cache/apt`.
-- Al terminar elimina el entorno temporal.
+- Instala únicamente los paquetes base `zero-lliurex-traduia` y
+  `zero-lliurex-piper-tts-server`.
+- Al terminar elimina el entorno temporal y ejecuta
+  `traduia-config --text install --source <directorio>`; no pregunta el
+  origen porque usa siempre el directorio del repositorio.
 
-Modos:
-
-```bash
-sudo ./install-offline.sh --server
-sudo ./install-offline.sh --client
-sudo ./install-offline.sh --all
-sudo ./install-offline.sh --client --with-piper
-sudo ./install-offline.sh --server --without-piper
-```
-
-`--client` y `--server` no implican Piper: se pregunta aparte, o se indica
-con `--with-piper` / `--without-piper`. `--all` instala todos los paquetes
-del repositorio, incluidas todas las voces.
-
-Al terminar, el instalador ofrece ejecutar `traduia-config`:
+Opciones:
 
 ```bash
-sudo traduia-config
+sudo ./install-offline.sh
+sudo ./install-offline.sh --client --yes
+sudo ./install-offline.sh --server --yes
+sudo ./install-offline.sh --server --piper --optimization yes --yes
+sudo ./install-offline.sh --client --no-piper
 ```
 
-Si se acepta, en cliente/servidor se pasan automáticamente el modo y el
-origen USB a `traduia-config configure`; si se declina, no se guarda nada y
-la configuración queda pendiente. `--run-config` / `--configure` fuerzan la
-configuración y `--no-run-config` la omite. Con `--yes` no se pregunta nada:
-hay que indicar una de esas opciones; si se omiten, el instalador avisa y no
-ejecuta `traduia-config`. La instalación manual no actualiza el estado N4D
-de zero-center: TraduIA queda sin configurar hasta que se ejecuta
-`traduia-config` o el instalador de zero-center. Piper usa `Service=False`,
-por lo que no necesita `set-configured`.
+- `--client` / `--server` fijan el modo.
+- `--piper` / `--no-piper` fijan Piper y omiten esa pregunta.
+- `--optimization yes|no` fija la optimización (yes=CT2/optimized,
+  no=Marian); en Cliente se ignora.
+- `--yes` aplica los defaults de las preguntas no confirmadas y no pregunta
+  nada. Requiere `--client` o `--server` porque el modo no tiene default.
+- Sin `--yes`, las preguntas restantes se hacen en modo texto y Enter acepta
+  el default propuesto.
+- El default de Piper es Sí en Cliente y No en Servidor; si
+  `piper-tts-server` ya está instalado no se pregunta y se conservan las voces
+  actuales.
+
+No existe menú propio del instalador ni pregunta final: todo el flujo de
+preguntas e instalación queda delegado en `traduia-config`. La instalación
+offline se registra como configurada en zero-center a través de
+`traduia-config`. Piper usa `Service=False`, por lo que no necesita
+`set-configured`.
 
 También se puede ejecutar la configuración de forma explícita:
 
 ```bash
-sudo traduia-config configure --mode Server --source /media/usuario/USB/traduia
-sudo traduia-config configure --mode Client --source /media/usuario/USB/traduia
-# añadir --piper o --no-piper si se quiere fijar Piper
+sudo traduia-config --text install --mode Server --source /media/usuario/USB/traduia
+sudo traduia-config --text install --mode Client --source /media/usuario/USB/traduia
+# añadir --piper/--no-piper, --optimization yes|no y --yes si se quiere fijar
 ```
 
 Si se prefiere hacerlo a mano, el repositorio también es una fuente apt
@@ -427,13 +429,26 @@ sudo traduia-config install
 
 El comando `install` reproduce el flujo de zero-center:
 
-1. **Q&A interactivo** (diálogos kdialog): modo de instalación (Cliente o
-   Servidor), origen de paquetes y modelos (**GVA** por defecto, **USB
-   (Advanced)**, **LAN (Advanced)** o **Upstream repositories (Advanced)**),
-   Piper y optimización (Marian por defecto u Optimized/CT2, experimental).
-   La optimización se pregunta en modo Servidor siempre que no exista el
+1. **Q&A interactivo** (diálogos kdialog, o texto con `--text` o si no
+   hay entorno gráfico/kdialog): modo de instalación (Cliente o Servidor,
+   obligatorio elegir), origen de paquetes y modelos (**GVA** por defecto,
+   **USB (Advanced)**, **LAN (Advanced)** o **Upstream repositories
+   (Advanced)**), Piper y optimización (Marian por defecto u Optimized/CT2,
+   experimental). El default de Piper es Sí en Cliente y No en Servidor; si
+   Piper ya está instalado no se pregunta y se conservan sus voces. La
+   optimización se pregunta en modo Servidor siempre que no exista el
    marcador, aunque el repositorio solo traiga un set; hay que elegir el set
    disponible.
+
+   Opciones que permiten omitir preguntas:
+
+   - `--mode Client|Server`, `--source <internet|path|url>`,
+     `--piper`/`--no-piper`, `--optimization yes|no`;
+   - `--yes` aplica los defaults a las preguntas no confirmadas; requiere
+     `--mode` porque el modo no tiene default;
+   - `--text` fuerza la interfaz de texto. En modo texto las opciones se
+     numeran, `c` cancela la pregunta y Ctrl+C/Ctrl+D cancelan la instalación
+     ejecutando la misma limpieza que el botón cancelar de kdialog.
 2. **Instalación del paquete** `traduia`: `preInstall` prepara el entorno apt
    temporal con las fuentes del sistema, el repositorio elegido y pins a 500
    para los paquetes distribuidos; apt elige la versión mayor. En la ruta de
@@ -459,7 +474,10 @@ Cuando el origen no es Upstream, se valida como repositorio. En modo
 **Servidor** debe contener un `manifest.json` con `files[]` y al menos un
 set (`ct2/` o `marian/`). En modo **Cliente** basta con el índice
 `debs/<codename>/Packages`, porque no se descargan modelos: solo se instala
-el paquete y se configura la entrada de Firefox cuando procede.
+el paquete y se configura la entrada de Firefox cuando procede. En el
+selector USB de kdialog, o en modo texto, se acepta tanto la carpeta del
+repositorio como la ruta completa de un fichero dentro de él; la ruta debe
+existir y se resuelve la raíz del repositorio antes de validar.
 
 > **Manifest no confiable**: el `manifest.json` de GVA/USB/LAN se trata como
 > entrada no confiable. Se exige que `files[]` sea una lista acotada de
@@ -543,11 +561,12 @@ entorno del proceso `postinstall`.
 > configurado (`set-non-configured`). El retorno de estas notificaciones no
 > es crítico para la operación.
 
-> **Offline total (USB)**: `traduia-config` proviene del paquete
-> `zero-lliurex-traduia` y el paquete `traduia` debe estar instalado: se
-> instalan antes desde `debs/<distro>/` del repositorio (ver sección 3.2).
-> Con origen **GVA** o **LAN** se asume red: `traduia` se instala con apt
-> de forma normal y este paso no es necesario.
+> **Offline total (USB)**: `install-offline.sh` instala primero los paquetes
+> base `zero-lliurex-traduia` y `zero-lliurex-piper-tts-server` desde
+> `debs/<distro>/` y delega en `traduia-config --text install --source`, que
+> instala después `traduia` y los modelos desde el mismo repositorio (ver
+> sección 3.2). Con origen **GVA** o **LAN** se asume red: `traduia` se
+> instala con apt de forma normal y este paso no es necesario.
 
 ### 3.4 Instalación por pasos y clientes del repositorio HTTP
 
@@ -643,8 +662,9 @@ normal. El instalador:
   o desde HuggingFace).
 - En `traduia-config` (terminal o zero-center), en modo **Servidor** se
   pregunta la optimización (`Marian` por defecto u `Optimized`/CT2
-  experimental) si no existe el marcador; con esa respuesta se ejecuta
-  `install-models-traduia [install|optimized]`.
+  experimental) si no existe el marcador; se puede fijar con
+  `--optimization yes|no` o aplicar el default con `--yes`. Con esa respuesta
+  se ejecuta `install-models-traduia [install|optimized]`.
 
 ### 3.6 Instalación de las dependencias Python (con/sin wheels)
 
@@ -949,10 +969,12 @@ traduia-make-repo --debs --output-dir /srv/export/traduia --distro jammy \
   deb [trusted=yes] file:/ruta/traduia/debs/<distro> ./
   ```
 - **Instalador**: se copian `install-offline.sh` y
-  `copy-traduia-mirror.sh` al repositorio. `install-offline.sh` instala
-  paquetes con un entorno apt temporal y ofrece ejecutar `traduia-config`;
-  no modifica los repositorios del sistema. `copy-traduia-mirror.sh` replica
-  el repositorio GVA.
+  `copy-traduia-mirror.sh` al repositorio. `install-offline.sh` hace solo el
+  bootstrap de `zero-lliurex-traduia` y `zero-lliurex-piper-tts-server` con
+  un entorno apt temporal y delega en
+  `traduia-config --text install --source <directorio>`; no modifica los
+  repositorios del sistema. `copy-traduia-mirror.sh` replica el repositorio
+  GVA.
 - Regenera `manifest.json` (debs, `Packages`, listas, instalador y mirror
   indexados con size+sha256) y `verify-models.py`.
 - Las dependencias del sistema no incluidas en las listas (python3-venv,
@@ -1074,9 +1096,12 @@ Usage: traduia-config [command] [--disable-meta-checks]
   reset-source      remove the saved installation source
   status            web entries status
   validate <dir|url>  quick models repository validation
-  --mode <Client|Server>  installation mode
+  --mode <Client|Server>  installation mode (required with --yes)
   --source <internet|path|url>  packages and models source
   --piper / --no-piper   install the Piper TTS (TextToSpeech) text-to-speech reader or not
+  --optimization yes|no  model optimization (yes=CT2, no=Marian; Server only)
+  --yes             use defaults for unanswered questions
+  --text            text interface instead of kdialog
   --disable-meta-checks  skip the LliureX metas check (web entries)
   help              this help
 ```
@@ -1086,22 +1111,19 @@ Usage: traduia-config [command] [--disable-meta-checks]
 ```text
 Uso: sudo ./install-offline.sh [opciones]
 
-Instala paquetes desde el repositorio offline de este directorio usando un
-entorno apt temporal en /tmp. No modifica los repositorios del sistema.
+Instala los paquetes base de TraduIA desde el repositorio offline de este
+directorio y delega la configuración en traduia-config en modo texto.
 
 Opciones:
-  --client              TraduIA cliente
-  --server              TraduIA servidor
-  --all                 Todo con todas las voces
-  --with-piper          Instalar Piper TTS y todas las voces
-  --without-piper       No instalar Piper TTS
-  --run-config          Ejecutar traduia-config al terminar
-  --no-run-config       No ejecutar traduia-config
-  --configure           Alias de --run-config
-  --yes, -y             No pedir confirmación (requiere modo)
+  --client              TraduIA cliente (modo Client)
+  --server              TraduIA servidor (modo Server)
+  --piper               Instalar Piper TTS y todas las voces
+  --no-piper            No instalar Piper TTS
+  --optimization yes|no Optimización de modelos (yes=CT2, no=Marian)
+  --yes                 Usar los defaults de traduia-config sin preguntar
   --help, -h            Esta ayuda
 
-Sin modo se muestra un menú interactivo.
+El origen es siempre este directorio; no se pregunta.
 ```
 
 ### 5.5 `copy-traduia-mirror.sh --help`
