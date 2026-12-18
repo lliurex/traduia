@@ -20,9 +20,11 @@
   Zero-center muestra el estado del epi/paquete, sin overlay.
 - TraduIA mantiene su estado vía `traduia-config`; el `.app` sigue con
   `Service` comentado.
-- Una instalación manual/offline no actualiza el estado N4D. TraduIA queda
-  sin configurar hasta `traduia-config install/postinstall` o hasta usar el
-  instalador de zero-center. Piper no deja estado pendiente.
+- Una instalación manual de paquetes no actualiza el estado N4D; TraduIA
+  queda sin configurar hasta `traduia-config install/postinstall` o hasta
+  usar el instalador de zero-center. El instalador offline delega en
+  `traduia-config install`, por lo que sí registra el estado. Piper no deja
+  estado pendiente.
 
 ## 2. Instalador de Piper
 
@@ -106,10 +108,12 @@ TraduIA **no permite elegir voces**: si instala Piper, instala todas. Para elegi
 - Instalador de Piper: servidor obligatorio + voces opcionales.
 - Instalador de TraduIA: solo instala TraduIA; la pregunta de Piper y las
   voces se hace desde `traduia-config`.
+- En `traduia-config`, el default de Piper es Sí en Cliente y No en Servidor.
 - Si TraduIA instala Piper, instala todas las voces.
 - Si Piper ya existe, TraduIA no añade voces.
-- El instalador offline pregunta Piper y, si se acepta, instala todas las
-  voces.
+- El instalador offline delega las preguntas en `traduia-config --text`: en
+  Cliente propone Piper Sí y en Servidor No; si se usa `--piper` se instalan
+  todas las voces.
 - Al eliminar Piper, se puede decidir si se eliminan también las voces.
 - Las voces pueden sobrevivir a la desinstalación de Piper, pero no funcionan sin él.
 
@@ -123,26 +127,35 @@ voces, ONNX y dependencias estáticas), el índice apt local
 `copy-traduia-mirror.sh`.
 
 ```bash
-sudo ./install-offline.sh --client --with-piper
-sudo ./install-offline.sh --server --without-piper
-sudo ./install-offline.sh --all
+sudo ./install-offline.sh
+sudo ./install-offline.sh --client --yes
+sudo ./install-offline.sh --server --yes
+sudo ./install-offline.sh --server --piper --optimization yes --yes
 ```
 
-- Menú interactivo: TraduIA cliente / TraduIA servidor / Todo con todas las
-  voces. En cliente/servidor se pregunta si instalar Piper; si se acepta, se
-  instalan todas las voces.
+- El instalador offline solo hace bootstrap: instala los paquetes base
+  `zero-lliurex-traduia` y `zero-lliurex-piper-tts-server` desde el
+  repositorio local y ejecuta
+  `traduia-config --text install --source <directorio>`.
+- No tiene menú propio ni pregunta el origen: el origen es siempre el
+  directorio que acompaña al instalador.
+- Las preguntas restantes (modo, Piper y optimización en Servidor) se hacen
+  una sola vez en `traduia-config`, en modo texto, o se omiten con los
+  parámetros correspondientes.
+- El default de Piper es Sí en Cliente y No en Servidor; si
+  `piper-tts-server` ya está instalado no se pregunta y se conservan las
+  voces actuales.
+- `--yes` aplica los defaults de `traduia-config` sin preguntar; requiere
+  `--client` o `--server` porque el modo no tiene default.
+- Se mantienen `--client`, `--server`, `--piper`, `--no-piper`,
+  `--optimization yes|no` y `--yes`. Se eliminaron `--all`,
+  `--with-piper`/`--without-piper` y
+  `--run-config`/`--no-run-config`.
 - El instalador usa un entorno apt temporal en `/tmp`: copia las fuentes y
   preferencias del sistema, añade el repositorio local y aplica pins a 500 a
   los paquetes distribuidos. Apt elige la versión mayor entre todas las
   fuentes.
 - No modifica `/etc/apt`, `/var/lib/apt/lists` ni `/var/cache/apt`.
-- Al terminar avisa y ofrece ejecutar `traduia-config`. Si se acepta, en
-  cliente/servidor se pasan el modo y el origen USB a
-  `traduia-config configure`; si se declina, no se guarda nada. En “Todo con
-  todas las voces”, `traduia-config` pregunta modo y origen.
-- `--with-piper` / `--without-piper` y `--run-config` / `--no-run-config`
-  permiten el modo no interactivo con `--yes`. `--configure` es alias de
-  `--run-config`.
 - Si se instala manualmente/offline, el estado N4D de TraduIA queda sin
   configurar hasta `traduia-config` o el instalador de zero-center. Piper no
   usa estado (`Service=False`).

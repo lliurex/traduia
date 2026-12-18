@@ -35,32 +35,53 @@ En el equipo destino (jammy o noble):
 
     sudo /media/usuario/USB/traduia/install-offline.sh
 
-Elegir:
+El instalador realiza únicamente el bootstrap desde el repositorio local:
 
-- **TraduIA cliente** o **TraduIA servidor**.
-- **Todo con todas las voces**.
-- En cliente/servidor se pregunta si instalar Piper; si se acepta, se
-  instalan todas las voces.
+- instala los dos paquetes base `zero-lliurex-traduia` y
+  `zero-lliurex-piper-tts-server` con un entorno apt temporal en `/tmp`
+  (no modifica `/etc/apt` ni los repositorios del sistema);
+- delega el resto en `traduia-config --text install --source` apuntando
+  automáticamente al directorio del repositorio, por lo que **no pregunta el
+  origen**;
+- no muestra menú propio ni pregunta si ejecutar la configuración.
 
-El instalador usa un entorno apt temporal en `/tmp` y no modifica
-`/etc/apt` ni los repositorios del sistema. Al terminar avisa y ofrece
-ejecutar `traduia-config`:
+El flujo interactivo es el mismo que el de `traduia-config`, pero en modo
+texto. Las preguntas se hacen una sola vez:
 
-    sudo traduia-config
+- **modo**: Cliente o Servidor (obligatorio elegir);
+- **Piper**: en Cliente se propone **Sí** por defecto y en Servidor **No**;
+  si `piper-tts-server` ya está instalado no se pregunta y se conservan las
+  voces actuales;
+- **optimización** (solo Servidor): Marian por defecto u Optimized/CT2.
 
-Si se acepta, en cliente/servidor se pasa automáticamente el modo y el
-origen USB a `traduia-config configure`; si se declina, no se guarda nada y
-la configuración queda pendiente. En “Todo con todas las voces”,
-`traduia-config` pregunta modo y origen. Si se ejecuta la configuración, los
-modelos quedan instalados y el sistema configurado, sin necesidad de
-Internet.
+Opciones del instalador offline:
 
-`traduia-config` usa **GVA** como origen por defecto. Para instalar desde el
-USB, elegir **USB (Advanced)** en el diálogo de origen.
+    sudo ./install-offline.sh --client --yes
+    sudo ./install-offline.sh --server --yes
+    sudo ./install-offline.sh --server --piper --optimization yes --yes
 
-> En el diálogo de origen USB de `traduia-config` puedes seleccionar
-> `manifest.json` o la carpeta del repositorio; también se acepta cualquier
-> fichero dentro del repo (por ejemplo `debs/<codename>/Packages`).
+- `--client` / `--server` fijan el modo y omiten esa pregunta.
+- `--piper` / `--no-piper` fijan Piper y omiten esa pregunta.
+- `--optimization yes|no` fija la optimización en Servidor (en Cliente se
+  ignora).
+- `--yes` usa los defaults de `traduia-config` para las preguntas no
+  confirmadas. Requiere indicar `--client` o `--server`, porque el modo no
+  tiene default.
+- Sin `--yes`, las preguntas restantes se hacen en modo texto y Enter acepta
+  el default propuesto.
+
+Si se lanza manualmente `sudo traduia-config install --text` (o se usa la
+interfaz gráfica kdialog), `traduia-config` usa **GVA** como origen por
+defecto y pregunta los mismos orígenes en el mismo orden: GVA, USB, LAN y
+Upstream. En modo texto, la ruta USB debe existir y se acepta tanto la
+carpeta del repositorio como la ruta completa de un fichero dentro de él;
+se aplican las mismas comprobaciones que en el selector de kdialog. El
+manifiesto solo se exige y valida en modo Servidor.
+
+> Si `traduia-config` se ejecuta sin `--text` en un entorno sin
+> `DISPLAY`/`WAYLAND_DISPLAY` o sin `kdialog`, cambia automáticamente a
+> modo texto. En modo texto, `c` cancela la pregunta y Ctrl+C/Ctrl+D
+> cancelan la instalación limpiando los marcadores temporales.
 
 ## 3. Despliegue masivo (varios centros y equipos)
 
@@ -106,8 +127,15 @@ Servidor:
 
 - `--source` admite una URL, una ruta local o `internet`.
 - `--piper` instala Piper y todas las voces; `--no-piper` lo omite.
-- En modo Servidor se seguirá preguntando la optimización de modelos
-  (Marian/Optimized) si no hay una elección previa.
+- Si no se indica `--piper`, el default es Sí en Cliente y No en Servidor
+  (si Piper ya está instalado no se pregunta y se conservan sus voces).
+- `--optimization yes|no` fija la optimización (yes=CT2/optimized, no=Marian);
+  en Cliente se ignora. Si se omite en Servidor se seguirá preguntando
+  (Marian por defecto) salvo que se use `--yes` o exista una elección previa.
+- `--yes` aplica los defaults a las preguntas no confirmadas y no pregunta
+  nada; requiere `--mode`.
+- `--text` usa la interfaz de texto en lugar de kdialog; también se activa
+  automáticamente si no hay entorno gráfico o no existe `kdialog`.
 - Añadir `--disable-meta-checks` si no hay metas de LliureX instaladas y
   se quiere configurar la tarjeta de Firefox.
 

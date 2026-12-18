@@ -32,7 +32,9 @@ Política configurable en `traduia_server.py`:
 ## Dependencias
 
 `piper-tts-server` figura en `Suggests` (no se instala obligatoriamente). El
-instalador de TraduIA permite marcarlo como opcional; la app
+instalador de TraduIA permite marcarlo como opcional; en `traduia-config` el
+default es Sí en modo Cliente y No en modo Servidor, y si Piper ya está
+instalado no se pregunta y se conservan las voces actuales. La app
 `zero-lliurex-piper-tts-server` se recomienda (`Recommends`) pero no es
 obligatoria y usa `Service=False` (sin estado N4D). En escritorio Linux,
 Firefox necesita `speech-dispatcher` y un motor de voz local; en Android/iOS
