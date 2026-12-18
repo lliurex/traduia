@@ -1,0 +1,235 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+# Tests de los bloques Python embebidos de install-models-traduia usados
+# para copiar modelos desde directorio local y descargarlos por HTTP.
+# Los bloques se extraen entre los comentarios TEST_BLOCK para probar el
+# codigo real sin crear venv, sin root y sin descargar modelos reales.
+# Datos dummy locales + servidor HTTP en 127.0.0.1 (puerto efimero).
+
+TESTS_DIR="$(cd "$(dirname "$0")" && pwd)"
+REPO_DIR="$(dirname "$TESTS_DIR")"
+IMT="$REPO_DIR/install-models-traduia"
+
+export LC_ALL=C
+export LANGUAGE=en
+
+TMP="$(mktemp -d)"
+SERVER_PID=""
+cleanup() {
+    if [ -n "$SERVER_PID" ]; then
+        kill "$SERVER_PID" 2>/dev/null || true
+        wait "$SERVER_PID" 2>/dev/null || true
+    fi
+    rm -rf -- "$TMP"
+}
+trap cleanup EXIT
+
+fail=0
+note_fail() { echo "FAIL: $*" >&2; fail=1; }
+
+extract_block() {
+    local name="$1" out="$2"
+    awk -v begin="# >>> TEST_BLOCK: $name (begin)" \
+        -v end="# <<< TEST_BLOCK: $name (end)" '
+        $0 == begin { inside=1; found_begin=1; next }
+        $0 == end { inside=0; found_end=1; next }
+        inside { print }
+        END { if (!found_begin || !found_end) exit 2 }
+    ' "$IMT" > "$out" || {
+        note_fail "no se pudo extraer el bloque TEST_BLOCK: $name"
+        return 1
+    }
+    [ -s "$out" ] || { note_fail "bloque TEST_BLOCK vacio: $name"; return 1; }
+}
+
+LOCAL_PY="$TMP/copy_from_dir.py"
+HTTP_PY="$TMP/download_http_models.py"
+extract_block copy_from_dir "$LOCAL_PY"
+extract_block http_models_download "$HTTP_PY"
+
+make_repo() {
+    local dir="$1"
+    rm -rf -- "$dir"
+    mkdir -p "$dir"
+    python3 - "$dir" <<'PY'
+import hashlib
+import json
+import os
+import sys
+
+repo = sys.argv[1]
+pairs = [
+    "es-en", "es-fr", "es-de", "es-ru", "es-ar",
+    "es-uk", "es-ro", "es-it", "ca-en", "ca-es",
+]
+
+def put(rel, data):
+    path = os.path.join(repo, rel)
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    with open(path, "wb") as fh:
+        fh.write(data)
+
+put("whisper-small/model.bin", b"whisper-model\n")
+put("whisper-small/config.json", b"{}\n")
+for pair in pairs:
+    base = f"marian/opus-mt-{pair}"
+    put(f"{base}/pytorch_model.bin", b"model-" + pair.encode() + b"\n")
+    put(f"{base}/config.json", b"{}\n")
+    put(f"{base}/source.spm", b"src\n")
+    put(f"{base}/target.spm", b"tgt\n")
+    put(f"{base}/vocab.json", b"{}\n")
+# Archivos raiz: uno conocido y otro seguro pero desconocido.
+put("copy-traduia-mirror.sh", b"#!/bin/sh\nexit 0\n")
+put("README.md", b"extra safe file\n")
+
+files = []
+for root, dirs, names in os.walk(repo):
+    dirs.sort()
+    for name in sorted(names):
+        path = os.path.join(root, name)
+        rel = os.path.relpath(path, repo)
+        if rel == "manifest.json":
+            continue
+        with open(path, "rb") as fh:
+            data = fh.read()
+        files.append({
+            "path": rel,
+            "size": len(data),
+            "sha256": hashlib.sha256(data).hexdigest(),
+        })
+files.sort(key=lambda e: e["path"])
+with open(os.path.join(repo, "manifest.json"), "w", encoding="utf-8") as fh:
+    json.dump({"version": 1, "mode": "marian", "files": files}, fh)
+PY
+}
+
+add_unsafe_entry() {
+    local dir="$1"
+    python3 - "$dir/manifest.json" <<'PY'
+import json
+import sys
+
+path = sys.argv[1]
+with open(path, encoding="utf-8") as fh:
+    manifest = json.load(fh)
+manifest["files"].append({
+    "path": "../escape",
+    "size": 1,
+    "sha256": "0" * 64,
+})
+with open(path, "w", encoding="utf-8") as fh:
+    json.dump(manifest, fh)
+PY
+}
+
+check_dest() {
+    local dest="$1" label="$2"
+    [ -f "$dest/whisper-small/model.bin" ] || note_fail "$label: falta whisper-small/model.bin"
+    [ -f "$dest/marian/opus-mt-es-en/pytorch_model.bin" ] || note_fail "$label: falta modelo marian es-en"
+    [ -f "$dest/marian/opus-mt-ca-es/pytorch_model.bin" ] || note_fail "$label: falta modelo marian ca-es"
+    [ ! -e "$dest/copy-traduia-mirror.sh" ] || note_fail "$label: copio copy-traduia-mirror.sh"
+    [ ! -e "$dest/README.md" ] || note_fail "$label: copio README.md"
+    python3 - "$dest/manifest.json" "$label" <<'PY'
+import json
+import sys
+
+path, label = sys.argv[1], sys.argv[2]
+with open(path, encoding="utf-8") as fh:
+    manifest = json.load(fh)
+paths = [e["path"] for e in manifest.get("files", [])]
+if len(paths) != 52:
+    print(f"FAIL: {label}: manifest persistente con {len(paths)} entradas, esperadas 52", file=sys.stderr)
+    sys.exit(1)
+if any(p == "copy-traduia-mirror.sh" or p == "README.md" for p in paths):
+    print(f"FAIL: {label}: manifest persistente incluye archivo raiz", file=sys.stderr)
+    sys.exit(1)
+if not all(p.startswith(("whisper-small/", "marian/")) for p in paths):
+    print(f"FAIL: {label}: manifest persistente incluye ruta no modelo", file=sys.stderr)
+    sys.exit(1)
+PY
+}
+
+REPO="$TMP/repo"
+make_repo "$REPO"
+
+# 1) Copia local: acepta copy-traduia-mirror.sh y README.md, e ignora ambos.
+DEST_LOCAL="$TMP/dest-local"
+if ! python3 "$LOCAL_PY" "$REPO" "$DEST_LOCAL" marian >"$TMP/local.out" 2>&1; then
+    note_fail "copy_from_dir fallo con repositorio valido"
+    sed -n '1,20p' "$TMP/local.out" >&2 || true
+fi
+if grep -qE '^\[ERROR\]|unsafe path' "$TMP/local.out"; then
+    note_fail "copy_from_dir devolvio error con copy-traduia-mirror.sh/README.md"
+    sed -n '1,20p' "$TMP/local.out" >&2 || true
+fi
+check_dest "$DEST_LOCAL" "local"
+
+# 2) Descarga HTTP local (loopback) del mismo repositorio dummy.
+PORT_FILE="$TMP/http.port"
+python3 - "$REPO" "$PORT_FILE" >"$TMP/http-server.log" 2>&1 <<'PY' &
+import functools
+import http.server
+import os
+import sys
+
+root, port_file = sys.argv[1], sys.argv[2]
+handler = functools.partial(http.server.SimpleHTTPRequestHandler, directory=root)
+server = http.server.ThreadingHTTPServer(("127.0.0.1", 0), handler)
+tmp = port_file + ".tmp"
+with open(tmp, "w", encoding="utf-8") as fh:
+    fh.write(str(server.server_address[1]))
+os.replace(tmp, port_file)
+server.serve_forever()
+PY
+SERVER_PID=$!
+for _ in $(seq 1 100); do
+    [ -s "$PORT_FILE" ] && break
+    sleep 0.05
+done
+if [ ! -s "$PORT_FILE" ]; then
+    note_fail "no arranco el servidor HTTP local"
+else
+    PORT="$(cat "$PORT_FILE")"
+    DEST_HTTP="$TMP/dest-http"
+    if ! python3 "$HTTP_PY" "$REPO/manifest.json" "http://127.0.0.1:$PORT" "$DEST_HTTP" marian >"$TMP/http.out" 2>&1; then
+        note_fail "download_http_models fallo con repositorio valido"
+        sed -n '1,30p' "$TMP/http.out" >&2 || true
+    fi
+    if grep -qE '^\[ERROR\]|unsafe path' "$TMP/http.out"; then
+        note_fail "download_http_models devolvio error con copy-traduia-mirror.sh/README.md"
+        sed -n '1,30p' "$TMP/http.out" >&2 || true
+    fi
+    check_dest "$DEST_HTTP" "http"
+fi
+if [ -n "$SERVER_PID" ]; then
+    kill "$SERVER_PID" 2>/dev/null || true
+    wait "$SERVER_PID" 2>/dev/null || true
+    SERVER_PID=""
+fi
+
+# 3) Ruta insegura: ambos bloques deben rechazarla antes de copiar/descargar.
+BAD_REPO="$TMP/bad-repo"
+make_repo "$BAD_REPO"
+add_unsafe_entry "$BAD_REPO"
+for mode in local http; do
+    out="$TMP/bad-$mode.out"
+    if [ "$mode" = local ]; then
+        cmd=(python3 "$LOCAL_PY" "$BAD_REPO" "$TMP/dest-bad-local" marian)
+    else
+        cmd=(python3 "$HTTP_PY" "$BAD_REPO/manifest.json" "http://127.0.0.1:1" "$TMP/dest-bad-http" marian)
+    fi
+    if "${cmd[@]}" >"$out" 2>&1; then
+        note_fail "$mode acepto una ruta insegura"
+    fi
+    if ! grep -qi 'unsafe path' "$out"; then
+        note_fail "$mode no reporto unsafe path"
+        sed -n '1,20p' "$out" >&2 || true
+    fi
+done
+
+if [ "$fail" -ne 0 ]; then
+    echo "test-model-source-blocks: FALLOS" >&2
+    exit 1
+fi
+echo "test-model-source-blocks: OK"
