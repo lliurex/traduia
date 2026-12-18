@@ -1,6 +1,21 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
+# COHERENCIA DEL MANIFIESTO:
+# - safe_rel() solo valida SEGURIDAD de rutas. No debe incluir prefijos ni
+#   listas de archivos permitidos; la seleccion se hace con wanted().
+# - La lista canonica de archivos raiz debe coincidir con:
+#     * traduia-make-repo (generate_manifest y verificador embebido)
+#     * traduia-verify-models (is_expected_path)
+#     * zero-lliurex-traduia.install-files/usr/sbin/traduia-config
+#       (warn_unknown_manifest_paths)
+# - Tests relacionados: tests/test-manifest-paths,
+#   tests/test-validator-parity y tests/test-model-source-blocks.
+
+# Los bloques Python completos usados por test-model-source-blocks estan
+# delimitados con comentarios TEST_BLOCK: http_models_download y
+# TEST_BLOCK: copy_from_dir.
+
 export TEXTDOMAIN="traduia"
 export TEXTDOMAINDIR="/usr/share/locale"
 
@@ -344,8 +359,20 @@ def safe_rel(rel):
     return True
 
 
+# COHERENCIA: mantener esta lista sincronizada con el resto de validadores
+# indicados en la cabecera del script.
+ROOT_FILES = (
+    "verify-models.py",
+    "install-offline.sh",
+    "copy-traduia-mirror.sh",
+    "debs-jammy.txt",
+    "debs-noble.txt",
+    "debs-sources.conf",
+)
+
+
 def is_expected_path(rel):
-    if rel in ("verify-models.py", "install-offline.sh", "debs-jammy.txt", "debs-noble.txt", "debs-sources.conf"):
+    if rel in ROOT_FILES:
         return True
     return rel.startswith(ALLOWED_TOP)
 
@@ -560,7 +587,7 @@ def safe_rel(rel):
     norm = os.path.normpath(rel)
     if norm != rel or norm in (".", "..") or norm.startswith("../"):
         return False
-    return rel.startswith("wheels/")
+    return True
 
 
 PROTECTED_TREES = ("/usr", "/etc", "/boot", "/var", "/run", "/root", "/home",
@@ -733,7 +760,7 @@ def safe_rel(rel):
     norm = os.path.normpath(rel)
     if norm != rel or norm in (".", "..") or norm.startswith("../"):
         return False
-    return rel.startswith("wheels/")
+    return True
 
 
 PROTECTED_TREES = ("/usr", "/etc", "/boot", "/var", "/run", "/root", "/home",
@@ -1213,6 +1240,7 @@ function download_http_models(){
     fi
 
     python3 - "$tmp_manifest" "$base_url" "$SHARED_HF" "$mode" <<'PY'
+# >>> TEST_BLOCK: http_models_download (begin)
 import hashlib
 import json
 import os
@@ -1251,11 +1279,7 @@ def safe_rel(rel):
     norm = os.path.normpath(rel)
     if norm != rel or norm in (".", "..") or norm.startswith("../"):
         return False
-    if rel == "verify-models.py":
-        return True
-    if rel in ("install-offline.sh", "debs-jammy.txt", "debs-noble.txt", "debs-sources.conf"):
-        return True
-    return rel.startswith(("whisper-small/", "ct2/", "marian/", "wheels/", "debs/"))
+    return True
 
 
 PROTECTED_TREES = ("/usr", "/etc", "/boot", "/var", "/run", "/root", "/home",
@@ -1454,6 +1478,7 @@ with open(os.path.join(local_base, "manifest.json"), "w", encoding="utf-8") as f
     json.dump(persisted_manifest, fh, indent=2, ensure_ascii=False)
     fh.write("\n")
 print(f"[ok] Persistent manifest written ({len(persisted)} files)")
+# <<< TEST_BLOCK: http_models_download (end)
 PY
 
     safe_rm_f "$TMP_BASE" "$tmp_manifest" || true
@@ -1465,6 +1490,7 @@ function copy_from_dir(){
     local mode="$2"
     echo "[setup] $(_ "Copying models from local directory:") $src_dir"
     python3 - "$src_dir" "$SHARED_HF" "$mode" <<'PY'
+# >>> TEST_BLOCK: copy_from_dir (begin)
 import hashlib
 import json
 import os
@@ -1508,11 +1534,7 @@ def safe_rel(rel):
     norm = os.path.normpath(rel)
     if norm != rel or norm in (".", "..") or norm.startswith("../"):
         return False
-    if rel == "verify-models.py":
-        return True
-    if rel in ("install-offline.sh", "debs-jammy.txt", "debs-noble.txt", "debs-sources.conf"):
-        return True
-    return rel.startswith(("whisper-small/", "ct2/", "marian/", "wheels/", "debs/"))
+    return True
 
 
 PROTECTED_TREES = ("/usr", "/etc", "/boot", "/var", "/run", "/root", "/home",
@@ -1723,6 +1745,7 @@ with open(os.path.join(local_base, "manifest.json"), "w", encoding="utf-8") as f
     json.dump(persisted_manifest, fh, indent=2, ensure_ascii=False)
     fh.write("\n")
 print(f"[ok] Persistent manifest written ({len(persisted)} files)")
+# <<< TEST_BLOCK: copy_from_dir (end)
 PY
     echo "[setup] $(_ "Local copy finished.")"
 }

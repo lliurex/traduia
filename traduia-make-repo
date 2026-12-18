@@ -1,6 +1,14 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
+# COHERENCIA DEL MANIFIESTO:
+# - ROOT_FILES de generate_manifest y del verificador embebido debe coincidir
+#   con install-models-traduia, traduia-verify-models y traduia-config
+#   (warn_unknown_manifest_paths).
+# - safe_rel() solo valida seguridad; la seleccion de ficheros se hace aparte.
+# - Tests: tests/test-manifest-paths, tests/test-validator-parity y
+#   tests/test-model-source-blocks.
+
 # Los ficheros del repositorio deben ser legibles por cualquier usuario
 # del equipo destino, sea cual sea la umask de la sesión que lo ejecuta.
 umask 022
