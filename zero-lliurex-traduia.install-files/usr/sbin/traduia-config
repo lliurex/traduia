@@ -22,14 +22,30 @@
 #   traduia-config status                 → estado de las entradas web
 #   traduia-config validate <dir|url>     → validación rápida de repositorio
 #
-# Opciones de configure:
-#   --mode <Client|Server>                → modo de instalación
+# Opciones globales (antes o después del comando):
+#   --mode <Client|Server>                → modo de instalación (obligatorio
+#                                           si se usa --yes)
 #   --source <internet|path|url>          → origen de paquetes y modelos
 #   --piper / --no-piper                  → instalar Piper o no
-#
-# Opción global (antes o después del comando):
+#   --optimization yes|no                 → optimización (yes=CT2, no=Marian)
+#   --yes                                 → usar los defaults en las preguntas
+#                                           no confirmadas por parámetro
+#   --text                                → interfaz de texto sin kdialog
+#                                           (también se usa si no hay
+#                                           DISPLAY/WAYLAND_DISPLAY o kdialog)
 #   --disable-meta-checks                 → omite la comprobación de metas
 #                                           (equivale a TRADUIA_SKIP_METAS_CHECK=1)
+#
+# Defaults:
+#   - modo: sin default (siempre debe elegirse)
+#   - origen: GVA (salvo que se pase --source)
+#   - Piper: Sí en Cliente, No en Servidor (si ya está instalado se conserva)
+#   - optimización (Servidor): Marian; en Cliente se ignora --optimization
+#
+# COHERENCIA DEL MANIFIESTO: la lista de archivos raíz de
+# warn_unknown_manifest_paths debe coincidir con install-models-traduia,
+# traduia-verify-models y traduia-make-repo. Tests: tests/test-manifest-paths,
+# tests/test-validator-parity y tests/test-config-dialogs.
 #
 # Permisos: help, status y validate con ruta local funcionan sin root
 # (solo lectura, sin descargas). El resto (install, install-package,
@@ -50,6 +66,85 @@ _() {
 # (p.ej. "kf.kio.widgets: Cannot read information about ...").
 function kdialog() {
     command kdialog "$@" 2>/dev/null
+}
+
+# Backend de interfaz: kdialog o texto. --text lo fuerza; TRADUIA_UI permite
+# fijarlo desde tests/automatización (auto|text|kdialog). Sin DISPLAY ni
+# WAYLAND_DISPLAY, o si no existe el binario kdialog, se usa texto.
+TRADUIA_UI_MODE="${TRADUIA_UI:-auto}"
+
+function ui_is_text() {
+    case "${TRADUIA_UI_MODE:-auto}" in
+        text) return 0 ;;
+        kdialog) return 1 ;;
+    esac
+    if [ -z "${DISPLAY:-}" ] && [ -z "${WAYLAND_DISPLAY:-}" ]; then
+        return 0
+    fi
+    type -P kdialog >/dev/null 2>&1 || return 0
+    return 1
+}
+
+function ui_error() {
+    local message="$1"
+    if ui_is_text; then
+        echo "[ERROR] $message" >&2
+    else
+        kdialog --error "$message"
+    fi
+}
+
+# ui_getopenfilename <title> <filter>
+function ui_getopenfilename() {
+    local title="$1" filter="$2" path
+    if ui_is_text; then
+        {
+            echo "=== $title ==="
+            printf '%s ' "$(_ "Path (c = cancel):")"
+        } >&2
+        if ! IFS= read -r path; then
+            echo >&2
+            return 1
+        fi
+        path="${path#"${path%%[![:space:]]*}"}"
+        path="${path%"${path##*[![:space:]]}"}"
+        case "$path" in
+            c|C) echo >&2; return 1 ;;
+        esac
+        printf '%s\n' "$path"
+        return 0
+    fi
+    kdialog --title "$title" --getopenfilename / "$filter"
+}
+
+# ui_inputbox <text> <default>
+function ui_inputbox() {
+    local text="$1" default="$2" value
+    if ui_is_text; then
+        {
+            echo "$text"
+            if [ -n "$default" ]; then
+                printf '%s ' "$(_ "Value (c = cancel):")"
+            else
+                printf '%s ' "$(_ "Value (c = cancel):")"
+            fi
+        } >&2
+        if ! IFS= read -r value; then
+            echo >&2
+            return 1
+        fi
+        value="${value#"${value%%[![:space:]]*}"}"
+        value="${value%"${value##*[![:space:]]}"}"
+        case "$value" in
+            c|C) echo >&2; return 1 ;;
+        esac
+        if [ -z "$value" ] && [ -n "$default" ]; then
+            value="$default"
+        fi
+        printf '%s\n' "$value"
+        return 0
+    fi
+    kdialog --title "$text" --inputbox "$text" "$default"
 }
 
 # Actualiza el estado de zero-center sin asumir que el comando está
@@ -127,20 +222,85 @@ fi
 # marcadores temporales para que el reintento empiece limpio.
 function abort_install() {
     echo "[INFO] $(_ "Installation cancelled")"
-    safe_rm_f "$TMP_BASE" "$TRADUIA_MODE_FILE" "$TRADUIA_SOURCE_FILE" "$TRADUIA_OPTIMIZE_FILE" "$TRADUIA_PIPER_FILE" "$TRADUIA_APT_ENV" || true
     cleanup_apt_env || true
+    safe_rm_f "$TMP_BASE" "$TRADUIA_MODE_FILE" "$TRADUIA_SOURCE_FILE" "$TRADUIA_OPTIMIZE_FILE" "$TRADUIA_PIPER_FILE" "$TRADUIA_APT_ENV" || true
     exit 1
+}
+
+# Ctrl+C / SIGTERM en modo texto (o durante la instalación) se tratan como
+# cancelación: misma limpieza y mismo código de salida que abort_install.
+function on_interrupt() {
+    trap - INT TERM
+    echo >&2
+    abort_install
 }
 
 # ask_combobox <title> <text> <default> <option>...
 # On cancel returns 1 without output; the caller must abort the operation.
 # An empty answer uses the default when set; otherwise the dialog is
-# reopened until a valid option is selected.
+# reopened until a valid option is selected. En modo texto las opciones se
+# numeran y "c" cancela; solo la respuesta elegida se imprime por stdout.
 function ask_combobox() {
     local title="$1" text="$2" default="$3"
     shift 3
     local options=("$@")
-    local choice ret opt valid
+    local choice ret opt valid i n
+    if ui_is_text; then
+        n="${#options[@]}"
+        while :; do
+            {
+                echo "=== $title ==="
+                echo "$text"
+                for ((i = 0; i < n; i++)); do
+                    if [ -n "$default" ] && [ "${options[$i]}" == "$default" ]; then
+                        echo "  $((i + 1))) ${options[$i]} [default]"
+                    else
+                        echo "  $((i + 1))) ${options[$i]}"
+                    fi
+                done
+                echo "  c) $(_ "Cancel")"
+                if [ -n "$default" ]; then
+                    printf '%s ' "$(_ "Select an option (Enter = default, c = cancel):")"
+                else
+                    printf '%s ' "$(_ "Select an option (c = cancel):")"
+                fi
+            } >&2
+            if ! IFS= read -r choice; then
+                echo >&2
+                return 1
+            fi
+            choice="${choice#"${choice%%[![:space:]]*}"}"
+            choice="${choice%"${choice##*[![:space:]]}"}"
+            case "$choice" in
+                c|C)
+                    echo >&2
+                    return 1
+                    ;;
+                "")
+                    if [ -n "$default" ]; then
+                        choice="$default"
+                    fi
+                    ;;
+                *)
+                    if [[ "$choice" =~ ^[0-9]+$ ]] && [ "$choice" -ge 1 ] && [ "$choice" -le "$n" ]; then
+                        choice="${options[$((choice - 1))]}"
+                    fi
+                    ;;
+            esac
+            valid=false
+            for opt in "${options[@]}"; do
+                if [ "$choice" == "$opt" ]; then
+                    valid=true
+                    break
+                fi
+            done
+            if [ "$valid" = "true" ]; then
+                printf '%s\n' "$choice"
+                return 0
+            fi
+            echo "$(_ "Invalid option.")" >&2
+        done
+    fi
     while :; do
         if [ -n "$default" ]; then
             choice=$(kdialog --title "$title" --combobox "$text" "${options[@]}" --default "$default")
@@ -453,6 +613,8 @@ ask_optimization() {
     echo "[INFO] $(_ "Optimization mode selected:") $selected"
     if [ "$selected" == "$OPT_YES" ]; then
         echo "optimized" > "$TRADUIA_OPTIMIZE_FILE"
+    else
+        echo "marian" > "$TRADUIA_OPTIMIZE_FILE"
     fi
 }
 
@@ -549,6 +711,19 @@ ask_install_source() {
     SOURCE_UPSTREAM=$(_ "Upstream repositories (Advanced)")
     INSTALL_SOURCE=""
 
+    if [ "${CLI_YES:-false}" = "true" ]; then
+        if valid_install_repo_url "$GVA_SOURCE_URL"; then
+            INSTALL_SOURCE="$GVA_SOURCE_URL"
+        else
+            echo "[ERROR] $(_ "The repository is not valid:") $GVA_SOURCE_URL" >&2
+            return 1
+        fi
+        echo "$INSTALL_SOURCE" > "$TRADUIA_SOURCE_FILE"
+        chown root:root "$TRADUIA_SOURCE_FILE" 2>/dev/null || true
+        echo "[INFO] $(_ "Installation source selected:") $INSTALL_SOURCE"
+        return 0
+    fi
+
     while [ -z "$INSTALL_SOURCE" ]; do
         echo "[INFO] $(_ "Asking installation source (GVA/USB/LAN/Upstream)")"
         if ! selected="$(ask_combobox "$SOURCE_TITLE" "$SOURCE_LABEL" "$SOURCE_GVA" "$SOURCE_GVA" "$SOURCE_USB" "$SOURCE_LAN" "$SOURCE_UPSTREAM")"; then
@@ -559,7 +734,7 @@ ask_install_source() {
             if valid_install_repo_url "$GVA_SOURCE_URL"; then
                 INSTALL_SOURCE="$GVA_SOURCE_URL"
             else
-                kdialog --error "$(_ "The repository is not valid:") $GVA_SOURCE_URL"
+                ui_error "$(_ "The repository is not valid:") $GVA_SOURCE_URL"
                 echo "[WARN] $(_ "The repository is not valid:") $GVA_SOURCE_URL" >&2
             fi
         elif [ "$selected" == "$SOURCE_USB" ]; then
@@ -572,26 +747,26 @@ ask_install_source() {
             fi
             while [ -z "$INSTALL_SOURCE" ]; do
                 echo "[INFO] $(_ "Asking offline repository path (USB)")"
-                if ! selected_path=$(kdialog --title "$repo_title" --getopenfilename / "$repo_filter"); then
+                if ! selected_path=$(ui_getopenfilename "$repo_title" "$repo_filter"); then
                     abort_install
                 fi
-                if repo_path="$(find_install_repo_root "$selected_path")"; then
+                if [ -e "$selected_path" ] && repo_path="$(find_install_repo_root "$selected_path")"; then
                     INSTALL_SOURCE="$repo_path"
                 else
-                    kdialog --error "$(_ "The repository is not valid:") $selected_path"
+                    ui_error "$(_ "The repository is not valid:") $selected_path"
                     echo "[WARN] $(_ "The repository is not valid:") $selected_path" >&2
                 fi
             done
         elif [ "$selected" == "$SOURCE_LAN" ]; then
             while [ -z "$INSTALL_SOURCE" ]; do
                 echo "[INFO] $(_ "Asking offline repository URL (LAN)")"
-                if ! raw_url=$(kdialog --inputbox "$(_ "Offline repository URL (LAN):")" ""); then
+                if ! raw_url=$(ui_inputbox "$(_ "Offline repository URL (LAN):")" ""); then
                     abort_install
                 fi
                 if repo_url="$(normalize_install_repo_url "$raw_url")"; then
                     INSTALL_SOURCE="$repo_url"
                 else
-                    kdialog --error "$(_ "The repository is not valid:") $raw_url"
+                    ui_error "$(_ "The repository is not valid:") $raw_url"
                     echo "[WARN] $(_ "The repository is not valid:") $raw_url" >&2
                 fi
             done
@@ -613,9 +788,18 @@ ask_piper() {
     fi
     YES_LABEL=$(_ "Yes")
     NO_LABEL=$(_ "No")
-    echo "[INFO] $(_ "Asking whether to install the Piper TTS (TextToSpeech) text-to-speech reader")"
-    if ! selected="$(ask_combobox "$(_ "Piper TTS (TextToSpeech)")" "$(_ "Piper TTS (TextToSpeech) text-to-speech reader. Do you want to install it?")" "$YES_LABEL" "$YES_LABEL" "$NO_LABEL")"; then
-        abort_install
+    local piper_default="$NO_LABEL"
+    if [ "${mode:-}" = "Client" ]; then
+        piper_default="$YES_LABEL"
+    fi
+    if [ "${CLI_YES:-false}" = "true" ]; then
+        selected="$piper_default"
+        echo "[INFO] $(_ "Piper TTS (TextToSpeech) selected by default:") $selected"
+    else
+        echo "[INFO] $(_ "Asking whether to install the Piper TTS (TextToSpeech) text-to-speech reader")"
+        if ! selected="$(ask_combobox "$(_ "Piper TTS (TextToSpeech)")" "$(_ "Piper TTS (TextToSpeech) text-to-speech reader. Do you want to install it?")" "$piper_default" "$YES_LABEL" "$NO_LABEL")"; then
+            abort_install
+        fi
     fi
     if [ "$selected" == "$YES_LABEL" ]; then
         echo "yes" > "$TRADUIA_PIPER_FILE"
@@ -848,8 +1032,17 @@ install_piper_all_voices() {
 # Operaciones
 # =========================================================
 
+# Limpia el estado temporal antes de una instalación/preinstall nuevo.
+# Debe ejecutarse antes de escribir los parámetros CLI de esta ejecución y
+# limpiar el entorno apt antes de borrar su marcador.
+reset_install_markers() {
+    cleanup_apt_env || true
+    safe_rm_f "$TMP_BASE" "$TRADUIA_MODE_FILE" "$TRADUIA_SOURCE_FILE" "$TRADUIA_OPTIMIZE_FILE" "$TRADUIA_PIPER_FILE" "$TRADUIA_APT_ENV" || true
+}
+
 do_preinstall() {
     require_root
+    reset_install_markers
     local normalized_source saved_source
     case "${CLI_MODE:-}" in
         ""|Client|Server) ;;
@@ -859,6 +1052,14 @@ do_preinstall() {
         ""|yes|no) ;;
         *) echo "[ERROR] $(_ "Invalid Piper value:") $CLI_PIPER" >&2; return 1 ;;
     esac
+    case "${CLI_OPTIMIZATION:-}" in
+        ""|yes|no) ;;
+        *) echo "[ERROR] $(_ "Invalid optimization value:") $CLI_OPTIMIZATION" >&2; return 1 ;;
+    esac
+    if [ "${CLI_YES:-false}" = "true" ] && [ -z "${CLI_MODE:-}" ] && [ ! -f "$TRADUIA_MODE_FILE" ]; then
+        echo "[ERROR] $(_ "Option --yes requires --mode")" >&2
+        return 1
+    fi
     [ -n "${CLI_MODE:-}" ] && echo "$CLI_MODE" > "$TRADUIA_MODE_FILE"
     [ -n "${CLI_PIPER:-}" ] && echo "$CLI_PIPER" > "$TRADUIA_PIPER_FILE"
 
@@ -868,12 +1069,12 @@ do_preinstall() {
     if [ -n "${CLI_SOURCE:-}" ]; then
         if [ "$CLI_SOURCE" = "internet" ]; then
             echo "internet" > "$TRADUIA_SOURCE_FILE"
-        elif [ -d "$CLI_SOURCE" ]; then
-            if ! valid_install_repo_dir "$CLI_SOURCE"; then
+        elif [ -e "$CLI_SOURCE" ]; then
+            if ! normalized_source="$(find_install_repo_root "$CLI_SOURCE")"; then
                 echo "[ERROR] $(_ "The repository is not valid:") $CLI_SOURCE" >&2
                 return 1
             fi
-            echo "$CLI_SOURCE" > "$TRADUIA_SOURCE_FILE"
+            echo "$normalized_source" > "$TRADUIA_SOURCE_FILE"
         else
             if ! normalized_source="$(normalize_install_repo_url "$CLI_SOURCE")"; then
                 echo "[ERROR] $(_ "The repository is not valid:") $CLI_SOURCE" >&2
@@ -895,13 +1096,32 @@ do_preinstall() {
     fi
 
     if [ ! -f "$TRADUIA_SOURCE_FILE" ]; then
-        ask_install_source
+        if ! ask_install_source; then
+            return 1
+        fi
     fi
     if [ ! -f "$TRADUIA_PIPER_FILE" ]; then
-        ask_piper
+        if ! ask_piper; then
+            return 1
+        fi
+    fi
+    # --optimization solo aplica en Servidor; en Cliente se ignora en silencio.
+    if [ "$mode" == "Server" ] && [ -n "${CLI_OPTIMIZATION:-}" ]; then
+        if [ "$CLI_OPTIMIZATION" = "yes" ]; then
+            echo "optimized" > "$TRADUIA_OPTIMIZE_FILE"
+            echo "[INFO] $(_ "Optimization mode selected:") $(_ "Optimized (experimental)")"
+        else
+            echo "marian" > "$TRADUIA_OPTIMIZE_FILE"
+            echo "[INFO] $(_ "Optimization mode selected:") $(_ "Marian")"
+        fi
     fi
     if [ "$mode" == "Server" ] && [ ! -f "$TRADUIA_OPTIMIZE_FILE" ]; then
-        ask_optimization
+        if [ "${CLI_YES:-false}" = "true" ]; then
+            echo "marian" > "$TRADUIA_OPTIMIZE_FILE"
+            echo "[INFO] $(_ "Optimization mode selected:") $(_ "Marian")"
+        else
+            ask_optimization
+        fi
     fi
     if ! prepare_apt_env; then
         echo "[ERROR] $(_ "Could not prepare the package source.")" >&2
@@ -1038,6 +1258,13 @@ do_configure() {
     if [ ! -f "$TRADUIA_MODE_FILE" ] || [ ! -f "$TRADUIA_SOURCE_FILE" ]; then
         echo "[ERROR] $(_ "configure requires --mode and --source.")" >&2
         return 1
+    fi
+    if [ -n "${CLI_OPTIMIZATION:-}" ] && [ "$(cat "$TRADUIA_MODE_FILE" 2>/dev/null)" = "Server" ]; then
+        if [ "$CLI_OPTIMIZATION" = "yes" ]; then
+            echo "optimized" > "$TRADUIA_OPTIMIZE_FILE"
+        else
+            echo "marian" > "$TRADUIA_OPTIMIZE_FILE"
+        fi
     fi
     prepare_apt_env || true
     do_postinstall
@@ -1219,9 +1446,12 @@ show_help() {
     echo "$(_ "  reset-source      remove the saved installation source")"
     echo "$(_ "  status            web entries status")"
     echo "$(_ "  validate <dir|url>  quick models repository validation")"
-    echo "$(_ "  --mode <Client|Server>  installation mode")"
+    echo "$(_ "  --mode <Client|Server>  installation mode (required with --yes)")"
     echo "$(_ "  --source <internet|path|url>  packages and models source")"
     echo "$(_ "  --piper / --no-piper   install the Piper TTS (TextToSpeech) text-to-speech reader or not")"
+    echo "$(_ "  --optimization yes|no  model optimization (yes=CT2, no=Marian; Server only)")"
+    echo "$(_ "  --yes             use defaults for unanswered questions")"
+    echo "$(_ "  --text            text interface instead of kdialog")"
     echo "$(_ "  --disable-meta-checks  skip the LliureX metas check (web entries)")"
     echo "$(_ "  help              this help")"
 }
@@ -1233,16 +1463,39 @@ show_help() {
 # comando; equivale a TRADUIA_SKIP_METAS_CHECK=1 (omite la comprobación
 # de metas y fuerza la configuración de las entradas web de Firefox; la
 # entrada Ainur sigue limitada al modo Server).
+# Tests (tests/test-config-dialogs) extraen las funciones hasta esta linea.
 ARGS=()
 ORIG_ARGS=("$@")
 META_SKIP_CLI=false
 CLI_MODE=""
 CLI_SOURCE=""
 CLI_PIPER=""
+CLI_OPTIMIZATION=""
+CLI_YES=false
 while [ "$#" -gt 0 ]; do
     case "$1" in
         --disable-meta-checks)
             META_SKIP_CLI=true
+            shift
+            ;;
+        --text)
+            TRADUIA_UI_MODE="text"
+            shift
+            ;;
+        --yes)
+            CLI_YES=true
+            shift
+            ;;
+        --optimization)
+            if [ "$#" -lt 2 ]; then
+                echo "[ERROR] $(_ "Option requires a value:") --optimization yes|no" >&2
+                exit 1
+            fi
+            CLI_OPTIMIZATION="$2"
+            shift 2
+            ;;
+        --optimization=*)
+            CLI_OPTIMIZATION="${1#*=}"
             shift
             ;;
         --mode)
@@ -1291,6 +1544,10 @@ case "${CLI_PIPER:-}" in
     ""|yes|no) ;;
     *) echo "[ERROR] $(_ "Invalid Piper value:") $CLI_PIPER" >&2; exit 1 ;;
 esac
+case "${CLI_OPTIMIZATION:-}" in
+    ""|yes|no) ;;
+    *) echo "[ERROR] $(_ "Invalid optimization value:") $CLI_OPTIMIZATION" >&2; exit 1 ;;
+esac
 if [ "$META_SKIP_CLI" = "true" ]; then
     TRADUIA_SKIP_METAS_CHECK=1
     echo "[INFO] $(_ "LliureX metas check disabled (--disable-meta-checks)")"
@@ -1311,6 +1568,8 @@ if touch "$TRADUIA_CONFIG_LOG" 2>/dev/null; then
     # del hijo ya queda capturada por este tee (evita doble escritura).
     export TRADUIA_CONFIG_LOGGING=1
 fi
+
+trap 'on_interrupt' INT TERM
 
 case "${ARGS[0]:-}" in
     "")            interactive_main ;;
