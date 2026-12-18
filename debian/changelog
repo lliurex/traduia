@@ -1,3 +1,12 @@
+traduia (0.9.9.7.9) jammy; urgency=medium
+
+  * Fix local and HTTP model installation from manifest repositories.
+  * Add text mode, --yes and --optimization to traduia-config.
+  * Refactor offline installer to delegate to traduia-config.
+  * Update tests, documentation and translations.
+
+ -- M.Angel Juan <m.angel.juan@gmail.com>  Fri, 18 Dec 2026 12:11:40 +0100
+
 traduia (0.9.9.7.8) jammy; urgency=medium
 
   * Fix and unify dialog cancellation in traduia-config.
