@@ -1,3 +1,11 @@
+traduia (0.9.9.7.10) noble; urgency=medium
+
+  * Add Romanian and Ukrainian Piper voices to offline repositories.
+  * Reinstall base packages during offline installer bootstrap.
+  * Add tests for voice package lists and bootstrap flags.
+
+ -- M.Angel Juan <m.angel.juan@gmail.com>  Mon, 21 Dec 2026 14:39:30 +0100
+
 traduia (0.9.9.7.9) noble; urgency=medium
 
   * Fix local and HTTP model installation from manifest repositories.
