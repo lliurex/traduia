@@ -39,7 +39,7 @@
 |---|---|---|
 | Nada instalado | Solo servidor | Se instala el servidor, sin voces |
 | Nada instalado | Servidor + algunas voces | Servidor + solo esas voces |
-| Nada instalado | Servidor + todas las voces | Servidor + las 8 voces |
+| Nada instalado | Servidor + todas las voces | Servidor + todas las voces disponibles |
 | Servidor ya instalado | Algunas voces nuevas | Se añaden solo las voces marcadas que falten |
 | Servidor + algunas voces | Más voces | Se añaden las nuevas; las existentes se mantienen |
 | Servidor + todas las voces | Nada nuevo | No cambia nada |

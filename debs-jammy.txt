@@ -12,7 +12,9 @@ piper-tts-voices-en
 piper-tts-voices-es
 piper-tts-voices-fr
 piper-tts-voices-it
+piper-tts-voices-ro
 piper-tts-voices-ru
+piper-tts-voices-uk
 python3-onnxruntime
 libonnxruntime1.23
 libonnxruntime-providers

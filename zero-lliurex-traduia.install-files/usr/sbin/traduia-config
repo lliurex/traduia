@@ -821,7 +821,8 @@ function write_distributed_pins() {
                     piper-tts-server piper-tts
                     piper-tts-voices-ar piper-tts-voices-ca piper-tts-voices-de
                     piper-tts-voices-en piper-tts-voices-es piper-tts-voices-fr
-                    piper-tts-voices-it piper-tts-voices-ru)
+                    piper-tts-voices-it piper-tts-voices-ro piper-tts-voices-ru
+                    piper-tts-voices-uk)
     : > "$pin_file" || return 1
     list="$src/debs-$CODENAME.txt"
     if is_http_url "$src"; then
