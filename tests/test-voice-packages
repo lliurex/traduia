@@ -1,0 +1,133 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+# Comprueba que las voces del repositorio estan en ambas listas y en la
+# lista fallback de pins de traduia-config, y que install_piper_all_voices
+# instala dinamicamente cualquier piper-tts-voices-* de la lista.
+
+TESTS_DIR="$(cd "$(dirname "$0")" && pwd)"
+REPO_DIR="$(dirname "$TESTS_DIR")"
+CONFIG="$REPO_DIR/zero-lliurex-traduia.install-files/usr/sbin/traduia-config"
+
+export LC_ALL=C
+export LANGUAGE=en
+
+TMP="$(mktemp -d)"
+trap 'rm -rf -- "$TMP"' EXIT
+
+fail=0
+note_fail() { echo "FAIL: $*" >&2; fail=1; }
+
+# 1) Listas de paquetes y fallback de pins.
+python3 - "$REPO_DIR" "$CONFIG" <<'PY'
+import pathlib
+import re
+import sys
+
+repo = pathlib.Path(sys.argv[1])
+config = pathlib.Path(sys.argv[2]).read_text(encoding="utf-8")
+
+expected = {
+    "piper-tts-voices-ar",
+    "piper-tts-voices-ca",
+    "piper-tts-voices-de",
+    "piper-tts-voices-en",
+    "piper-tts-voices-es",
+    "piper-tts-voices-fr",
+    "piper-tts-voices-it",
+    "piper-tts-voices-ro",
+    "piper-tts-voices-ru",
+    "piper-tts-voices-uk",
+}
+
+def list_voices(name):
+    lines = (repo / name).read_text(encoding="utf-8").splitlines()
+    return {line.strip() for line in lines if line.strip().startswith("piper-tts-voices-")}
+
+jammy = list_voices("debs-jammy.txt")
+noble = list_voices("debs-noble.txt")
+
+if jammy != expected:
+    print(f"FAIL: debs-jammy.txt voces={sorted(jammy)}, esperado={sorted(expected)}", file=sys.stderr)
+    sys.exit(1)
+if noble != expected:
+    print(f"FAIL: debs-noble.txt voces={sorted(noble)}, esperado={sorted(expected)}", file=sys.stderr)
+    sys.exit(1)
+
+match = re.search(r"local fallback=\((.*?)\)", config, re.S)
+if not match:
+    print("FAIL: no se encontro la lista fallback de pins en traduia-config", file=sys.stderr)
+    sys.exit(1)
+fallback = set(re.findall(r"piper-tts-voices-[a-z]+", match.group(1)))
+if fallback != expected:
+    print(f"FAIL: fallback de pins={sorted(fallback)}, esperado={sorted(expected)}", file=sys.stderr)
+    sys.exit(1)
+print("ok: listas de voces y pins fallback coherentes")
+PY
+
+# 2) install_piper_all_voices: instala todos los piper-tts-voices-* de la lista.
+FUNCS="$TMP/functions.sh"
+awk '/^ARGS=\(\)$/{exit} {print}' "$CONFIG" > "$FUNCS"
+
+CASE_DIR="$TMP/case-install"
+mkdir -p "$CASE_DIR"
+set +e
+OUT="$(
+    TMPDIR="$CASE_DIR" bash -c '
+        source "$1"
+        run_apt() { printf "%s\n" "$*" >> "$TMPDIR/calls.log"; return 0; }
+        dpkg-query() { return 1; }
+        codename="$(. /etc/os-release 2>/dev/null; echo "${VERSION_CODENAME:-}")"
+        repo="$TMPDIR/repo"
+        mkdir -p "$repo"
+        cat > "$repo/debs-$codename.txt" <<LIST
+piper-tts-voices-ro
+piper-tts-voices-uk
+piper-tts-voices-dummy
+other-package
+LIST
+        printf "yes\n" > "$TRADUIA_PIPER_FILE"
+        printf "%s\n" "$repo" > "$TRADUIA_SOURCE_FILE"
+        install_piper_all_voices
+        printf "RC=%s\n" "$?"
+        cat "$TMPDIR/calls.log"
+    ' _ "$FUNCS" 2>&1
+)"
+RC=$?
+set -e
+if [ "$RC" -ne 0 ]; then
+    note_fail "test install_piper_all_voices fallo (rc=$RC)"
+fi
+for needle in     "install -y --no-install-recommends piper-tts-server"     "install -y piper-tts-voices-ro"     "install -y piper-tts-voices-uk"     "install -y piper-tts-voices-dummy"; do
+    case "$OUT" in
+        *"$needle"*) ;;
+        *) note_fail "install_piper_all_voices no llamo: $needle"; printf '  output: %s\n' "$OUT" >&2 ;;
+    esac
+done
+case "$OUT" in
+    *"other-package"*) note_fail "install_piper_all_voices intento instalar other-package" ;;
+esac
+
+# 3) La lista fallback de write_distributed_pins incluye las voces nuevas.
+PIN_DIR="$TMP/pin"
+mkdir -p "$PIN_DIR/etc/apt/preferences.d" "$TMP/no-list-repo"
+OUT2="$(
+    TMPDIR="$TMP/case-pin" bash -c '
+        mkdir -p "$TMPDIR/case-pin"
+        source "$1"
+        write_distributed_pins "$2" "$3"
+        cat "$2/etc/apt/preferences.d/99-traduia-highest"
+    ' _ "$FUNCS" "$PIN_DIR" "$TMP/no-list-repo" 2>&1
+)" || note_fail "write_distributed_pins fallo: $OUT2"
+for pkg in piper-tts-voices-ro piper-tts-voices-uk; do
+    case "$OUT2" in
+        *"Package: $pkg"*) ;;
+        *) note_fail "fallback de pins no incluye $pkg" ;;
+    esac
+done
+
+if [ "$fail" -ne 0 ]; then
+    echo "test-voice-packages: FALLOS" >&2
+    exit 1
+fi
+echo "test-voice-packages: OK"
