@@ -155,6 +155,9 @@ if not installs:
     print("FAIL: no se llamo a apt-get install", file=sys.stderr)
     sys.exit(1)
 tokens = installs[-1].split()
+if "--reinstall" not in tokens:
+    print(f"FAIL: el bootstrap debe usar --reinstall: {installs[-1]}", file=sys.stderr)
+    sys.exit(1)
 for pkg in ("zero-lliurex-traduia", "zero-lliurex-piper-tts-server"):
     if pkg not in tokens:
         print(f"FAIL: falta paquete base {pkg}: {installs[-1]}", file=sys.stderr)

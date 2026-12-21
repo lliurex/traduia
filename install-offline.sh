@@ -206,7 +206,7 @@ apt-get "${APT_OPTS[@]}" update || true
 
 echo "[INFO] Instalando paquetes base de TraduIA..."
 DEBIAN_FRONTEND=noninteractive \
-    apt-get "${APT_OPTS[@]}" install -y --allow-downgrades "${BOOTSTRAP_PACKAGES[@]}"
+    apt-get "${APT_OPTS[@]}" install -y --reinstall --allow-downgrades "${BOOTSTRAP_PACKAGES[@]}"
 rc=$?
 if [ "$rc" -ne 0 ]; then
     echo "[ERROR] La instalación de los paquetes base falló (código $rc)." >&2
