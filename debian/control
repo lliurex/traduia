@@ -39,7 +39,7 @@ Depends:
  ${shlibs:Depends},
  ${misc:Depends},
  zero-center,
- epi-gtk,
+ epi-gtk (>= 0.25.40),
  jq,
  lliurex-firefox-settings,
  kdialog,
